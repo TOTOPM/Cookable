@@ -1,0 +1,21 @@
+.page { align-items: center; justify-content: center; padding: 40px 28px; text-align: center; }
+.pot { position: relative; margin: 40px 0 10px; height: 110px; width: 120px; }
+.potEmoji { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 64px; animation: wobble 1.2s ease-in-out infinite; }
+.steam {
+  position: absolute; bottom: 62px; width: 8px; height: 26px; border-radius: 8px; background: rgba(47, 107, 71, 0.25);
+  animation: steam 1.6s ease-in infinite;
+}
+.steam:nth-child(1) { left: 38px; }
+.steam:nth-child(2) { left: 56px; animation-delay: 0.4s; }
+.steam:nth-child(3) { left: 74px; animation-delay: 0.8s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(10px) scaleY(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scaleY(1.2); } }
+@keyframes wobble { 50% { transform: translateX(-50%) rotate(-4deg); } }
+.title { font-size: 26px; margin-bottom: 22px; }
+.lines { list-style: none; display: grid; gap: 12px; text-align: left; width: 100%; max-width: 340px; }
+.lines li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--ink-soft); animation: lineIn 0.3s ease both; }
+@keyframes lineIn { from { opacity: 0; transform: translateY(6px); } }
+.tick { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--basil); animation: spin 0.7s linear infinite; }
+.done { color: var(--ink); }
+.done .tick { animation: none; border-color: var(--basil); background: var(--basil); position: relative; }
+.done .tick::after { content: '✓'; position: absolute; inset: 0; color: #fff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; }
+@keyframes spin { to { transform: rotate(360deg); } }

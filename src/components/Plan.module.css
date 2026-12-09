@@ -1,0 +1,60 @@
+.main { flex: 1; padding: 6px 20px 48px; }
+.restart { font-size: 14px; font-weight: 500; color: var(--ink-soft); padding: 8px 0; }
+.restart:hover { color: var(--ink); }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tomato); }
+.title { font-size: 34px; font-weight: 800; margin: 4px 0 18px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--card); border-radius: 16px; padding: 14px 12px; box-shadow: var(--shadow); }
+.stat strong { display: block; font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+.stat span { display: block; font-size: 12px; color: var(--ink-soft); line-height: 1.3; margin-top: 2px; }
+.statAccent { background: var(--basil); color: #fff; }
+.statAccent span { color: rgba(255, 255, 255, 0.8); }
+
+.rescued { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--basil-tint); color: var(--basil-dark); font-size: 14px; font-weight: 500; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 22px 0 16px; border-radius: 14px; background: rgba(29, 42, 34, 0.06); }
+.tabs button { padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.tabs .tabOn { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.badge { background: var(--tomato); color: #fff; border-radius: 999px; font-size: 11px; padding: 0 7px; line-height: 18px; }
+
+.nights { list-style: none; display: grid; gap: 10px; }
+.night {
+  display: flex; align-items: stretch; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  animation: rowIn 0.4s ease both; animation-delay: calc(var(--i) * 70ms); overflow: hidden;
+}
+@keyframes rowIn { from { opacity: 0; transform: translateY(10px); } }
+.nightMain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 4px 12px 14px; text-align: left; }
+.nightMain:hover strong { color: var(--basil); }
+.day { flex: none; width: 34px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.dish { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; animation: swapIn 0.35s ease both; }
+@keyframes swapIn { from { opacity: 0; transform: translateX(10px); } }
+.dishEmoji { flex: none; width: 54px; height: 54px; border-radius: 14px; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+.dishText { min-width: 0; display: flex; flex-direction: column; }
+.dishText strong { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.2; transition: color 0.15s ease; }
+.dishText > span { font-size: 13px; color: var(--ink-soft); }
+.dishText em { font-style: normal; font-size: 12px; font-weight: 600; margin-top: 3px; align-self: flex-start; padding: 1px 8px; border-radius: 999px; }
+.buy { background: var(--tomato-tint); color: #A8341C; }
+.ready { background: var(--basil-tint); color: var(--basil-dark); }
+.swap { flex: none; width: 48px; font-size: 20px; color: var(--ink-soft); border-left: 1px solid var(--line); transition: color 0.15s ease, background 0.15s ease; }
+.swap:hover { color: var(--basil); background: var(--basil-tint); }
+.swap:active span { display: inline-block; transform: rotate(180deg); transition: transform 0.2s ease; }
+.unused { margin-top: 16px; font-size: 13px; color: var(--ink-soft); text-align: center; padding: 0 10px; }
+
+.shop section + section { margin-top: 18px; }
+.shopCat { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+.shopList { list-style: none; display: grid; gap: 8px; }
+.shopList label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); cursor: pointer; }
+.shopList input { width: 20px; height: 20px; accent-color: var(--basil); flex: none; }
+.shopEmoji { font-size: 24px; }
+.shopText { display: flex; flex-direction: column; min-width: 0; }
+.shopText strong { font-weight: 600; font-size: 15px; }
+.shopText span { font-size: 12px; color: var(--ink-soft); }
+.got .shopText strong { text-decoration: line-through; color: var(--ink-soft); }
+.got { opacity: 0.7; }
+.copy { width: 100%; margin-top: 18px; padding: 14px; border-radius: 14px; border: 1.5px solid var(--basil); color: var(--basil); font-weight: 600; }
+.copy:hover { background: var(--basil-tint); }
+.emptyShop { text-align: center; padding: 36px 20px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.emptyShop span { font-size: 44px; }
+.emptyShop h2 { font-size: 22px; margin: 8px 0 4px; }
+.emptyShop p { color: var(--ink-soft); font-size: 15px; }
