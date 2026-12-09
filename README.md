@@ -7,8 +7,6 @@ An AI meal planner built around what's already in your fridge. Tap your ingredie
 - **stays varied**: no same protein two nights running, and not rice every night;
 - **can be swapped night by night** without reshuffling the rest of the week.
 
-A [BizLabs](https://github.com/TOTOPM/BizLabs-2.0) build: our own product, run through the same scope → build → test process we use for clients.
-
 ## How the planner works
 
 `src/utils/planner.js` is a small, deterministic scoring engine, so there are no API keys or waiting:
