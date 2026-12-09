@@ -39,7 +39,7 @@ export default function Questions({ initial, onBack, onComplete }) {
       <main className={styles.main}>
         <div className={`${styles.card} ${styles[anim]}`} key={step}>
           <div className={styles.bubble}>
-            <span className={styles.avatar} aria-hidden="true">m</span>
+            <span className={styles.avatar} aria-hidden="true">c</span>
             <h1 className={styles.question}>{current.question}</h1>
           </div>
           <div className={styles.options}>

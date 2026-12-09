@@ -1,6 +1,6 @@
-# Mise: cook what you've got
+# Cookable: cook what you've got
 
-An AI meal planner built around what's already in your fridge. Tap your ingredients, answer four quick questions, and Mise plans a week of dinners that:
+An AI meal planner built around what's already in your fridge. Tap your ingredients, answer four quick questions, and Cookable plans a week of dinners that:
 
 - **uses what spoils first**: spinach and chicken go on Monday, rice and beans can wait;
 - **keeps the shopping list short**: things bought earlier in the week count as owned later;

@@ -18,7 +18,7 @@ export default function Landing({ onStart }) {
           <span className={styles.badge}>AI meal planner</span>
           <h1 className={styles.headline}>Cook what<br />you’ve got.</h1>
           <p className={styles.sub}>
-            Tell Mise what’s in your fridge. It plans your week of dinners around it,
+            Tell Cookable what’s in your fridge. It plans your week of dinners around it,
             using what spoils first, with the shortest shopping list possible.
           </p>
           <button className={styles.cta} onClick={onStart}>Open the fridge →</button>
@@ -77,7 +77,7 @@ export default function Landing({ onStart }) {
         </ol>
       </main>
 
-      <footer className={styles.footer}>© 2026 Mise · Less waste, better dinners</footer>
+      <footer className={styles.footer}>© 2026 Cookable · Less waste, better dinners</footer>
     </div>
   );
 }

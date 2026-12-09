@@ -119,7 +119,7 @@ function Shopping({ items }) {
   async function copy() {
     const text = items.map(i => `- ${i.name}`).join('\n');
     try {
-      await navigator.clipboard.writeText(`Mise shopping list\n${text}`);
+      await navigator.clipboard.writeText(`Cookable shopping list\n${text}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
