@@ -89,13 +89,13 @@ export default function Kitchen({ selected, onChange, onNext }) {
                 {shown.map(i => <Magnet key={i.id} on={false} label={i.name} size="sm" onClick={() => add(i.id)} />)}
                 {!q && more.length > 0 && !open && (
                   <button className={styles.more} onClick={() => toggle(cat.id)} aria-expanded="false" aria-controls={`tray-${cat.id}`}>
-                    + {more.length} more
+                    Show more
                   </button>
                 )}
               </div>
               {!q && open && (
                 <button className={styles.less} onClick={() => toggle(cat.id)} aria-expanded="true" aria-controls={`tray-${cat.id}`}>
-                  Show less {cat.label.toLowerCase()}
+                  Show less
                 </button>
               )}
             </div>
