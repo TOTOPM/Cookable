@@ -59,6 +59,17 @@
 .group { margin-top: 16px; }
 .groupTitle { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; }
 .magnets { display: flex; flex-wrap: wrap; gap: 8px; }
+.more {
+  min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: 14px; font-weight: 600; color: var(--ink);
+  background: #FFF4C2; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+.more:hover { background: #FFE98A; }
+/* Stays in view at the bottom of an open category, above the dock, so it can be closed from anywhere in it. */
+.less {
+  position: sticky; bottom: 98px; z-index: 3; display: block; margin: 12px auto 0; min-height: 44px; padding: 0 18px;
+  border-radius: 20px; background: var(--ink); color: #FFFFFF; font-size: 14px; font-weight: 600;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+}
 .none { margin-top: 16px; font-family: var(--hand); font-size: 22px; font-weight: 600; }
 .staples { margin-top: 18px; font-size: 13px; color: var(--ink-soft); }
 

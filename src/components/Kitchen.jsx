@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Logo } from './TopBar';
 import Note from './Note';
 import Magnet from './Magnet';
@@ -21,6 +21,23 @@ export default function Kitchen({ selected, onChange, onNext }) {
     if (door && selected.length > count.current) door.scrollTo({ top: door.scrollHeight, behavior: 'smooth' });
     count.current = selected.length;
   }, [selected.length]);
+
+  // The tray is an accordion: one category opens at a time, and only because you tapped it.
+  // When opening one closes another above it, the page is shifted back so the category you
+  // tapped stays exactly where it was under your finger.
+  const [openCat, setOpenCat] = useState(null);
+  const heads = useRef({});
+  const anchor = useRef(null);
+  function toggle(catId) {
+    const el = heads.current[catId];
+    anchor.current = el ? { el, top: el.getBoundingClientRect().top } : null;
+    setOpenCat(open => (open === catId ? null : catId));
+  }
+  useLayoutEffect(() => {
+    const a = anchor.current;
+    if (a) window.scrollBy(0, a.el.getBoundingClientRect().top - a.top);
+    anchor.current = null;
+  }, [openCat]);
 
   const add = id => onChange([...selected, id]);
   const remove = id => onChange(selected.filter(x => x !== id));
@@ -58,14 +75,28 @@ export default function Kitchen({ selected, onChange, onNext }) {
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Find an ingredient" aria-label="Find an ingredient" />
         </label>
         {CATEGORIES.map(cat => {
-          const items = tray.filter(i => i.cat === cat.id);
-          if (!items.length) return null;
+          const all = tray.filter(i => i.cat === cat.id);
+          if (!all.length) return null;
+          const more = all.filter(i => !i.tray);
+          const open = openCat === cat.id;
+          // While searching, every match shows; otherwise the tray items, plus the rest when open.
+          const shown = q || open ? all : all.filter(i => i.tray);
           return (
             <div key={cat.id} className={styles.group}>
-              <h3 className={styles.groupTitle}>{cat.label}</h3>
-              <div className={styles.magnets}>
-                {items.map(i => <Magnet key={i.id} on={false} label={i.name} size="sm" onClick={() => add(i.id)} />)}
+              <h3 className={styles.groupTitle} ref={el => { heads.current[cat.id] = el; }}>{cat.label}</h3>
+              <div className={styles.magnets} id={`tray-${cat.id}`}>
+                {shown.map(i => <Magnet key={i.id} on={false} label={i.name} size="sm" onClick={() => add(i.id)} />)}
+                {!q && more.length > 0 && !open && (
+                  <button className={styles.more} onClick={() => toggle(cat.id)} aria-expanded="false" aria-controls={`tray-${cat.id}`}>
+                    + {more.length} more
+                  </button>
+                )}
               </div>
+              {!q && open && (
+                <button className={styles.less} onClick={() => toggle(cat.id)} aria-expanded="true" aria-controls={`tray-${cat.id}`}>
+                  Show less {cat.label.toLowerCase()}
+                </button>
+              )}
             </div>
           );
         })}
