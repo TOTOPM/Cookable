@@ -87,7 +87,7 @@ export default function Results({ dishes, setup, onSetup, clockMeal, clockTime, 
                 <span className={styles.pin} style={{ background: PIN_COLORS[i % 4] }} aria-hidden="true" />
                 <span className={styles.text}>
                   <span className={styles.name}>{m.recipe.name}</span>
-                  <span className={styles.meta}>{[`${m.recipe.time} min`, ...labels(m)].join(' · ')}</span>
+                  <span className={styles.meta}>{[`${m.recipe.time} min`, m.recipe.cuisine, ...labels(m)].filter(Boolean).join(' · ')}</span>
                   <Why m={m} />
                 </span>
                 <span className={styles.doodle}><Doodle kind={m.recipe.doodle} /></span>

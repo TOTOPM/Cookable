@@ -61,7 +61,7 @@ function Timer({ minutes, onDone }) {
 
 export default function Recipe({ match, people, onPeople, onBack }) {
   const { recipe, have, missing, extras } = match;
-  const tags = [`${recipe.time} min`, ...labels(match)];
+  const tags = [`${recipe.time} min`, recipe.cuisine, ...labels(match)].filter(Boolean);
   const steps = fitSteps(match);
 
   const [cooking, setCooking] = useState(false);

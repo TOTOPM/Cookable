@@ -109,13 +109,18 @@ export function findDishes(kitchenIds, { meal, diet, lowCarb, time }) {
     .map(r => analyze(r, kitchen, rules))
     .filter(Boolean);
 
-  const used = m => m.have.length + m.extras.length;
+  // How much of your kitchen a dish uses. Optional extras count up to three, so a dish with a
+  // long list of nice-to-haves doesn't outrank simpler dishes every time.
+  const used = m => m.have.length + Math.min(m.extras.length, 3);
+  // A recipe's first meal is where it fits best: an omelette can be lunch, but real lunch
+  // dishes come first at lunch.
+  const offMeal = m => (m.recipe.meals[0] === meal ? 0 : 1);
   const ready = matches
     .filter(m => m.missing.length === 0)
-    .sort((a, b) => a.swaps.length - b.swaps.length || used(b) - used(a) || a.recipe.time - b.recipe.time);
+    .sort((a, b) => offMeal(a) - offMeal(b) || a.swaps.length - b.swaps.length || used(b) - used(a) || a.recipe.time - b.recipe.time);
   const shop = matches
     .filter(m => m.missing.length > 0 && m.missing.length <= MAX_MISSING)
-    .sort((a, b) => a.missing.length - b.missing.length || used(b) - used(a));
+    .sort((a, b) => offMeal(a) - offMeal(b) || a.missing.length - b.missing.length || used(b) - used(a));
   return { ready: vary(ready), shop: vary(shop) };
 }
 

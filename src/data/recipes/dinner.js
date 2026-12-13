@@ -1,7 +1,6 @@
 // Dinner: roasts, stews, oven dishes, fish and pasta. Line format: see ../recipes.js.
 
 const DINNER = ['dinner'];
-const MAINS = ['lunch', 'dinner'];
 
 export const dinner = [
   // ---------------------------------------------------------------- chicken & turkey
@@ -18,8 +17,8 @@ export const dinner = [
     ],
   },
   {
-    id: 'chicken-soup', name: 'Chicken soup', time: 90, doodle: 'pot', meals: MAINS,
-    tagline: 'The Friday-night pot that fixes everything',
+    id: 'chicken-soup', name: 'Chicken soup', time: 90, doodle: 'pot', meals: ['dinner', 'lunch'],
+    tagline: 'The slow, golden pot that fixes everything',
     needs: ['wholechicken 0.25 | thighs 200g', 'carrot 1', 'celery 1 | leek 0.5'],
     extras: ['onion 0.5', 'dill 4g', 'parsley 4g', 'noodles 40g | ricenoodles 40g', 'potato 1', 'zucchini 0.5'],
     steps: [
@@ -42,7 +41,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'buffalo-wings', name: 'Hot wings with blue cheese dip', time: 45, doodle: 'roast', meals: DINNER,
+    id: 'buffalo-wings', name: 'Hot wings with blue cheese dip', time: 45, doodle: 'roast', meals: DINNER, cuisine: 'American',
     tagline: 'Spicy, buttery, and the dip is non-negotiable',
     needs: ['wings 350g', 'hotsauce 2tbsp', 'butter 15g'],
     extras: ['bluecheese 30g', 'sourcream 40g | greekyogurt 40g', 'celery 1', 'carrot 1', 'lemon 0.25'],
@@ -54,7 +53,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'lemongrass-chicken', name: 'Lemongrass chicken', time: 30, doodle: 'bowl', meals: MAINS,
+    id: 'lemongrass-chicken', name: 'Lemongrass chicken', time: 30, doodle: 'bowl', meals: ['dinner', 'lunch'], cuisine: 'Vietnamese',
     tagline: 'Caramelized, fragrant and very moreish',
     needs: ['thighs 160g | chicken 160g', 'lemongrass 1stalk', 'garlic 2clove'],
     extras: ['ginger 5g', 'soy 1tbsp', 'lime 0.5', 'rice 75g | ricenoodles 70g', 'chili 0.25', 'cilantro 3g', 'cucumber 0.5'],
@@ -78,7 +77,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'chicken-couscous', name: 'Moroccan chicken couscous', time: 40, doodle: 'pot', meals: DINNER,
+    id: 'chicken-couscous', name: 'Moroccan chicken couscous', time: 40, doodle: 'pot', meals: DINNER, cuisine: 'Moroccan',
     tagline: 'Warmly spiced chicken and vegetables over fluffy couscous',
     needs: ['couscous 70g', 'thighs 150g | chicken 150g', 'carrot 1 | zucchini 0.5 | butternut 150g'],
     extras: ['chickpeas 80g', 'onion 0.5', 'raisins 15g | apricot 2', 'stock 250ml', 'cilantro 3g', 'cannedtomato 100g'],
@@ -90,7 +89,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'schnitzel', name: 'Crispy schnitzel', time: 25, doodle: 'pan', meals: MAINS,
+    id: 'schnitzel', name: 'Crispy schnitzel', time: 25, doodle: 'pan', meals: ['dinner', 'lunch'], cuisine: 'Austrian',
     tagline: 'Golden, crunchy, and best with a squeeze of lemon',
     needs: ['chicken 150g | turkey 150g | porkchops 1', 'breadcrumbs 40g', 'eggs 1'],
     extras: ['lemon 0.5', 'potato 2', 'cucumber 1', 'mustard 1tsp', 'sesame 1tsp', 'dill 2g'],
@@ -114,7 +113,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'turkey-burgers', name: 'Juicy turkey burgers', time: 25, doodle: 'sandwich', meals: MAINS,
+    id: 'turkey-burgers', name: 'Juicy turkey burgers', time: 25, doodle: 'sandwich', meals: ['dinner', 'lunch'],
     tagline: 'Lighter burgers that don’t taste like it',
     needs: ['groundturkey 150g | groundchicken 150g', 'bread 2slice | pita 1 | baguette 80g', 'lettuce 30g'],
     extras: ['tomato 1', 'redonion 0.25', 'mayo 1tbsp', 'ketchup 1tbsp', 'cheddar 25g', 'avocado 0.5', 'greenonion 1'],
@@ -140,7 +139,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'steak-salad', name: 'Steak salad with blue cheese', time: 20, doodle: 'salad', meals: MAINS,
+    id: 'steak-salad', name: 'Steak salad with blue cheese', time: 20, doodle: 'salad', meals: ['lunch', 'dinner'],
     tagline: 'Hearty, peppery and properly satisfying',
     needs: ['steak 150g', 'arugula 40g | lettuce 60g', 'tomato 1 | cherrytomato 100g'],
     extras: ['bluecheese 30g | parmesan 20g', 'redonion 0.25', 'mustard 1tsp', 'walnuts 15g', 'pear 0.5'],
@@ -176,7 +175,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'kofta', name: 'Lamb kofta with tahini', time: 25, doodle: 'skewer', meals: MAINS,
+    id: 'kofta', name: 'Lamb kofta with tahini', time: 25, doodle: 'skewer', meals: ['dinner', 'lunch'], cuisine: 'Middle Eastern',
     tagline: 'Spiced skewers, nutty sauce, warm pita',
     needs: ['groundlamb 150g | beef 150g', 'onion 0.5', 'parsley 6g'],
     extras: ['pita 1', 'tahini 1tbsp | yogurt 50g', 'tomato 1', 'cucumber 0.5', 'redonion 0.25', 'mint 2g', 'pinenuts 10g'],
@@ -226,7 +225,7 @@ export const dinner = [
 
   // ---------------------------------------------------------------- fish
   {
-    id: 'fish-chips', name: 'Oven fish & chips', time: 40, doodle: 'fish', meals: DINNER,
+    id: 'fish-chips', name: 'Oven fish & chips', time: 40, doodle: 'fish', meals: DINNER, cuisine: 'British',
     tagline: 'The chippy classic, without the deep fryer',
     needs: ['whitefish 160g', 'potato 2', 'breadcrumbs 30g'],
     extras: ['lemon 0.5', 'peas 80g', 'mayo 1tbsp | greekyogurt 2tbsp', 'capers 1tsp', 'eggs 1', 'dill 2g'],
@@ -238,8 +237,8 @@ export const dinner = [
     ],
   },
   {
-    id: 'chraime', name: 'Chraime: fish in spicy tomato sauce', time: 30, doodle: 'pan', meals: DINNER,
-    tagline: 'A North African Friday-night favorite',
+    id: 'chraime', name: 'Chraime', time: 30, doodle: 'pan', meals: DINNER, cuisine: 'Libyan',
+    tagline: 'Fish simmered in a fiery garlic and tomato sauce',
     needs: ['whitefish 160g | salmon 160g', 'cannedtomato 200g | tomato 3', 'garlic 3clove', 'pepper 0.5 | chili 0.5'],
     extras: ['cilantro 4g', 'lemon 0.5', 'bread 1slice | pita 1', 'tomatopaste 1tbsp', 'chili 0.25'],
     steps: [
@@ -250,7 +249,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'fish-fennel', name: 'Baked fish with fennel & orange', time: 35, doodle: 'fish', meals: DINNER,
+    id: 'fish-fennel', name: 'Baked fish with fennel & orange', time: 35, doodle: 'fish', meals: DINNER, cuisine: 'French',
     tagline: 'Light, aromatic and all in one dish',
     needs: ['whitefish 160g | salmon 160g', 'fennel 0.5', 'orange 1 | lemon 0.5'],
     extras: ['olives 25g', 'dill 3g', 'capers 1tsp', 'potato 1', 'redonion 0.25'],
@@ -262,7 +261,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'fish-tacos', name: 'Crispy fish tacos', time: 25, doodle: 'taco', meals: MAINS,
+    id: 'fish-tacos', name: 'Crispy fish tacos', time: 25, doodle: 'taco', meals: ['dinner', 'lunch'], cuisine: 'Mexican',
     tagline: 'Crunchy fish, tangy slaw, soft tortillas',
     needs: ['whitefish 140g | shrimp 120g', 'tortillas 3', 'cabbage 60g | redcabbage 60g'],
     extras: ['lime 0.5', 'sourcream 30g | mayo 1tbsp', 'avocado 0.5', 'cilantro 3g', 'jalapeno 1 | chili 0.25', 'breadcrumbs 20g'],
@@ -274,7 +273,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'salmon-quinoa', name: 'Salmon with quinoa & greens', time: 25, doodle: 'bowl', meals: MAINS,
+    id: 'salmon-quinoa', name: 'Salmon with quinoa & greens', time: 25, doodle: 'bowl', meals: ['dinner', 'lunch'],
     tagline: 'A clean, colorful plate that keeps you full',
     needs: ['salmon 150g', 'quinoa 60g', 'spinach 50g | kale 50g | asparagus 100g | broccoli 100g'],
     extras: ['lemon 0.5', 'avocado 0.5', 'dill 2g | parsley 2g', 'feta 25g', 'cucumber 0.5'],
@@ -286,7 +285,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'sardine-pasta', name: 'Sardine pasta with crispy crumbs', time: 20, doodle: 'pasta', meals: MAINS,
+    id: 'sardine-pasta', name: 'Sardine pasta with crispy crumbs', time: 20, doodle: 'pasta', meals: ['dinner', 'lunch'], cuisine: 'Italian',
     tagline: 'A Sicilian-style pantry pasta',
     needs: ['pasta 90g', 'sardines 1can', 'garlic 2clove'],
     extras: ['breadcrumbs 20g', 'lemon 0.5', 'chili 0.25', 'parsley 4g', 'capers 1tsp', 'fennel 0.25', 'raisins 10g | pinenuts 10g'],
@@ -300,7 +299,7 @@ export const dinner = [
 
   // ---------------------------------------------------------------- vegetarian mains & oven dishes
   {
-    id: 'mujadara', name: 'Mujadara', time: 45, doodle: 'bowl', meals: MAINS,
+    id: 'mujadara', name: 'Mujadara', time: 45, doodle: 'bowl', meals: ['dinner', 'lunch'], cuisine: 'Lebanese',
     tagline: 'Lentils, rice and a mountain of crispy onions',
     needs: ['lentils 60g', 'rice 50g | bulgur 50g', 'onion 1'],
     extras: ['yogurt 60g | greekyogurt 60g', 'cucumber 0.5', 'tomato 1', 'parsley 3g'],
@@ -312,7 +311,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'red-lentil-dal', name: 'Red lentil dal', time: 30, doodle: 'pot', meals: MAINS,
+    id: 'red-lentil-dal', name: 'Red lentil dal', time: 30, doodle: 'pot', meals: ['dinner', 'lunch'], cuisine: 'Indian',
     tagline: 'Golden, creamy and deeply comforting',
     needs: ['redlentils 80g', 'onion 0.5', 'coconut 100ml | cannedtomato 150g'],
     extras: ['ginger 5g', 'garlic 2clove', 'spinach 40g', 'cilantro 3g', 'rice 75g', 'curry 1tsp', 'chili 0.25', 'lime 0.25'],
@@ -324,7 +323,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'beet-lentil', name: 'Roasted beetroot with lentils & feta', time: 50, doodle: 'tray', meals: MAINS,
+    id: 'beet-lentil', name: 'Roasted beetroot with lentils & feta', time: 50, doodle: 'tray', meals: ['dinner', 'lunch'],
     tagline: 'Sweet beets, earthy lentils, tangy cheese',
     needs: ['beetroot 2', 'lentils 60g', 'feta 40g | goatcheese 40g'],
     extras: ['dill 3g', 'walnuts 15g', 'orange 0.5', 'arugula 20g', 'honey 1tsp'],
@@ -336,7 +335,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'cauliflower-cheese', name: 'Cauliflower cheese', time: 40, doodle: 'tray', meals: DINNER,
+    id: 'cauliflower-cheese', name: 'Cauliflower cheese', time: 40, doodle: 'tray', meals: DINNER, cuisine: 'British',
     tagline: 'Bubbling, golden and totally comforting',
     needs: ['cauliflower 0.5', 'cheddar 50g', 'milk 200ml'],
     extras: ['butter 15g', 'mustard 1tsp', 'breadcrumbs 15g', 'parmesan 10g'],
@@ -360,7 +359,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'winter-traybake', name: 'Sprouts & squash traybake', time: 40, doodle: 'tray', meals: MAINS,
+    id: 'winter-traybake', name: 'Sprouts & squash traybake', time: 40, doodle: 'tray', meals: ['dinner', 'lunch'],
     tagline: 'A sweet, savory, plant-based roast',
     needs: ['sprouts 150g', 'butternut 200g | sweetpotato 1 | pumpkin 200g'],
     extras: ['redonion 0.5', 'maple 1tbsp', 'walnuts 15g', 'rosemary 2g | sage 2g', 'chickpeas 80g', 'tahini 1tbsp'],
@@ -372,7 +371,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'pumpkin-sage-pasta', name: 'Pumpkin & sage pasta', time: 35, doodle: 'pasta', meals: DINNER,
+    id: 'pumpkin-sage-pasta', name: 'Pumpkin & sage pasta', time: 35, doodle: 'pasta', meals: DINNER, cuisine: 'Italian',
     tagline: 'Silky squash sauce with crispy sage',
     needs: ['pasta 90g | gnocchi 180g', 'pumpkin 200g | butternut 200g', 'sage 2g'],
     extras: ['parmesan 15g', 'butter 15g', 'walnuts 10g | pinenuts 10g', 'ricotta 40g', 'garlic 1clove', 'chili 0.25'],
@@ -384,7 +383,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'mushroom-polenta', name: 'Creamy polenta with mushrooms', time: 30, doodle: 'bowl', meals: DINNER,
+    id: 'mushroom-polenta', name: 'Creamy polenta with mushrooms', time: 30, doodle: 'bowl', meals: DINNER, cuisine: 'Italian',
     tagline: 'Soft, cheesy polenta under garlicky mushrooms',
     needs: ['polenta 70g', 'mushroom 150g', 'parmesan 20g'],
     extras: ['butter 15g', 'thyme 2g | sage 2g | rosemary 2g', 'garlic 1clove', 'stock 300ml', 'cream 30ml', 'spinach 30g'],
@@ -396,7 +395,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'spinach-feta-pie', name: 'Spinach & feta pie', time: 45, doodle: 'pie', meals: MAINS,
+    id: 'spinach-feta-pie', name: 'Spinach & feta pie', time: 45, doodle: 'pie', meals: ['dinner', 'lunch'], cuisine: 'Greek',
     tagline: 'Flaky pastry around a herby, cheesy filling',
     needs: ['puffpastry 100g', 'spinach 120g | kale 120g', 'feta 60g'],
     extras: ['eggs 1', 'dill 3g', 'greenonion 2', 'ricotta 50g | cottage 50g', 'sesame 1tsp'],
@@ -408,7 +407,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'tomato-tart', name: 'Tomato & goat cheese tart', time: 35, doodle: 'pie', meals: MAINS,
+    id: 'tomato-tart', name: 'Tomato & goat cheese tart', time: 35, doodle: 'pie', meals: ['lunch', 'dinner'],
     tagline: 'Looks impressive, takes almost no effort',
     needs: ['puffpastry 100g', 'tomato 2 | cherrytomato 150g', 'goatcheese 50g | mozzarella 60g | feta 50g'],
     extras: ['basil 3g | thyme 2g', 'pesto 1tbsp', 'olives 20g', 'redonion 0.25', 'honey 1tsp'],
@@ -420,7 +419,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'kohlrabi-fritters', name: 'Kohlrabi fritters with yogurt', time: 25, doodle: 'stack', meals: MAINS,
+    id: 'kohlrabi-fritters', name: 'Kohlrabi fritters with yogurt', time: 25, doodle: 'stack', meals: ['lunch', 'dinner'],
     tagline: 'Crisp, light fritters from a humble vegetable',
     needs: ['kohlrabi 1', 'eggs 1'],
     extras: ['dill 3g', 'feta 30g', 'greenonion 1', 'yogurt 60g | labneh 60g', 'lemon 0.25', 'carrot 0.5'],
@@ -432,7 +431,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'roasted-okra', name: 'Crispy roasted okra with yogurt', time: 25, doodle: 'tray', meals: MAINS,
+    id: 'roasted-okra', name: 'Crispy roasted okra with yogurt', time: 25, doodle: 'tray', meals: ['dinner', 'lunch'],
     tagline: 'Okra the crunchy way, with a cool dip',
     needs: ['okra 200g', 'yogurt 80g | labneh 80g | greekyogurt 80g'],
     extras: ['lemon 0.25', 'garlic 1clove', 'cilantro 3g', 'chili 0.25', 'tomato 1'],
@@ -444,7 +443,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'tempeh-tacos', name: 'Spiced tempeh tacos', time: 20, doodle: 'taco', meals: MAINS,
+    id: 'tempeh-tacos', name: 'Spiced tempeh tacos', time: 20, doodle: 'taco', meals: ['dinner', 'lunch'],
     tagline: 'Smoky, crumbly and completely plant-based',
     needs: ['tempeh 120g', 'tortillas 3'],
     extras: ['avocado 0.5', 'cabbage 50g | redcabbage 50g', 'lime 0.5', 'hotsauce 1tsp', 'cilantro 3g', 'tomato 1', 'soy 1tsp'],
@@ -456,7 +455,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'labneh-flatbread', name: 'Za’atar flatbread with labneh', time: 25, doodle: 'pie', meals: MAINS,
+    id: 'labneh-flatbread', name: 'Za’atar flatbread with labneh', time: 25, doodle: 'pie', meals: ['lunch', 'dinner'], cuisine: 'Lebanese',
     tagline: 'Hot, herby bread to tear and dip',
     needs: ['pizzadough 120g', 'garlic 1clove'],
     extras: ['labneh 80g | yogurt 80g', 'tomato 1 | cherrytomato 100g', 'cucumber 0.5', 'olives 25g', 'sesame 1tsp', 'mint 2g'],

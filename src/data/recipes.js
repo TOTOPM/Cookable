@@ -1,7 +1,8 @@
 // Each ingredient line is "id amount[unit]" for ONE person, e.g. 'eggs 2', 'rice 75g', 'garlic 1clove'.
 // "a | b" means either one will do (fresh or canned tomatoes).
 // needs: what the dish can't do without. extras: used only if you already have them.
-// meals: when it makes sense to eat it. doodle: the pen sketch on its note (see Doodle.jsx).
+// meals: when it makes sense to eat it, best fit first (it ranks first there).
+// cuisine: where the dish comes from, only when it clearly has one. doodle: the sketch on its note.
 // Diet and low-carb are worked out from the ingredients (see match.js), so they can't drift out of sync.
 
 import { breakfast } from './recipes/breakfast.js';

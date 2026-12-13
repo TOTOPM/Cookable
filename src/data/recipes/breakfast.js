@@ -1,7 +1,6 @@
 // Breakfast & brunch. Line format: see ../recipes.js.
 
 const MORNING = ['breakfast', 'brunch'];
-const ALL_DAY = ['breakfast', 'brunch', 'lunch', 'dinner'];
 const BERRIES = 'strawberry 60g | blueberry 60g | raspberry 60g';
 
 export const breakfast = [
@@ -30,7 +29,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'banana-pancakes', name: 'Two-ingredient banana pancakes', time: 15, doodle: 'stack', meals: MORNING,
+    id: 'banana-pancakes', name: 'Two-ingredient banana pancakes', time: 15, doodle: 'stack', meals: MORNING, cuisine: 'American',
     tagline: 'Fluffy, naturally sweet, no flour needed',
     needs: ['banana 1', 'eggs 2'],
     extras: [BERRIES, 'maple 1tbsp | honey 1tsp', 'butter 10g', 'oats 20g', 'chocolate 10g'],
@@ -76,13 +75,13 @@ export const breakfast = [
     ],
   },
   {
-    id: 'tahini-silan-yogurt', name: 'Tahini & silan yogurt', time: 5, doodle: 'bowl', meals: MORNING,
-    tagline: 'Nutty, sticky-sweet, a Tel Aviv café classic',
+    id: 'tahini-silan-yogurt', name: 'Tahini & date syrup yogurt', time: 5, doodle: 'bowl', meals: MORNING, cuisine: 'Middle Eastern',
+    tagline: 'Nutty, sticky-sweet and ready in a minute',
     needs: ['greekyogurt 170g | yogurt 170g | labneh 150g', 'tahini 1tbsp', 'silan 1tbsp | honey 1tbsp'],
     extras: ['dates 2', 'banana 0.5', 'walnuts 15g | almonds 15g', 'sesame 1tsp'],
     steps: [
       'Spoon the yogurt into a shallow bowl.',
-      'Drizzle over the tahini, then the silan.',
+      'Drizzle over the tahini, then the date syrup.',
       'Top with chopped dates, sliced banana, nuts and sesame.',
     ],
   },
@@ -108,7 +107,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'fruit-salad', name: 'Fruit salad with mint & lime', time: 10, doodle: 'salad', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'fruit-salad', name: 'Fruit salad with mint & lime', time: 10, doodle: 'salad', meals: ['breakfast', 'brunch'],
     tagline: 'Whatever fruit is in the bowl, made bright',
     needs: [
       'apple 1 | pear 1 | peach 1 | plum 2',
@@ -135,7 +134,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'pb-jam-toast', name: 'Peanut butter & jam toast', time: 5, doodle: 'toast', meals: MORNING,
+    id: 'pb-jam-toast', name: 'Peanut butter & jam toast', time: 5, doodle: 'toast', meals: MORNING, cuisine: 'American',
     tagline: 'The childhood classic, on proper toast',
     needs: ['bread 2slice', 'peanut 1tbsp', 'jam 1tbsp'],
     extras: ['banana 0.5', 'strawberry 40g | raspberry 40g'],
@@ -172,7 +171,7 @@ export const breakfast = [
 
   // ---------------------------------------------------------------- more mornings (vegan first)
   {
-    id: 'pan-con-tomate', name: 'Pan con tomate', time: 5, doodle: 'toast', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'pan-con-tomate', name: 'Pan con tomate', time: 5, doodle: 'toast', meals: ['breakfast', 'brunch'], cuisine: 'Spanish',
     tagline: 'Toast rubbed with garlic and ripe tomato, the Spanish way',
     needs: ['bread 2slice | baguette 80g', 'tomato 1', 'garlic 1clove'],
     extras: ['avocado 0.5', 'basil 2g', 'ham 40g', 'olives 20g'],
@@ -184,7 +183,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'chickpea-toast', name: 'Smashed chickpea toast', time: 10, doodle: 'toast', meals: ALL_DAY,
+    id: 'chickpea-toast', name: 'Smashed chickpea toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch', 'lunch'],
     tagline: 'Creamy, lemony and plant-based',
     needs: ['chickpeas 100g', 'bread 1slice | pita 1', 'lemon 0.25'],
     extras: ['avocado 0.5', 'cucumber 0.25', 'chili 0.25', 'parsley 2g | cilantro 2g', 'tahini 1tsp'],
@@ -196,7 +195,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'savory-oats', name: 'Savory oats with greens', time: 15, doodle: 'bowl', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'savory-oats', name: 'Savory oats with greens', time: 15, doodle: 'bowl', meals: ['breakfast', 'brunch'],
     tagline: 'Porridge, but make it a proper meal',
     needs: ['oats 50g', 'stock 200ml | plantmilk 200ml', 'spinach 40g | kale 40g'],
     extras: ['mushroom 60g', 'greenonion 1', 'soy 1tsp', 'chili 0.25', 'sesame 1tsp', 'eggs 1'],
@@ -208,7 +207,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'tofu-tacos', name: 'Tofu breakfast tacos', time: 15, doodle: 'taco', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'tofu-tacos', name: 'Tofu breakfast tacos', time: 15, doodle: 'taco', meals: ['breakfast', 'brunch'], cuisine: 'Mexican',
     tagline: 'Spiced scrambled tofu in warm tortillas',
     needs: ['tofu 120g', 'tortillas 2'],
     extras: ['avocado 0.5', 'tomato 1 | cherrytomato 80g', 'beans 60g', 'cilantro 3g', 'hotsauce 1tsp', 'lime 0.25'],
@@ -232,7 +231,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'hummus-breakfast', name: 'Hummus breakfast plate', time: 5, doodle: 'salad', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'hummus-breakfast', name: 'Hummus breakfast plate', time: 5, doodle: 'salad', meals: ['breakfast', 'brunch'], cuisine: 'Middle Eastern',
     tagline: 'The Middle Eastern morning, no cooking',
     needs: ['hummus 120g', 'pita 1 | bread 1slice', 'tomato 1 | cucumber 1 | cherrytomato 100g'],
     extras: ['olives 25g', 'parsley 3g', 'chickpeas 60g', 'lemon 0.25', 'eggs 1', 'radish 2'],
@@ -244,7 +243,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'mushroom-toast', name: 'Garlic mushrooms on toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'mushroom-toast', name: 'Garlic mushrooms on toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch'],
     tagline: 'Juicy, garlicky mushrooms on crisp toast',
     needs: ['mushroom 150g', 'bread 1slice | baguette 60g', 'garlic 1clove'],
     extras: ['thyme 1g | parsley 2g', 'spinach 30g', 'butter 10g', 'lemon 0.25', 'goatcheese 20g', 'eggs 1'],
@@ -268,7 +267,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'croque', name: 'Croque monsieur', time: 20, doodle: 'sandwich', meals: ['brunch', 'lunch'],
+    id: 'croque', name: 'Croque monsieur', time: 20, doodle: 'sandwich', meals: ['lunch', 'brunch'], cuisine: 'French',
     tagline: 'The Parisian café sandwich, golden and gooey',
     needs: ['bread 2slice', 'ham 50g', 'cheddar 50g | mozzarella 50g', 'milk 80ml'],
     extras: ['butter 15g', 'mustard 1tsp', 'eggs 1'],
@@ -292,7 +291,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'corn-fritters', name: 'Corn fritters', time: 20, doodle: 'stack', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'corn-fritters', name: 'Corn fritters', time: 20, doodle: 'stack', meals: ['brunch', 'lunch'],
     tagline: 'Sweet corn, crisp edges, cool sour cream',
     needs: ['corn 120g | cannedcorn 120g', 'eggs 1'],
     extras: ['greenonion 1', 'cilantro 3g', 'feta 30g', 'sourcream 40g | greekyogurt 40g', 'chili 0.25', 'avocado 0.5'],
@@ -316,7 +315,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'breakfast-quesadilla', name: 'Breakfast quesadilla', time: 10, doodle: 'taco', meals: MORNING,
+    id: 'breakfast-quesadilla', name: 'Breakfast quesadilla', time: 10, doodle: 'taco', meals: MORNING, cuisine: 'Mexican',
     tagline: 'Eggs and melted cheese, folded and crisped',
     needs: ['tortillas 1', 'eggs 2', 'cheddar 30g | mozzarella 30g'],
     extras: ['spinach 20g', 'pepper 0.5', 'greenonion 1', 'hotsauce 1tsp', 'avocado 0.5'],
@@ -328,7 +327,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'cheese-tomato-toastie', name: 'Cheese & tomato toastie', time: 10, doodle: 'sandwich', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'cheese-tomato-toastie', name: 'Cheese & tomato toastie', time: 10, doodle: 'sandwich', meals: ['lunch', 'breakfast', 'brunch'],
     tagline: 'Crunchy, melty, gone in a minute',
     needs: ['bread 2slice', 'cheddar 40g | mozzarella 40g', 'tomato 1 | cherrytomato 80g'],
     extras: ['butter 10g', 'basil 2g', 'pesto 1tsp', 'ham 40g'],
@@ -351,7 +350,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'mushroom-scramble', name: 'Spinach & mushroom scrambled eggs', time: 10, doodle: 'eggs', meals: ALL_DAY,
+    id: 'mushroom-scramble', name: 'Spinach & mushroom scrambled eggs', time: 10, doodle: 'eggs', meals: ['breakfast', 'brunch'],
     tagline: 'A green, savory start to the day',
     needs: ['eggs 2', 'mushroom 80g | spinach 50g'],
     extras: ['spinach 40g', 'butter 10g', 'feta 20g | goatcheese 20g', 'bread 1slice', 'chives 2g'],
@@ -365,7 +364,7 @@ export const breakfast = [
 
   // ---------------------------------------------------------------- savory
   {
-    id: 'french-omelette', name: 'Classic French omelette', time: 5, doodle: 'eggs', meals: ALL_DAY,
+    id: 'french-omelette', name: 'Classic French omelette', time: 5, doodle: 'eggs', meals: ['breakfast', 'brunch', 'lunch'], cuisine: 'French',
     tagline: 'Three eggs, a knob of butter, two minutes',
     needs: ['eggs 3', 'butter 10g'],
     extras: ['chives 2g | parsley 2g', 'cheddar 20g | goatcheese 20g | parmesan 15g', 'mushroom 50g', 'bread 1slice'],
@@ -377,7 +376,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'eggs-purgatory', name: 'Eggs in purgatory', time: 20, doodle: 'pan', meals: ['brunch', 'lunch', 'dinner'],
+    id: 'eggs-purgatory', name: 'Eggs in purgatory', time: 20, doodle: 'pan', meals: ['brunch', 'dinner'], cuisine: 'Italian',
     tagline: 'Eggs poached in a garlicky tomato sauce, from the cupboard',
     needs: ['eggs 2', 'cannedtomato 200g', 'garlic 2clove'],
     extras: ['onion 0.25', 'chili 0.25', 'basil 3g | parsley 3g', 'parmesan 15g', 'bread 1slice'],
@@ -389,7 +388,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'scrambled-toast', name: 'Soft scrambled eggs on toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'scrambled-toast', name: 'Soft scrambled eggs on toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch'],
     tagline: 'Slow, buttery, and done before the coffee',
     needs: ['eggs 2', 'bread 1slice', 'butter 10g'],
     extras: ['chives 2g', 'cheddar 15g | goatcheese 20g', 'spinach 20g', 'tomato 1', 'chili 0.25'],
@@ -401,7 +400,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'avocado-toast', name: 'Loaded avocado toast', time: 10, doodle: 'toast', meals: ALL_DAY,
+    id: 'avocado-toast', name: 'Loaded avocado toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch', 'lunch'],
     tagline: 'A proper meal when you’re short on time',
     needs: ['bread 1slice', 'avocado 0.5'],
     extras: ['eggs 1', 'lime 0.25 | lemon 0.25', 'chili 0.25', 'cherrytomato 60g | tomato 0.5', 'feta 20g', 'radish 2'],
@@ -413,7 +412,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'smoked-salmon-toast', name: 'Smoked salmon & cream cheese toast', time: 5, doodle: 'fish', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'smoked-salmon-toast', name: 'Smoked salmon & cream cheese toast', time: 5, doodle: 'fish', meals: ['breakfast', 'brunch'],
     tagline: 'Deli-style, no bagel required',
     needs: ['bread 1slice | baguette 60g', 'creamcheese 40g', 'smokedsalmon 50g'],
     extras: ['dill 2g | chives 2g', 'capers 1tsp', 'redonion 0.25', 'lemon 0.25', 'cucumber 0.25'],
@@ -425,8 +424,8 @@ export const breakfast = [
     ],
   },
   {
-    id: 'israeli-breakfast', name: 'Israeli breakfast plate', time: 15, doodle: 'eggs', meals: ['breakfast', 'brunch', 'lunch'],
-    tagline: 'Chopped salad, eggs, and something to dip',
+    id: 'israeli-breakfast', name: 'Israeli breakfast plate', time: 15, doodle: 'eggs', meals: ['breakfast', 'brunch'], cuisine: 'Israeli',
+    tagline: 'Finely chopped salad, eggs, cheeses and dips',
     needs: ['tomato 1', 'cucumber 1', 'eggs 2'],
     extras: ['redonion 0.25 | onion 0.25', 'lemon 0.25', 'parsley 3g', 'feta 30g | cottage 80g', 'labneh 60g | yogurt 60g', 'pita 1 | bread 1slice', 'olives 25g', 'avocado 0.5'],
     steps: [
@@ -437,7 +436,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'labneh-plate', name: 'Labneh & za’atar plate', time: 5, doodle: 'salad', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'labneh-plate', name: 'Labneh & za’atar plate', time: 5, doodle: 'salad', meals: ['breakfast', 'brunch'], cuisine: 'Lebanese',
     tagline: 'Tangy, herby and made for tearing bread',
     needs: ['labneh 100g', 'pita 1 | bread 1slice', 'tomato 1 | cucumber 1 | cherrytomato 100g'],
     extras: ['olives 30g', 'mint 2g', 'radish 3', 'eggs 1', 'sesame 1tsp'],
@@ -461,7 +460,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'turkish-eggs', name: 'Turkish eggs', time: 15, doodle: 'eggs', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'turkish-eggs', name: 'Turkish eggs', time: 15, doodle: 'eggs', meals: ['breakfast', 'brunch'], cuisine: 'Turkish',
     tagline: 'Poached eggs on garlicky yogurt with chili butter',
     needs: ['eggs 2', 'greekyogurt 120g | yogurt 120g | labneh 120g', 'butter 15g'],
     extras: ['garlic 1clove', 'dill 2g | mint 2g', 'chili 0.25', 'bread 1slice | pita 1'],
@@ -473,7 +472,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'veggie-omelette', name: 'Veggie omelette', time: 10, doodle: 'eggs', meals: ALL_DAY,
+    id: 'veggie-omelette', name: 'Veggie omelette', time: 10, doodle: 'eggs', meals: ['breakfast', 'brunch', 'lunch'],
     tagline: 'Whatever veg is left, folded into eggs',
     needs: ['eggs 3', 'pepper 0.5 | spinach 30g | mushroom 60g | tomato 1 | zucchini 0.5 | kale 30g'],
     extras: ['cheddar 20g | feta 20g | goatcheese 20g | mozzarella 20g', 'onion 0.25 | greenonion 1', 'butter 10g', 'chives 2g | parsley 2g', 'chili 0.25'],
@@ -484,7 +483,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'ham-cheese-omelette', name: 'Ham & cheese omelette', time: 10, doodle: 'eggs', meals: ALL_DAY,
+    id: 'ham-cheese-omelette', name: 'Ham & cheese omelette', time: 10, doodle: 'eggs', meals: ['breakfast', 'brunch'],
     tagline: 'The diner favorite, ready in ten',
     needs: ['eggs 3', 'ham 50g', 'cheddar 25g | mozzarella 25g'],
     extras: ['butter 10g', 'chives 2g', 'mushroom 50g', 'tomato 1'],
@@ -496,7 +495,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'spinach-feta-eggs', name: 'Spinach & feta baked eggs', time: 20, doodle: 'eggs', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'spinach-feta-eggs', name: 'Spinach & feta baked eggs', time: 20, doodle: 'eggs', meals: ['breakfast', 'brunch'],
     tagline: 'Eggs nestled in garlicky greens and salty cheese',
     needs: ['eggs 2', 'spinach 80g | kale 80g', 'feta 40g'],
     extras: ['garlic 1clove', 'greenonion 1 | redonion 0.25', 'cherrytomato 60g', 'chili 0.25', 'bread 1slice'],
@@ -508,7 +507,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'green-shakshuka', name: 'Green shakshuka', time: 20, doodle: 'pan', meals: ['brunch', 'lunch', 'dinner'],
+    id: 'green-shakshuka', name: 'Green shakshuka', time: 20, doodle: 'pan', meals: ['brunch', 'dinner'], cuisine: 'North African',
     tagline: 'Leeks, greens and herbs with soft eggs',
     needs: ['eggs 2', 'spinach 80g | kale 80g', 'leek 0.5 | greenonion 2'],
     extras: ['feta 30g | goatcheese 30g', 'cilantro 3g | parsley 3g', 'garlic 1clove', 'zucchini 0.5', 'jalapeno 1 | chili 0.25', 'labneh 40g | yogurt 40g'],
@@ -520,7 +519,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'shakshuka', name: 'Shakshuka', time: 25, doodle: 'pan', meals: ['brunch', 'lunch', 'dinner'],
+    id: 'shakshuka', name: 'Shakshuka', time: 25, doodle: 'pan', meals: ['brunch', 'dinner'], cuisine: 'North African',
     tagline: 'Eggs poached in a spiced tomato and pepper sauce',
     needs: ['eggs 2', 'tomato 2 | cannedtomato 200g', 'onion 0.5', 'garlic 1clove', 'pepper 0.5'],
     extras: ['feta 25g', 'spinach 30g', 'chili 0.25', 'cilantro 3g | parsley 3g', 'tomatopaste 1tsp', 'bread 1slice | pita 1'],
@@ -532,7 +531,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'frittata', name: 'Clear-out-the-fridge frittata', time: 25, doodle: 'pan', meals: ['brunch', 'lunch', 'dinner'],
+    id: 'frittata', name: 'Clear-out-the-fridge frittata', time: 25, doodle: 'pan', meals: ['brunch', 'lunch'], cuisine: 'Italian',
     tagline: 'Every last vegetable, baked into eggs',
     needs: ['eggs 3', 'feta 30g | cheddar 30g | goatcheese 30g | parmesan 20g', 'spinach 30g | zucchini 0.5 | mushroom 60g | pepper 0.5 | broccoli 80g | asparagus 60g'],
     extras: ['onion 0.25 | greenonion 1', 'tomato 1 | cherrytomato 60g', 'potato 1', 'bacon 2 | ham 40g', 'basil 2g | parsley 2g'],
@@ -544,7 +543,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'tofu-scramble', name: 'Tofu scramble', time: 15, doodle: 'pan', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'tofu-scramble', name: 'Tofu scramble', time: 15, doodle: 'pan', meals: ['breakfast', 'brunch'],
     tagline: 'A hearty plant-based take on scrambled eggs',
     needs: ['tofu 150g', 'spinach 40g | kale 40g | pepper 0.5 | mushroom 60g', 'onion 0.25 | greenonion 1'],
     extras: ['tomato 1 | cherrytomato 60g', 'avocado 0.5', 'bread 1slice', 'chili 0.25', 'soy 1tsp'],
@@ -556,7 +555,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'breakfast-burrito', name: 'Breakfast burrito', time: 15, doodle: 'taco', meals: ['breakfast', 'brunch', 'lunch'],
+    id: 'breakfast-burrito', name: 'Breakfast burrito', time: 15, doodle: 'taco', meals: ['breakfast', 'brunch'], cuisine: 'Mexican',
     tagline: 'Eggs, cheese and beans, wrapped to go',
     needs: ['tortillas 1', 'eggs 2', 'cheddar 25g'],
     extras: ['beans 60g', 'avocado 0.5', 'pepper 0.5', 'jalapeno 1 | chili 0.25', 'onion 0.25', 'bacon 2 | sausage 1', 'hotsauce 1tsp'],
@@ -568,7 +567,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'fry-up', name: 'Full breakfast fry-up', time: 25, doodle: 'pan', meals: MORNING,
+    id: 'fry-up', name: 'Full breakfast fry-up', time: 25, doodle: 'pan', meals: MORNING, cuisine: 'British',
     tagline: 'A slow weekend plate, all in one pan',
     needs: ['eggs 2', 'sausage 2', 'bread 1slice'],
     extras: ['bacon 2', 'mushroom 60g', 'cherrytomato 80g | tomato 1', 'kidneybeans 80g | whitebeans 80g', 'butter 10g', 'ketchup 1tbsp'],
@@ -580,7 +579,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'potato-hash', name: 'Crispy potato & pepper hash', time: 30, doodle: 'pan', meals: ['breakfast', 'brunch', 'dinner'],
+    id: 'potato-hash', name: 'Crispy potato & pepper hash', time: 30, doodle: 'pan', meals: ['brunch', 'breakfast'],
     tagline: 'Crunchy potatoes, sweet peppers, one pan',
     needs: ['potato 2 | sweetpotato 1', 'onion 0.5 | redonion 0.5', 'pepper 0.5'],
     extras: ['eggs 1', 'chili 0.25', 'bacon 2 | sausage 1', 'cheddar 20g', 'mushroom 50g', 'greenonion 1'],
@@ -592,7 +591,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'brie-apple-baguette', name: 'Brie & apple baguette', time: 10, doodle: 'sandwich', meals: ['brunch', 'lunch'],
+    id: 'brie-apple-baguette', name: 'Brie & apple baguette', time: 10, doodle: 'sandwich', meals: ['lunch', 'brunch'], cuisine: 'French',
     tagline: 'Melting brie, crisp apple, a drizzle of honey',
     needs: ['baguette 100g | bread 2slice', 'brie 60g', 'apple 0.5 | pear 0.5'],
     extras: ['honey 1tsp', 'walnuts 10g', 'arugula 15g', 'ham 40g'],
@@ -604,7 +603,7 @@ export const breakfast = [
     ],
   },
   {
-    id: 'sabich', name: 'Sabich pita', time: 25, doodle: 'taco', meals: ['brunch', 'lunch', 'dinner'],
+    id: 'sabich', name: 'Sabich pita', time: 25, doodle: 'taco', meals: ['lunch', 'brunch'], cuisine: 'Israeli',
     tagline: 'Fried eggplant, egg and tahini, stuffed into pita',
     needs: ['pita 1', 'eggplant 0.5', 'eggs 1'],
     extras: ['tahini 1tbsp', 'hummus 40g', 'cucumber 0.5', 'tomato 0.5', 'parsley 3g', 'hotsauce 1tsp', 'potato 1'],

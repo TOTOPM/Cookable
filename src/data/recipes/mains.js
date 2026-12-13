@@ -1,11 +1,11 @@
 // Everyday mains that work for lunch or dinner. Line format: see ../recipes.js.
+// meals: the first one is where the dish fits best, and it ranks first there.
 
-const MAINS = ['lunch', 'dinner'];
 
 export const mains = [
   // ---------------------------------------------------------------- lunch
   {
-    id: 'tuna-salad', name: 'Lemony tuna salad', time: 10, doodle: 'salad', meals: MAINS,
+    id: 'tuna-salad', name: 'Lemony tuna salad', time: 10, doodle: 'salad', meals: ['lunch', 'dinner'],
     tagline: 'Fresh, crunchy, and properly filling',
     needs: ['tuna 1can', 'cucumber 0.5', 'tomato 1', 'lemon 0.5'],
     extras: ['onion 0.25', 'avocado 0.5', 'eggs 1', 'corn 50g', 'chickpeas 60g'],
@@ -17,7 +17,7 @@ export const mains = [
     ],
   },
   {
-    id: 'tuna-melt', name: 'Tuna melt', time: 10, doodle: 'sandwich', meals: ['lunch'],
+    id: 'tuna-melt', name: 'Tuna melt', time: 10, doodle: 'sandwich', meals: ['lunch'], cuisine: 'American',
     tagline: 'Hot, cheesy and ready in ten',
     needs: ['bread 2slice', 'tuna 1can', 'cheddar 30g | mozzarella 30g'],
     extras: ['redonion 0.25 | onion 0.25', 'lemon 0.25', 'mayo 1tbsp | yogurt 1tbsp', 'tomato 0.5', 'mustard 1tsp'],
@@ -28,7 +28,7 @@ export const mains = [
     ],
   },
   {
-    id: 'greek-salad', name: 'Chunky Greek-style salad', time: 10, doodle: 'salad', meals: MAINS,
+    id: 'greek-salad', name: 'Chunky Greek-style salad', time: 10, doodle: 'salad', meals: ['lunch', 'dinner'], cuisine: 'Greek',
     tagline: 'Big pieces, salty cheese, lots of lemon',
     needs: ['tomato 2 | cherrytomato 150g', 'cucumber 1', 'feta 50g'],
     extras: ['redonion 0.25 | onion 0.25', 'pepper 0.5', 'olives 30g', 'lemon 0.5', 'oregano 2g', 'pita 1 | bread 1slice'],
@@ -50,7 +50,7 @@ export const mains = [
     ],
   },
   {
-    id: 'quesadillas', name: 'Chicken quesadillas', time: 20, doodle: 'taco', meals: MAINS,
+    id: 'quesadillas', name: 'Chicken quesadillas', time: 20, doodle: 'taco', meals: ['lunch', 'dinner'], cuisine: 'Mexican',
     tagline: 'Golden, melty and done in one pan',
     needs: ['tortillas 2', 'chicken 120g | thighs 120g', 'cheddar 50g | mozzarella 50g'],
     extras: ['pepper 0.5', 'onion 0.25', 'corn 40g | cannedcorn 40g', 'avocado 0.5', 'jalapeno 1 | chili 0.25', 'sourcream 30g', 'cilantro 3g'],
@@ -62,7 +62,7 @@ export const mains = [
     ],
   },
   {
-    id: 'burrito-bowl', name: 'Burrito bowl', time: 25, doodle: 'bowl', meals: MAINS,
+    id: 'burrito-bowl', name: 'Burrito bowl', time: 25, doodle: 'bowl', meals: ['lunch', 'dinner'], cuisine: 'Mexican',
     tagline: 'Everything good about a burrito, in a bowl',
     needs: ['rice 75g', 'beans 120g', 'corn 60g | tomato 1 | pepper 0.5'],
     extras: ['avocado 0.5', 'redonion 0.25 | onion 0.25', 'lime 0.5 | lemon 0.25', 'jalapeno 1 | chili 0.25', 'cheddar 20g', 'sourcream 40g | yogurt 40g', 'chicken 120g | thighs 120g', 'cilantro 3g'],
@@ -74,7 +74,7 @@ export const mains = [
     ],
   },
   {
-    id: 'peanut-noodles', name: 'Peanut noodles', time: 15, doodle: 'noodles', meals: MAINS,
+    id: 'peanut-noodles', name: 'Peanut noodles', time: 15, doodle: 'noodles', meals: ['lunch', 'dinner'],
     tagline: 'Pantry staples, takeout energy',
     needs: ['noodles 90g', 'peanut 2tbsp', 'soy 1tbsp', 'garlic 1clove'],
     extras: ['carrot 0.5', 'chili 0.25', 'lemon 0.25', 'pepper 0.5', 'cucumber 0.5'],
@@ -86,7 +86,7 @@ export const mains = [
     ],
   },
   {
-    id: 'tomato-soup', name: 'Tomato soup', time: 30, doodle: 'pot', meals: MAINS,
+    id: 'tomato-soup', name: 'Tomato soup', time: 30, doodle: 'pot', meals: ['lunch', 'dinner'],
     tagline: 'Smooth, warming, and very cheap',
     needs: ['cannedtomato 200g | tomato 3', 'onion 0.5'],
     extras: ['garlic 1clove', 'carrot 0.5', 'cream 30ml | milk 50ml', 'butter 10g', 'basil 3g', 'bread 1slice', 'cheddar 25g'],
@@ -98,7 +98,7 @@ export const mains = [
     ],
   },
   {
-    id: 'minestrone', name: 'Minestrone', time: 35, doodle: 'pot', meals: MAINS,
+    id: 'minestrone', name: 'Minestrone', time: 35, doodle: 'pot', meals: ['lunch', 'dinner'], cuisine: 'Italian',
     tagline: 'A big pot that gets better tomorrow',
     needs: ['cannedtomato 150g', 'onion 0.5', 'carrot 1', 'whitebeans 80g | kidneybeans 80g | chickpeas 80g'],
     extras: ['zucchini 0.5', 'celery 0.5', 'pasta 30g', 'garlic 1clove', 'spinach 30g | kale 30g', 'potato 1', 'parmesan 15g', 'basil 3g | parsley 3g'],
@@ -112,7 +112,7 @@ export const mains = [
 
   // ---------------------------------------------------------------- dinner
   {
-    id: 'chicken-fried-rice', name: 'Chicken fried rice', time: 20, doodle: 'bowl', meals: MAINS,
+    id: 'chicken-fried-rice', name: 'Chicken fried rice', time: 20, doodle: 'bowl', meals: ['dinner', 'lunch'], cuisine: 'Chinese',
     tagline: 'The best thing that ever happened to yesterday’s rice',
     needs: ['rice 75g', 'chicken 120g | thighs 120g', 'eggs 1', 'soy 1tbsp', 'greenonion 2 | onion 0.5 | garlic 1clove'],
     extras: ['carrot 0.5', 'peas 40g | corn 40g', 'pepper 0.5', 'chili 0.25', 'ginger 5g'],
@@ -124,7 +124,7 @@ export const mains = [
     ],
   },
   {
-    id: 'veg-fried-rice', name: 'Veggie fried rice', time: 20, doodle: 'bowl', meals: MAINS,
+    id: 'veg-fried-rice', name: 'Veggie fried rice', time: 20, doodle: 'bowl', meals: ['dinner', 'lunch'], cuisine: 'Chinese',
     tagline: 'Clears out the veg drawer in one pan',
     needs: ['rice 75g', 'eggs 1', 'soy 1tbsp', 'carrot 0.5', 'onion 0.5 | garlic 1clove'],
     extras: ['corn 40g', 'pepper 0.5', 'broccoli 60g', 'mushroom 50g', 'chili 0.25'],
@@ -136,7 +136,7 @@ export const mains = [
     ],
   },
   {
-    id: 'bolognese', name: 'Spaghetti bolognese', time: 45, doodle: 'pasta', meals: MAINS,
+    id: 'bolognese', name: 'Spaghetti bolognese', time: 45, doodle: 'pasta', meals: ['dinner', 'lunch'], cuisine: 'Italian',
     tagline: 'A weeknight ragù with whatever veg needs using',
     needs: ['pasta 90g', 'beef 120g', 'cannedtomato 200g | tomato 3', 'onion 0.5', 'garlic 1clove'],
     extras: ['carrot 0.5', 'celery 0.5', 'mushroom 50g', 'parmesan 15g', 'tomatopaste 1tbsp', 'basil 3g'],
@@ -148,7 +148,7 @@ export const mains = [
     ],
   },
   {
-    id: 'aglio-olio', name: 'Garlic & spinach pasta', time: 15, doodle: 'pasta', meals: MAINS,
+    id: 'aglio-olio', name: 'Garlic & spinach pasta', time: 15, doodle: 'pasta', meals: ['dinner', 'lunch'],
     tagline: 'Five ingredients, fifteen minutes',
     needs: ['pasta 90g', 'garlic 2clove', 'spinach 50g'],
     extras: ['chili 0.25', 'lemon 0.25', 'parmesan 15g', 'mushroom 50g', 'parsley 5g'],
@@ -160,7 +160,7 @@ export const mains = [
     ],
   },
   {
-    id: 'mushroom-pasta', name: 'Creamy mushroom pasta', time: 25, doodle: 'pasta', meals: MAINS,
+    id: 'mushroom-pasta', name: 'Creamy mushroom pasta', time: 25, doodle: 'pasta', meals: ['dinner', 'lunch'],
     tagline: 'Silky without any cream in sight',
     needs: ['pasta 90g', 'mushroom 120g', 'garlic 1clove', 'butter 15g', 'cream 80ml | milk 120ml'],
     extras: ['shallot 1 | onion 0.25', 'spinach 30g', 'parmesan 15g', 'thyme 1g', 'lemon 0.25'],
@@ -172,7 +172,7 @@ export const mains = [
     ],
   },
   {
-    id: 'carbonara', name: 'Bacon carbonara', time: 20, doodle: 'pasta', meals: MAINS,
+    id: 'carbonara', name: 'Bacon carbonara', time: 20, doodle: 'pasta', meals: ['dinner', 'lunch'], cuisine: 'Italian',
     tagline: 'Silky, peppery, four ingredients',
     needs: ['pasta 90g', 'bacon 3', 'eggs 1', 'parmesan 30g'],
     extras: ['garlic 1clove', 'spinach 30g', 'mushroom 50g'],
@@ -184,7 +184,7 @@ export const mains = [
     ],
   },
   {
-    id: 'shrimp-pasta', name: 'Garlic butter shrimp pasta', time: 20, doodle: 'pasta', meals: MAINS,
+    id: 'shrimp-pasta', name: 'Garlic butter shrimp pasta', time: 20, doodle: 'pasta', meals: ['dinner', 'lunch'],
     tagline: 'Restaurant-level, weeknight-easy',
     needs: ['shrimp 120g', 'pasta 90g', 'garlic 2clove', 'butter 15g'],
     extras: ['lemon 0.5', 'chili 0.25', 'spinach 30g', 'tomato 1'],
@@ -196,7 +196,7 @@ export const mains = [
     ],
   },
   {
-    id: 'chickpea-curry', name: 'Chickpea coconut curry', time: 30, doodle: 'pot', meals: MAINS,
+    id: 'chickpea-curry', name: 'Chickpea coconut curry', time: 30, doodle: 'pot', meals: ['dinner', 'lunch'], cuisine: 'Indian',
     tagline: 'A pantry curry that tastes like it took all day',
     needs: ['chickpeas 120g', 'coconut 150ml', 'curry 1tbsp', 'onion 0.5'],
     extras: ['garlic 1clove', 'spinach 40g', 'tomato 1', 'rice 75g', 'sweetpotato 0.5', 'chili 0.25'],
@@ -208,7 +208,7 @@ export const mains = [
     ],
   },
   {
-    id: 'thai-chicken-curry', name: 'Thai chicken curry', time: 30, doodle: 'pot', meals: MAINS,
+    id: 'thai-chicken-curry', name: 'Thai chicken curry', time: 30, doodle: 'pot', meals: ['dinner', 'lunch'], cuisine: 'Thai',
     tagline: 'Faster than delivery, and better',
     needs: ['chicken 150g | thighs 150g', 'coconut 150ml', 'curry 1tbsp'],
     extras: ['rice 75g', 'pepper 0.5', 'zucchini 0.5', 'broccoli 60g', 'garlic 1clove', 'chili 0.25', 'lemon 0.25'],
@@ -220,7 +220,7 @@ export const mains = [
     ],
   },
   {
-    id: 'salmon-potatoes', name: 'Lemon salmon & potatoes', time: 35, doodle: 'fish', meals: MAINS,
+    id: 'salmon-potatoes', name: 'Lemon salmon & potatoes', time: 35, doodle: 'fish', meals: ['dinner'],
     tagline: 'One tray, one lemon, very little washing up',
     needs: ['salmon 150g', 'potato 2', 'lemon 0.5'],
     extras: ['garlic 1clove', 'broccoli 80g', 'zucchini 0.5', 'butter 10g'],
@@ -232,7 +232,7 @@ export const mains = [
     ],
   },
   {
-    id: 'salmon-greens', name: 'Crispy salmon with garlicky greens', time: 20, doodle: 'fish', meals: MAINS,
+    id: 'salmon-greens', name: 'Crispy salmon with garlicky greens', time: 20, doodle: 'fish', meals: ['dinner', 'lunch'],
     tagline: 'Crisp skin, bright greens, no carbs needed',
     needs: ['salmon 150g', 'broccoli 120g | spinach 80g | zucchini 1', 'garlic 1clove'],
     extras: ['lemon 0.5', 'butter 10g', 'chili 0.25', 'soy 1tsp'],
@@ -244,7 +244,7 @@ export const mains = [
     ],
   },
   {
-    id: 'beef-tacos', name: 'Beef tacos', time: 20, doodle: 'taco', meals: MAINS,
+    id: 'beef-tacos', name: 'Beef tacos', time: 20, doodle: 'taco', meals: ['dinner', 'lunch'], cuisine: 'Mexican',
     tagline: 'Taco night, from whatever’s in the fridge',
     needs: ['tortillas 3', 'beef 120g', 'onion 0.5', 'tomato 1 | cannedtomato 80g'],
     extras: ['cheddar 25g', 'lettuce 30g', 'avocado 0.5', 'sourcream 30g', 'jalapeno 1 | chili 0.25', 'lime 0.5 | lemon 0.25', 'cilantro 3g'],
@@ -256,7 +256,7 @@ export const mains = [
     ],
   },
   {
-    id: 'taco-skillet', name: 'Low-carb taco skillet', time: 20, doodle: 'pan', meals: MAINS,
+    id: 'taco-skillet', name: 'Low-carb taco skillet', time: 20, doodle: 'pan', meals: ['dinner', 'lunch'],
     tagline: 'All the taco flavor, none of the shells',
     needs: ['beef 150g', 'pepper 0.5', 'tomato 1 | cannedtomato 100g', 'cheddar 30g'],
     extras: ['onion 0.25', 'avocado 0.5', 'chili 0.25', 'yogurt 40g', 'zucchini 0.5'],
@@ -268,7 +268,7 @@ export const mains = [
     ],
   },
   {
-    id: 'sweetpotato-tacos', name: 'Sweet potato & bean tacos', time: 30, doodle: 'taco', meals: MAINS,
+    id: 'sweetpotato-tacos', name: 'Sweet potato & bean tacos', time: 30, doodle: 'taco', meals: ['dinner', 'lunch'],
     tagline: 'Smoky, sweet and completely plant-based',
     needs: ['tortillas 3', 'sweetpotato 1', 'beans 100g'],
     extras: ['avocado 0.5', 'onion 0.25', 'lemon 0.25', 'chili 0.25', 'corn 40g'],
@@ -280,7 +280,7 @@ export const mains = [
     ],
   },
   {
-    id: 'chicken-stirfry', name: 'Chicken & broccoli stir-fry', time: 20, doodle: 'noodles', meals: MAINS,
+    id: 'chicken-stirfry', name: 'Chicken & broccoli stir-fry', time: 20, doodle: 'noodles', meals: ['dinner', 'lunch'], cuisine: 'Chinese',
     tagline: 'Crunchy greens, garlicky sauce, done in twenty',
     needs: ['chicken 150g | thighs 150g', 'broccoli 120g', 'soy 1tbsp', 'garlic 1clove'],
     extras: ['rice 75g', 'noodles 80g', 'carrot 0.5', 'pepper 0.5', 'chili 0.25', 'mushroom 50g'],
@@ -292,7 +292,7 @@ export const mains = [
     ],
   },
   {
-    id: 'veg-noodles', name: 'Mushroom & broccoli noodles', time: 15, doodle: 'noodles', meals: MAINS,
+    id: 'veg-noodles', name: 'Mushroom & broccoli noodles', time: 15, doodle: 'noodles', meals: ['dinner', 'lunch'],
     tagline: 'A fast, savory wok of greens and noodles',
     needs: ['noodles 90g', 'mushroom 80g | broccoli 100g', 'soy 1tbsp', 'garlic 1clove'],
     extras: ['carrot 0.5', 'pepper 0.5', 'chili 0.25', 'peanut 1tbsp', 'onion 0.25'],
@@ -304,7 +304,7 @@ export const mains = [
     ],
   },
   {
-    id: 'beef-broccoli', name: 'Beef & broccoli', time: 20, doodle: 'bowl', meals: MAINS,
+    id: 'beef-broccoli', name: 'Beef & broccoli', time: 20, doodle: 'bowl', meals: ['dinner', 'lunch'], cuisine: 'Chinese',
     tagline: 'Savory, garlicky and on the table fast',
     needs: ['beef 150g', 'broccoli 120g', 'soy 1tbsp', 'garlic 1clove'],
     extras: ['rice 75g', 'chili 0.25', 'carrot 0.5', 'onion 0.25'],
@@ -316,7 +316,7 @@ export const mains = [
     ],
   },
   {
-    id: 'yogurt-chicken', name: 'Yogurt-marinated chicken', time: 30, doodle: 'tray', meals: MAINS,
+    id: 'yogurt-chicken', name: 'Yogurt-marinated chicken', time: 30, doodle: 'tray', meals: ['dinner', 'lunch'],
     tagline: 'Juicy chicken with a cool, lemony sauce',
     needs: ['thighs 150g | chicken 150g', 'yogurt 100g | greekyogurt 100g', 'lemon 0.5'],
     extras: ['rice 75g', 'tomato 1', 'cucumber 0.5', 'garlic 1clove', 'chickpeas 60g'],
@@ -340,7 +340,7 @@ export const mains = [
     ],
   },
   {
-    id: 'chicken-zucchini', name: 'Garlic chicken & zucchini', time: 20, doodle: 'pan', meals: MAINS,
+    id: 'chicken-zucchini', name: 'Garlic chicken & zucchini', time: 20, doodle: 'pan', meals: ['dinner', 'lunch'],
     tagline: 'A quick, juicy one-pan dinner',
     needs: ['chicken 150g | thighs 150g', 'zucchini 1', 'garlic 1clove'],
     extras: ['lemon 0.25', 'parmesan 15g', 'cherrytomato 80g | tomato 1', 'chili 0.25', 'butter 10g', 'basil 3g'],
@@ -364,7 +364,7 @@ export const mains = [
     ],
   },
   {
-    id: 'loaded-sweetpotato', name: 'Loaded sweet potato', time: 40, doodle: 'tray', meals: MAINS,
+    id: 'loaded-sweetpotato', name: 'Loaded sweet potato', time: 40, doodle: 'tray', meals: ['dinner', 'lunch'],
     tagline: 'Crispy skin, stuffed and very filling',
     needs: ['sweetpotato 1', 'beans 100g', 'cheddar 30g | feta 30g'],
     extras: ['sourcream 40g | yogurt 40g', 'corn 40g | cannedcorn 40g', 'avocado 0.5', 'chili 0.25', 'greenonion 1 | onion 0.25'],
@@ -376,7 +376,7 @@ export const mains = [
     ],
   },
   {
-    id: 'veggie-chili', name: 'Veggie chili', time: 35, doodle: 'pot', meals: MAINS,
+    id: 'veggie-chili', name: 'Veggie chili', time: 35, doodle: 'pot', meals: ['dinner', 'lunch'],
     tagline: 'A big, smoky pot that freezes beautifully',
     needs: ['beans 150g', 'cannedtomato 200g', 'onion 0.5', 'pepper 0.5'],
     extras: ['corn 40g | cannedcorn 40g', 'kidneybeans 80g', 'chili 0.25', 'garlic 1clove', 'rice 75g', 'cheddar 20g', 'sourcream 40g | yogurt 40g', 'avocado 0.5', 'cilantro 3g'],
@@ -400,7 +400,7 @@ export const mains = [
     ],
   },
   {
-    id: 'risotto', name: 'Mushroom risotto', time: 40, doodle: 'bowl', meals: ['dinner'],
+    id: 'risotto', name: 'Mushroom risotto', time: 40, doodle: 'bowl', meals: ['dinner'], cuisine: 'Italian',
     tagline: 'Twenty minutes of stirring, worth every one',
     needs: ['rice 80g', 'mushroom 120g', 'onion 0.5 | shallot 1', 'butter 20g', 'parmesan 30g', 'stock 400ml'],
     extras: ['garlic 1clove', 'spinach 30g', 'lemon 0.25'],
@@ -412,7 +412,7 @@ export const mains = [
     ],
   },
   {
-    id: 'egg-curry', name: 'Spiced egg & spinach curry', time: 25, doodle: 'pot', meals: MAINS,
+    id: 'egg-curry', name: 'Spiced egg & spinach curry', time: 25, doodle: 'pot', meals: ['dinner', 'lunch'], cuisine: 'Indian',
     tagline: 'A rich, low-carb curry from the egg box',
     needs: ['eggs 2', 'spinach 60g', 'cannedtomato 150g | tomato 2', 'onion 0.5'],
     extras: ['coconut 80ml', 'curry 1tbsp', 'garlic 1clove', 'chili 0.25', 'yogurt 40g', 'rice 75g'],
@@ -424,7 +424,7 @@ export const mains = [
     ],
   },
   {
-    id: 'pomodoro', name: 'Pasta al pomodoro', time: 20, doodle: 'pasta', meals: MAINS,
+    id: 'pomodoro', name: 'Pasta al pomodoro', time: 20, doodle: 'pasta', meals: ['dinner', 'lunch'], cuisine: 'Italian',
     tagline: 'The simple tomato pasta Italians actually eat',
     needs: ['pasta 90g', 'cannedtomato 200g', 'garlic 2clove'],
     extras: ['basil 4g', 'parmesan 15g', 'butter 10g', 'chili 0.25', 'onion 0.25'],
@@ -436,7 +436,7 @@ export const mains = [
     ],
   },
   {
-    id: 'aglio-e-olio', name: 'Spaghetti aglio e olio', time: 15, doodle: 'pasta', meals: MAINS,
+    id: 'aglio-e-olio', name: 'Spaghetti aglio e olio', time: 15, doodle: 'pasta', meals: ['dinner', 'lunch'], cuisine: 'Italian',
     tagline: 'Garlic, oil, chili: the midnight pasta',
     needs: ['pasta 90g', 'garlic 3clove'],
     extras: ['chili 0.25', 'parsley 4g', 'parmesan 15g', 'lemon 0.25', 'breadcrumbs 15g'],
@@ -448,7 +448,7 @@ export const mains = [
     ],
   },
   {
-    id: 'egg-fried-rice', name: 'Egg fried rice', time: 15, doodle: 'bowl', meals: MAINS,
+    id: 'egg-fried-rice', name: 'Egg fried rice', time: 15, doodle: 'bowl', meals: ['lunch', 'dinner'], cuisine: 'Chinese',
     tagline: 'Three ingredients, five minutes in the wok',
     needs: ['rice 75g', 'eggs 2', 'onion 0.5 | garlic 1clove | greenonion 2'],
     extras: ['soy 1tbsp', 'peas 40g', 'greenonion 1', 'chili 0.25', 'sesame 1tsp'],
