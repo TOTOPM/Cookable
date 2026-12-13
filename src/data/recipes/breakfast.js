@@ -67,7 +67,7 @@ export const breakfast = [
   {
     id: 'yogurt-bowl', name: 'Yogurt & fruit bowl', time: 5, doodle: 'bowl', meals: MORNING,
     tagline: 'Cold, creamy and ready in five',
-    needs: ['greekyogurt 170g | yogurt 170g', `${BERRIES} | banana 1 | mango 80g | kiwi 1 | peach 1`],
+    needs: ['greekyogurt 170g | yogurt 170g', `${BERRIES} | banana 1 | mango 80g | kiwi 1 | peach 1 | plum 1 | cherry 80g | apricot 2 | grapes 80g`],
     extras: ['oats 20g', 'honey 1tsp | maple 1tsp | silan 1tsp', 'almonds 10g | walnuts 10g', 'peanut 1tbsp'],
     steps: [
       'Spoon the yogurt into a bowl.',

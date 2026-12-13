@@ -5,6 +5,7 @@
 // Diet and low-carb are worked out from the ingredients (see match.js), so they can't drift out of sync.
 
 import { breakfast } from './recipes/breakfast.js';
+import { lunch } from './recipes/lunch.js';
 
 const MAINS = ['lunch', 'dinner'];
 
@@ -432,4 +433,4 @@ const mains = [
   },
 ];
 
-export const recipes = [...breakfast, ...mains];
+export const recipes = [...breakfast, ...lunch, ...mains];
