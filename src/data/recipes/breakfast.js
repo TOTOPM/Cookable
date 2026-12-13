@@ -172,6 +172,30 @@ export const breakfast = [
 
   // ---------------------------------------------------------------- savory
   {
+    id: 'french-omelette', name: 'Classic French omelette', time: 5, doodle: 'pan', meals: ALL_DAY,
+    tagline: 'Three eggs, a knob of butter, two minutes',
+    needs: ['eggs 3', 'butter 10g'],
+    extras: ['chives 2g | parsley 2g', 'cheddar 20g | goatcheese 20g | parmesan 15g', 'mushroom 50g', 'bread 1slice'],
+    steps: [
+      'Beat the eggs well with a pinch of salt.',
+      'Melt the butter in a small pan over medium heat until foaming.',
+      'Pour in the eggs and stir quickly with a fork while shaking the pan, until just set but still soft.',
+      'Add cheese and herbs, roll onto a plate seam-side down.',
+    ],
+  },
+  {
+    id: 'eggs-purgatory', name: 'Eggs in purgatory', time: 20, doodle: 'pan', meals: ['brunch', 'lunch', 'dinner'],
+    tagline: 'Eggs poached in a garlicky tomato sauce, from the cupboard',
+    needs: ['eggs 2', 'cannedtomato 200g', 'garlic 2clove'],
+    extras: ['onion 0.25', 'chili 0.25', 'basil 3g | parsley 3g', 'parmesan 15g', 'bread 1slice'],
+    steps: [
+      'Fry the sliced garlic (and onion) in olive oil with chili flakes until fragrant.',
+      'Add the tomatoes and a pinch of salt and sugar; simmer 8 minutes.',
+      'Make two wells and crack in the eggs.',
+      'Cover and cook 5–6 minutes until the whites set. Finish with herbs and parmesan.',
+    ],
+  },
+  {
     id: 'scrambled-toast', name: 'Soft scrambled eggs on toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch', 'lunch'],
     tagline: 'Slow, buttery, and done before the coffee',
     needs: ['eggs 2', 'bread 1slice', 'butter 10g'],
