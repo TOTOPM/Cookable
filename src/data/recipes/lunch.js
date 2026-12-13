@@ -116,7 +116,7 @@ export const lunch = [
   {
     id: 'kohlrabi-slaw', name: 'Kohlrabi & apple slaw', time: 10, doodle: 'salad', meals: MAINS,
     tagline: 'Crunchy, cool and gone in minutes',
-    needs: ['kohlrabi 1', 'apple 1 | pear 1', 'lemon 0.5'],
+    needs: ['kohlrabi 0.5', 'apple 0.5 | pear 0.5', 'lemon 0.25'],
     extras: ['dill 3g | mint 3g', 'yogurt 40g | mayo 1tbsp', 'walnuts 15g', 'carrot 0.5'],
     steps: [
       'Peel the kohlrabi and cut it into matchsticks with the apple.',
@@ -140,7 +140,7 @@ export const lunch = [
   {
     id: 'nicoise', name: 'Tuna niçoise salad', time: 20, doodle: 'fish', meals: MAINS, cuisine: 'French',
     tagline: 'Potatoes, green beans, eggs and tuna, French style',
-    needs: ['tuna 1can', 'potato 2', 'greenbeans 80g', 'eggs 1'],
+    needs: ['tuna 1can', 'potato 1.5', 'greenbeans 80g', 'eggs 1'],
     extras: ['olives 25g', 'cherrytomato 80g | tomato 1', 'lettuce 40g', 'capers 1tsp', 'mustard 1tsp', 'redonion 0.25'],
     steps: [
       'Boil the potatoes for 15 minutes, adding the green beans for the last 4 and the egg for the last 9.',
@@ -176,7 +176,7 @@ export const lunch = [
   {
     id: 'smoked-salmon-potato', name: 'Smoked salmon potato salad', time: 25, doodle: 'salad', meals: MAINS,
     tagline: 'Creamy, dilly and a little bit special',
-    needs: ['potato 2', 'smokedsalmon 60g', 'dill 4g | chives 4g'],
+    needs: ['potato 1.5', 'smokedsalmon 60g', 'dill 4g | chives 4g'],
     extras: ['sourcream 40g | creamcheese 30g | greekyogurt 40g', 'capers 1tsp', 'redonion 0.25 | shallot 1', 'lemon 0.25', 'cucumber 0.5'],
     steps: [
       'Boil the potatoes until tender, about 15 minutes. Cool a little and halve.',
@@ -448,7 +448,7 @@ export const lunch = [
   {
     id: 'pea-mint-soup', name: 'Pea & mint soup', time: 20, doodle: 'pot', meals: MAINS,
     tagline: 'Bright green, sweet and fresh',
-    needs: ['peas 150g', 'leek 0.5 | onion 0.5 | greenonion 2', 'stock 300ml'],
+    needs: ['peas 150g', 'leek 0.5 | onion 0.5 | greenonion 2', 'stock 250ml'],
     extras: ['mint 4g', 'cream 30ml | sourcream 30g', 'feta 25g', 'butter 10g', 'bread 1slice'],
     steps: [
       'Soften the leek or onion in butter for 5 minutes.',
@@ -460,7 +460,7 @@ export const lunch = [
   {
     id: 'leek-potato-soup', name: 'Leek & potato soup', time: 35, doodle: 'pot', meals: MAINS,
     tagline: 'Velvety, mild and very comforting',
-    needs: ['leek 1', 'potato 2', 'stock 400ml'],
+    needs: ['leek 0.5', 'potato 1', 'stock 300ml'],
     extras: ['butter 15g', 'cream 40ml | milk 80ml', 'chives 3g', 'garlic 1clove', 'bread 1slice'],
     steps: [
       'Slice the leek and soften it in butter for 10 minutes without browning.',
@@ -472,7 +472,7 @@ export const lunch = [
   {
     id: 'squash-soup', name: 'Roasted squash soup', time: 40, doodle: 'pot', meals: MAINS,
     tagline: 'Sweet, golden and silky',
-    needs: ['butternut 350g | pumpkin 350g', 'onion 0.5', 'stock 400ml'],
+    needs: ['butternut 250g | pumpkin 250g', 'onion 0.25', 'stock 300ml'],
     extras: ['ginger 5g', 'coconut 60ml | cream 40ml', 'sage 2g', 'garlic 1clove', 'chili 0.25', 'pinenuts 10g'],
     steps: [
       'Roast the cubed squash and onion with oil at 220°C for 25 minutes.',

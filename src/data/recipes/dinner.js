@@ -5,10 +5,10 @@ const DINNER = ['dinner'];
 export const dinner = [
   // ---------------------------------------------------------------- chicken & turkey
   {
-    id: 'roast-chicken', name: 'Lemon & rosemary roast chicken', time: 90, doodle: 'roast', meals: DINNER,
+    id: 'roast-chicken', name: 'Lemon & rosemary roast chicken', time: 90, doodle: 'roast', meals: DINNER, serves: 4, keeps: '3 days',
     tagline: 'Crisp skin, juicy meat, potatoes roasted in the drippings',
-    needs: ['wholechicken 0.25', 'potato 2', 'lemon 0.5'],
-    extras: ['rosemary 2g | thyme 2g', 'garlic 1clove', 'carrot 1', 'onion 0.5 | redonion 0.5', 'butter 10g'],
+    needs: ['wholechicken 1', 'potato 6', 'lemon 1'],
+    extras: ['rosemary 5g | thyme 5g', 'garlic 4clove', 'carrot 3', 'onion 2 | redonion 2', 'butter 30g'],
     steps: [
       'Heat the oven to 200°C. Rub the chicken with butter or oil, salt and pepper.',
       'Stuff it with the squeezed lemon halves, garlic and rosemary.',
@@ -17,12 +17,12 @@ export const dinner = [
     ],
   },
   {
-    id: 'chicken-soup', name: 'Chicken soup', time: 90, doodle: 'pot', meals: ['dinner', 'lunch'],
+    id: 'chicken-soup', name: 'Chicken soup', time: 90, doodle: 'pot', meals: ['dinner', 'lunch'], serves: 6, keeps: '4 days, or freeze it',
     tagline: 'The slow, golden pot that fixes everything',
-    needs: ['wholechicken 0.25 | thighs 200g', 'carrot 1', 'celery 1 | leek 0.5'],
-    extras: ['onion 0.5', 'dill 4g', 'parsley 4g', 'noodles 40g | ricenoodles 40g', 'potato 1', 'zucchini 0.5'],
+    needs: ['wholechicken 1 | thighs 900g', 'carrot 3', 'celery 3 | leek 2'],
+    extras: ['onion 1', 'dill 15g', 'parsley 15g', 'noodles 200g | ricenoodles 200g', 'potato 2', 'zucchini 1'],
     steps: [
-      'Put the chicken in a pot with cold water to cover, bring to a simmer and skim.',
+      'Put the chicken in a big pot with about 3 litres of cold water, bring to a simmer and skim.',
       'Add the onion, carrot, celery, leek and parsley stalks.',
       'Simmer gently for an hour, then lift out the chicken and shred the meat.',
       'Return the meat, add cooked noodles and plenty of dill. Season well.',
@@ -92,7 +92,7 @@ export const dinner = [
     id: 'schnitzel', name: 'Crispy schnitzel', time: 25, doodle: 'pan', meals: ['dinner', 'lunch'], cuisine: 'Austrian',
     tagline: 'Golden, crunchy, and best with a squeeze of lemon',
     needs: ['chicken 150g | turkey 150g | porkchops 1', 'breadcrumbs 40g', 'eggs 1'],
-    extras: ['lemon 0.5', 'potato 2', 'cucumber 1', 'mustard 1tsp', 'sesame 1tsp', 'dill 2g'],
+    extras: ['lemon 0.5', 'potato 1.5', 'cucumber 1', 'mustard 1tsp', 'sesame 1tsp', 'dill 2g'],
     steps: [
       'Pound the meat thin between two sheets of baking paper.',
       'Dip in seasoned flour, then beaten egg, then breadcrumbs mixed with sesame.',
@@ -130,7 +130,7 @@ export const dinner = [
     id: 'garlic-butter-steak', name: 'Garlic butter steak or chops', time: 20, doodle: 'pan', meals: DINNER,
     tagline: 'A steakhouse dinner from one pan',
     needs: ['steak 200g | lambchops 3', 'butter 20g', 'garlic 2clove'],
-    extras: ['rosemary 2g | thyme 2g', 'potato 2', 'asparagus 100g | greenbeans 100g', 'arugula 30g', 'mushroom 80g'],
+    extras: ['rosemary 2g | thyme 2g', 'potato 1.5', 'asparagus 100g | greenbeans 100g', 'arugula 30g', 'mushroom 80g'],
     steps: [
       'Take the steak out 20 minutes ahead and season generously.',
       'Sear in a smoking-hot pan, 2–3 minutes a side for medium-rare (chops: 3 minutes a side).',
@@ -151,10 +151,10 @@ export const dinner = [
     ],
   },
   {
-    id: 'beef-stew', name: 'Slow beef stew', time: 150, doodle: 'pot', meals: DINNER,
+    id: 'beef-stew', name: 'Slow beef stew', time: 150, doodle: 'pot', meals: DINNER, serves: 4, keeps: '4 days, and it gets better',
     tagline: 'Fall-apart beef in a deep, rich gravy',
-    needs: ['stewbeef 200g', 'carrot 1', 'onion 0.5', 'potato 2'],
-    extras: ['celery 1', 'tomatopaste 1tbsp', 'stock 300ml', 'thyme 2g | rosemary 2g', 'mushroom 80g', 'garlic 2clove'],
+    needs: ['stewbeef 800g', 'carrot 4', 'onion 2', 'potato 6'],
+    extras: ['celery 2', 'tomatopaste 2tbsp', 'stock 1000ml', 'thyme 5g | rosemary 5g', 'mushroom 250g', 'garlic 3clove'],
     steps: [
       'Toss the beef in seasoned flour and brown well in batches.',
       'Soften the onion, celery and garlic, then stir in the tomato paste.',
@@ -166,7 +166,7 @@ export const dinner = [
     id: 'lamb-chops', name: 'Lamb chops with mint yogurt', time: 25, doodle: 'skewer', meals: DINNER,
     tagline: 'Charred chops and a cool, herby sauce',
     needs: ['lambchops 3', 'garlic 2clove', 'mint 4g | rosemary 2g'],
-    extras: ['greekyogurt 60g | yogurt 60g', 'lemon 0.5', 'couscous 60g | potato 2', 'tomato 1'],
+    extras: ['greekyogurt 60g | yogurt 60g', 'lemon 0.5', 'couscous 60g | potato 1.5', 'tomato 1'],
     steps: [
       'Rub the chops with garlic, oil, salt and chopped rosemary.',
       'Grill or pan-fry 3 minutes a side, then rest.',
@@ -190,7 +190,7 @@ export const dinner = [
     id: 'pork-apples', name: 'Pork chops with apples & sage', time: 30, doodle: 'pan', meals: DINNER,
     tagline: 'Savory chops with soft, sweet apples',
     needs: ['porkchops 1', 'apple 1', 'onion 0.5'],
-    extras: ['sage 2g | thyme 2g', 'mustard 1tsp', 'butter 15g', 'cream 30ml', 'potato 2', 'stock 80ml'],
+    extras: ['sage 2g | thyme 2g', 'mustard 1tsp', 'butter 15g', 'cream 30ml', 'potato 1.5', 'stock 80ml'],
     steps: [
       'Season the chop and sear it 4 minutes a side. Rest on a plate.',
       'In the same pan, fry sliced onion and apple in butter with sage until golden.',
@@ -201,7 +201,7 @@ export const dinner = [
   {
     id: 'sausage-peppers', name: 'Sausages & peppers with polenta', time: 35, doodle: 'pan', meals: DINNER,
     tagline: 'Hearty, saucy and great with soft polenta',
-    needs: ['sausage 2', 'pepper 1', 'polenta 60g | potato 2'],
+    needs: ['sausage 2', 'pepper 1', 'polenta 60g | potato 1.5'],
     extras: ['onion 0.5 | redonion 0.5', 'cannedtomato 100g', 'oregano 2g', 'garlic 1clove', 'parmesan 15g'],
     steps: [
       'Brown the sausages, then set aside.',
@@ -227,7 +227,7 @@ export const dinner = [
   {
     id: 'fish-chips', name: 'Oven fish & chips', time: 40, doodle: 'fish', meals: DINNER, cuisine: 'British',
     tagline: 'The chippy classic, without the deep fryer',
-    needs: ['whitefish 160g', 'potato 2', 'breadcrumbs 30g'],
+    needs: ['whitefish 160g', 'potato 1.5', 'breadcrumbs 30g'],
     extras: ['lemon 0.5', 'peas 80g', 'mayo 1tbsp | greekyogurt 2tbsp', 'capers 1tsp', 'eggs 1', 'dill 2g'],
     steps: [
       'Cut the potatoes into wedges, toss with oil and roast at 220°C for 30 minutes.',
@@ -395,10 +395,10 @@ export const dinner = [
     ],
   },
   {
-    id: 'spinach-feta-pie', name: 'Spinach & feta pie', time: 45, doodle: 'pie', meals: ['dinner', 'lunch'], cuisine: 'Greek',
+    id: 'spinach-feta-pie', name: 'Spinach & feta pie', time: 45, doodle: 'pie', meals: ['dinner', 'lunch'], serves: 4, keeps: '3 days', cuisine: 'Greek',
     tagline: 'Flaky pastry around a herby, cheesy filling',
-    needs: ['puffpastry 100g', 'spinach 120g | kale 120g', 'feta 60g'],
-    extras: ['eggs 1', 'dill 3g', 'greenonion 2', 'ricotta 50g | cottage 50g', 'sesame 1tsp'],
+    needs: ['puffpastry 320g', 'spinach 400g | kale 400g', 'feta 200g'],
+    extras: ['eggs 2', 'dill 10g', 'greenonion 4', 'ricotta 150g | cottage 150g', 'sesame 1tbsp'],
     steps: [
       'Wilt the greens, squeeze out the water and chop.',
       'Mix with feta, ricotta, egg, green onion and dill.',
@@ -407,10 +407,10 @@ export const dinner = [
     ],
   },
   {
-    id: 'tomato-tart', name: 'Tomato & goat cheese tart', time: 35, doodle: 'pie', meals: ['lunch', 'dinner'],
+    id: 'tomato-tart', name: 'Tomato & goat cheese tart', time: 35, doodle: 'pie', meals: ['lunch', 'dinner'], serves: 4, keeps: '2 days',
     tagline: 'Looks impressive, takes almost no effort',
-    needs: ['puffpastry 100g', 'tomato 2 | cherrytomato 150g', 'goatcheese 50g | mozzarella 60g | feta 50g'],
-    extras: ['basil 3g | thyme 2g', 'pesto 1tbsp', 'olives 20g', 'redonion 0.25', 'honey 1tsp'],
+    needs: ['puffpastry 320g', 'tomato 5 | cherrytomato 500g', 'goatcheese 150g | mozzarella 200g | feta 150g'],
+    extras: ['basil 10g | thyme 5g', 'pesto 3tbsp', 'olives 60g', 'redonion 1', 'honey 1tbsp'],
     steps: [
       'Heat the oven to 200°C. Lay the pastry on a lined tray and score a border.',
       'Spread the middle with pesto, then layer sliced tomatoes and cheese.',

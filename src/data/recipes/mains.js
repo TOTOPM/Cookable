@@ -30,7 +30,7 @@ export const mains = [
   {
     id: 'greek-salad', name: 'Chunky Greek-style salad', time: 10, doodle: 'salad', meals: ['lunch', 'dinner'], cuisine: 'Greek',
     tagline: 'Big pieces, salty cheese, lots of lemon',
-    needs: ['tomato 2 | cherrytomato 150g', 'cucumber 1', 'feta 50g'],
+    needs: ['tomato 1 | cherrytomato 120g', 'cucumber 0.5', 'feta 40g'],
     extras: ['redonion 0.25 | onion 0.25', 'pepper 0.5', 'olives 30g', 'lemon 0.5', 'oregano 2g', 'pita 1 | bread 1slice'],
     steps: [
       'Cut the tomatoes, cucumber and pepper into big chunks.',
@@ -222,7 +222,7 @@ export const mains = [
   {
     id: 'salmon-potatoes', name: 'Lemon salmon & potatoes', time: 35, doodle: 'fish', meals: ['dinner'],
     tagline: 'One tray, one lemon, very little washing up',
-    needs: ['salmon 150g', 'potato 2', 'lemon 0.5'],
+    needs: ['salmon 150g', 'potato 1.5', 'lemon 0.5'],
     extras: ['garlic 1clove', 'broccoli 80g', 'zucchini 0.5', 'butter 10g'],
     steps: [
       'Roast the halved potatoes at 220°C for 20 minutes.',
@@ -330,7 +330,7 @@ export const mains = [
   {
     id: 'traybake', name: 'Lemon chicken traybake', time: 45, doodle: 'roast', meals: ['dinner'],
     tagline: 'Throw it all on a tray and walk away',
-    needs: ['thighs 180g | chicken 180g', 'potato 2', 'lemon 0.5'],
+    needs: ['thighs 180g | chicken 180g', 'potato 1.5', 'lemon 0.5'],
     extras: ['carrot 1', 'garlic 2clove', 'rosemary 2g | thyme 2g', 'zucchini 0.5', 'redonion 0.5 | onion 0.5', 'pepper 0.5'],
     steps: [
       'Chop the potatoes and veg and toss with oil, salt and herbs.',

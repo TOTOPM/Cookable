@@ -59,3 +59,4 @@ button.num { border: 0; cursor: pointer; width: 44px; height: 44px; font-size: 1
 .stepDone .stepBody p { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, 0.3); }
 .timerBtn { margin-top: 6px; min-height: 40px; padding: 0 14px; border-radius: 20px; background: #FFF4C2; font-size: 14px; font-weight: 600; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
 .timer { display: inline-block; margin-top: 6px; padding: 6px 14px; border-radius: 20px; background: var(--ink); color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums; }
+.batch { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #FFF4C2; font-size: 14px; font-weight: 500; }

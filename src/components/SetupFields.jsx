@@ -16,7 +16,7 @@ const TIMES = [
 ];
 
 // Meal, restrictions and time: on the setup screen, and again on the results to tweak in place.
-export default function SetupFields({ setup, onChange, clockMeal, clockTime, compact = false }) {
+export default function SetupFields({ setup, onChange, clockMeal, clockTime, people, onPeople, compact = false }) {
   const { meal, diet, lowCarb, time } = setup;
   const set = patch => onChange({ ...setup, ...patch });
   const noRestrictions = diet === 'any' && !lowCarb;
@@ -43,6 +43,15 @@ export default function SetupFields({ setup, onChange, clockMeal, clockTime, com
           <Magnet size={size} on={diet === 'vegetarian'} color="#B5E08C" label="Vegetarian" onClick={() => set({ diet: diet === 'vegetarian' ? 'any' : 'vegetarian' })} />
           <Magnet size={size} on={diet === 'vegan'} color="#8CCF8F" label="Vegan" onClick={() => set({ diet: diet === 'vegan' ? 'any' : 'vegan' })} />
           <Magnet size={size} on={lowCarb} color="#FFC9A8" label="Low-carb" onClick={() => set({ lowCarb: !lowCarb })} />
+        </div>
+      </section>
+
+      <section className={compact ? styles.groupCompact : styles.group}>
+        <h2 className={styles.label}>How many are eating?</h2>
+        <div className={styles.row}>
+          {[1, 2, 3, 4, 5, 6].map(n => (
+            <Magnet key={n} size="sm" on={people === n} color="#F9CDB5" label={String(n)} onClick={() => onPeople(n)} />
+          ))}
         </div>
       </section>
 

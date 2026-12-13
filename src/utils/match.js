@@ -148,10 +148,13 @@ export function labels(match) {
   return [diet, lowCarb ? 'Low-carb' : null].filter(Boolean);
 }
 
-// Scales a one-person amount and rounds it to something you'd actually measure.
-export function scale(item, people) {
+// Scales an amount and rounds it to something you'd actually measure. Most recipes give
+// amounts for one person; a batch recipe (serves: 4) gives them for the whole batch, and
+// makes as many whole batches as it takes to feed everyone.
+export const batchesFor = (people, serves) => (serves ? Math.ceil(people / serves) : people);
+export function scale(item, people, serves = 0) {
   const ing = byId[item.id];
-  const raw = item.qty * people;
+  const raw = item.qty * batchesFor(people, serves);
   let qty;
   if (item.unit === 'g' || item.unit === 'ml') qty = Math.max(5, Math.round(raw / (raw < 100 ? 5 : 10)) * (raw < 100 ? 5 : 10));
   else if (item.unit === 'tbsp' || item.unit === 'tsp') qty = Math.max(0.5, Math.round(raw * 2) / 2);
@@ -191,10 +194,18 @@ export function singular(name) {
   return name;
 }
 
-// The name to print next to an amount: "1 egg" and "½ lemon", but "2 eggs" and "200 g lentils".
+// "Whole chicken" -> "Whole chickens", "Avocado" -> "Avocados", "Cucumber" -> "Cucumbers".
+function plural(name) {
+  if (/s$/.test(name)) return name;
+  if (/[^aeiou]y$/.test(name)) return name.replace(/y$/, 'ies');
+  return `${name}s`;
+}
+
+// The name to print next to an amount: "1 egg", "½ lemon", "2 whole chickens", "200 g lentils".
 export function nameFor(item) {
   const name = byId[item.id].name;
-  return !item.unit && item.qty <= 1 ? singular(name) : name;
+  if (item.unit) return name;
+  return item.qty <= 1 ? singular(name) : plural(name);
 }
 
 // ---------------------------------------------------------------- the method, fitted to you

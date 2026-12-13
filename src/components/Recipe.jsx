@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import TopBar from './TopBar';
 import Doodle from './Doodle';
-import { labels, scale, formatAmount, nameFor, fitSteps } from '../utils/match';
+import { labels, scale, formatAmount, nameFor, fitSteps, batchesFor } from '../utils/match';
 import { byId, STAPLES } from '../data/ingredients';
 import styles from './Recipe.module.css';
 
 const MAX_PEOPLE = 6;
 const STEP_COLORS = ['#E0452F', '#E8A300', '#2D7DD2', '#2F9A50', '#8E5BD0'];
 
-function Line({ item, people, tag }) {
-  const s = scale(item, people);
+function Line({ item, people, serves, tag }) {
+  const s = scale(item, people, serves);
   return (
     <li className={styles.line}>
       <span className={styles.amount}>{formatAmount(s)}</span>
@@ -61,7 +61,7 @@ function Timer({ minutes, onDone }) {
 
 export default function Recipe({ match, people, onPeople, onBack }) {
   const { recipe, have, missing, extras } = match;
-  const tags = [`${recipe.time} min`, recipe.cuisine, ...labels(match)].filter(Boolean);
+  const tags = [`${recipe.time} min`, recipe.serves ? `Makes ${recipe.serves}` : null, recipe.cuisine, ...labels(match)].filter(Boolean);
   const steps = fitSteps(match);
 
   const [cooking, setCooking] = useState(false);
@@ -103,11 +103,19 @@ export default function Recipe({ match, people, onPeople, onBack }) {
           </div>
         </div>
 
+        {recipe.serves && (
+          <p className={styles.batch}>
+            {batchesFor(people, recipe.serves) > 1
+              ? `Doubled to feed ${people}: makes ${batchesFor(people, recipe.serves) * recipe.serves} portions.`
+              : `Makes ${recipe.serves} portions${people < recipe.serves ? `; leftovers keep ${recipe.keeps}` : ''}.`}
+          </p>
+        )}
+
         <h2 className={styles.h2}>Ingredients</h2>
         <ul className={styles.lines}>
-          {have.map(i => <Line key={i.id} item={i} people={people} tag={{ kind: i.swapFor ? 'swap' : 'have', text: i.swapFor ? 'Swap' : 'On your door' }} />)}
-          {missing.map(i => <Line key={i.id} item={i} people={people} tag={{ kind: 'buy', text: 'To buy' }} />)}
-          {extras.map(i => <Line key={i.id} item={i} people={people} tag={{ kind: 'bonus', text: 'Bonus, you have it' }} />)}
+          {have.map(i => <Line key={i.id} item={i} people={people} serves={recipe.serves} tag={{ kind: i.swapFor ? 'swap' : 'have', text: i.swapFor ? 'Swap' : 'On your door' }} />)}
+          {missing.map(i => <Line key={i.id} item={i} people={people} serves={recipe.serves} tag={{ kind: 'buy', text: 'To buy' }} />)}
+          {extras.map(i => <Line key={i.id} item={i} people={people} serves={recipe.serves} tag={{ kind: 'bonus', text: 'Bonus, you have it' }} />)}
         </ul>
         <p className={styles.staples}>Plus {STAPLES}.</p>
 

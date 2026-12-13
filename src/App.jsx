@@ -113,6 +113,8 @@ export default function App() {
         onChange={setSetup}
         clockMeal={clockMeal}
         clockTime={clockTime}
+        people={people}
+        onPeople={changePeople}
         onBack={() => back('kitchen')}
         onNext={showResults}
       />
@@ -125,6 +127,8 @@ export default function App() {
         dishes={dishes}
         setup={setup}
         onSetup={s => { setSetup(s); setTab(null); setShown(PAGE); }}
+        people={people}
+        onPeople={changePeople}
         clockMeal={clockMeal}
         clockTime={clockTime}
         tab={activeTab}

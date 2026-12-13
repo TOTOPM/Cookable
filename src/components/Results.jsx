@@ -36,7 +36,7 @@ function Why({ m }) {
   );
 }
 
-export default function Results({ dishes, setup, onSetup, clockMeal, clockTime, tab, onTab, shown, onMore, onOpen, onBack }) {
+export default function Results({ dishes, setup, onSetup, people, onPeople, clockMeal, clockTime, tab, onTab, shown, onMore, onOpen, onBack }) {
   const [adjusting, setAdjusting] = useState(false);
   const list = dishes[tab];
   const visible = list.slice(0, shown);
@@ -45,6 +45,7 @@ export default function Results({ dishes, setup, onSetup, clockMeal, clockTime, 
     DIET_LABEL[setup.diet],
     setup.lowCarb ? 'Low-carb' : null,
     setup.time === Infinity ? 'no rush' : `up to ${setup.time} min`,
+    `for ${people}`,
   ].filter(Boolean).join(' · ');
 
   return (
@@ -61,7 +62,7 @@ export default function Results({ dishes, setup, onSetup, clockMeal, clockTime, 
         </div>
         {adjusting && (
           <div className={styles.adjustPanel}>
-            <SetupFields setup={setup} onChange={onSetup} clockMeal={clockMeal} clockTime={clockTime} compact />
+            <SetupFields setup={setup} onChange={onSetup} clockMeal={clockMeal} clockTime={clockTime} people={people} onPeople={onPeople} compact />
           </div>
         )}
       </div>

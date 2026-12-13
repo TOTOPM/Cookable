@@ -157,10 +157,10 @@ export const breakfast = [
     ],
   },
   {
-    id: 'muffins', name: 'Banana oat muffins', time: 30, doodle: 'stack', meals: MORNING,
-    tagline: 'One bowl, no flour, freezes perfectly',
-    needs: ['banana 1', 'oats 50g', 'eggs 1'],
-    extras: ['blueberry 40g | raspberry 40g', 'chocolate 15g', 'walnuts 15g', 'honey 1tbsp | maple 1tbsp', 'milk 30ml | plantmilk 30ml'],
+    id: 'muffins', name: 'Banana oat muffins', time: 30, doodle: 'stack', meals: MORNING, serves: 4, keeps: '3 days, or freeze them',
+    tagline: 'One bowl, no flour, makes 8 muffins',
+    needs: ['banana 3', 'oats 150g', 'eggs 2'],
+    extras: ['blueberry 120g | raspberry 120g', 'chocolate 50g', 'walnuts 50g', 'honey 3tbsp | maple 3tbsp', 'milk 80ml | plantmilk 80ml'],
     steps: [
       'Heat the oven to 180°C and line a muffin tin.',
       'Mash the banana, then mix in the egg, oats, a pinch of baking powder and cinnamon.',
@@ -581,7 +581,7 @@ export const breakfast = [
   {
     id: 'potato-hash', name: 'Crispy potato & pepper hash', time: 30, doodle: 'pan', meals: ['brunch', 'breakfast'],
     tagline: 'Crunchy potatoes, sweet peppers, one pan',
-    needs: ['potato 2 | sweetpotato 1', 'onion 0.5 | redonion 0.5', 'pepper 0.5'],
+    needs: ['potato 1.5 | sweetpotato 1', 'onion 0.5 | redonion 0.5', 'pepper 0.5'],
     extras: ['eggs 1', 'chili 0.25', 'bacon 2 | sausage 1', 'cheddar 20g', 'mushroom 50g', 'greenonion 1'],
     steps: [
       'Dice the potatoes small and fry in oil for 12 minutes, turning now and then.',
