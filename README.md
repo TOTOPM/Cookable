@@ -1,23 +1,23 @@
-# Cookable: cook what you've got
+# Cookable: what can I make right now?
 
-An AI meal planner built around what's already in your fridge. Tap your ingredients, answer four quick questions, and Cookable plans a week of dinners that:
+Stick what's in your kitchen on a fridge door, say what you're cooking and how long you've got, and Cookable tells you what you can make:
 
-- **uses what spoils first**: spinach and chicken go on Monday, rice and beans can wait;
-- **keeps the shopping list short**: things bought earlier in the week count as owned later;
-- **stays varied**: no same protein two nights running, and not rice every night;
-- **can be swapped night by night** without reshuffling the rest of the week.
+- **Your kitchen is a fridge door.** Ingredients are magnets. The basics most homes have are already stuck on; tap the tray to add the rest.
+- **One quick setup.** Meal (picked from the clock), restrictions (vegetarian, vegan, low-carb) and time.
+- **Two kinds of results.** *Ready now*: everything is on the door. *Quick shop*: one to three things to buy, named on the note.
+- **Recipes sized for you.** One person by default, up to six, with amounts rounded to what you'd actually measure (a whole egg, never a quarter). The app remembers your last choice.
 
-## How the planner works
+## How matching works
 
-`src/utils/planner.js` is a small, deterministic scoring engine, so there are no API keys or waiting:
+`src/utils/match.js` is a small, deterministic engine, so there are no API keys and no waiting:
 
-1. Every recipe is checked against the fridge and the chosen diet. The diet is derived from each ingredient, so a vegan plan simply drops the cheese from an optional topping. Ingredients that can stand in for each other (fresh or canned tomatoes) count as one.
-2. Each night, recipes are scored by how many *still-unused* fridge items they use (weighted by shelf life), minus a penalty per missing item that depends on how the user feels about shopping, minus a variety penalty.
-3. The best one is picked, its ingredients are marked as used, and the next night is scored again.
+1. Each recipe line reads like `'rice 75g'` or `'tomato 2 | cannedtomato 200g'` (either will do), per person.
+2. Diet and low-carb are worked out from the ingredients themselves, so a vegan or low-carb search simply drops the cheese or the toast from the optional extras.
+3. Dishes are split into *ready now* and *quick shop* (at most three missing), and sorted by how much of your kitchen they use.
 
 ## Stack
 
-React 19 + Vite, CSS Modules, no backend. The data lives in `src/data/` (37 ingredients, 34 recipes).
+React 19 + Vite, CSS Modules, no backend. Data lives in `src/data/` (45 ingredients, 49 recipes for breakfast, brunch, lunch and dinner).
 
 ```bash
 npm install

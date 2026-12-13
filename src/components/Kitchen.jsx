@@ -1,0 +1,68 @@
+import { useState } from 'react';
+import TopBar from './TopBar';
+import Note from './Note';
+import Magnet from './Magnet';
+import { CATEGORIES, ingredients, byId, STAPLES } from '../data/ingredients';
+import styles from './Kitchen.module.css';
+
+const MIN_ITEMS = 2;
+
+export default function Kitchen({ selected, onChange, onNext }) {
+  const [query, setQuery] = useState('');
+  const onDoor = new Set(selected);
+  const q = query.trim().toLowerCase();
+  const tray = ingredients.filter(i => !onDoor.has(i.id) && (!q || i.name.toLowerCase().includes(q)));
+
+  const add = id => onChange([...selected, id]);
+  const remove = id => onChange(selected.filter(x => x !== id));
+
+  return (
+    <div className="door screen-in">
+      <TopBar right="Step 1 of 2" />
+      <Note title="What's in the kitchen?">The basics are already on the door. Stick on the rest!</Note>
+
+      <section className={styles.doorArea} aria-label="On your fridge door">
+        {selected.length ? (
+          selected.map(id => (
+            <Magnet key={id} on color={byId[id].color} label={byId[id].name} onClick={() => remove(id)} />
+          ))
+        ) : (
+          <p className={styles.empty}>The door's empty. Tap magnets in the tray below.</p>
+        )}
+      </section>
+      {selected.length > 0 && <p className={styles.hint}>Tap a magnet to take it off.</p>}
+
+      <section className={styles.tray} aria-label="Magnet tray">
+        <div className={styles.trayHead}>
+          <h2 className={styles.trayTitle}>Magnet tray</h2>
+          {selected.length > 0 && <button className={styles.clear} onClick={() => onChange([])}>Clear the door</button>}
+        </div>
+        <label className={styles.search}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+          <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Find an ingredient" aria-label="Find an ingredient" />
+        </label>
+        {CATEGORIES.map(cat => {
+          const items = tray.filter(i => i.cat === cat.id);
+          if (!items.length) return null;
+          return (
+            <div key={cat.id} className={styles.group}>
+              <h3 className={styles.groupTitle}>{cat.label}</h3>
+              <div className={styles.magnets}>
+                {items.map(i => <Magnet key={i.id} on={false} label={i.name} size="sm" onClick={() => add(i.id)} />)}
+              </div>
+            </div>
+          );
+        })}
+        {!tray.length && <p className={styles.none}>{q ? `No “${query}” in the tray.` : 'Everything is on the door!'}</p>}
+        <p className={styles.staples}>We assume you have {STAPLES}.</p>
+      </section>
+
+      <div className={styles.dock}>
+        <span className={styles.count}>{selected.length} on the door</span>
+        <button className={styles.next} onClick={onNext} disabled={selected.length < MIN_ITEMS}>
+          {selected.length < MIN_ITEMS ? `Stick on ${MIN_ITEMS - selected.length} more` : 'What can I make?'}
+        </button>
+      </div>
+    </div>
+  );
+}

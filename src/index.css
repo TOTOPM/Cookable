@@ -1,48 +1,67 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --paper: #F5F1E8;
-  --card: #FFFFFF;
-  --ink: #1D2A22;
-  --ink-soft: #56645B;
-  --basil: #2F6B47;
-  --basil-dark: #245437;
-  --basil-tint: #E1EDE2;
-  --tomato: #D9482B;
-  --tomato-tint: #FBE3DC;
-  --butter: #F2C14E;
-  --line: rgba(29, 42, 34, 0.1);
-  --shadow: 0 2px 14px rgba(29, 42, 34, 0.07);
-  --shadow-lift: 0 14px 32px -14px rgba(29, 42, 34, 0.35);
-  --radius: 18px;
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'Inter', system-ui, sans-serif;
+  --ink: #23201C;
+  --ink-soft: #5A564F;
+  --door: #EEF1EE;
+  --rim: #D3D9D4;
+  --red: #E0452F;
+  --red-dark: #A92F1D;
+  --green: #2F8A4C;
+  --note-yellow: #FFE680;
+  --note-pink: #FFC9D4;
+  --note-blue: #C4E6F4;
+  --note-green: #D2EFC1;
+  --lift: 0 3px 0 rgba(0, 0, 0, 0.2), 0 8px 12px -4px rgba(0, 0, 0, 0.25);
+  --paper-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.45);
+  --round: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --hand: 'Caveat', 'Comic Sans MS', cursive;
 }
 
 html, body {
-  background: var(--paper);
+  background: #DDE3DE;
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--round);
   font-size: 16px;
-  line-height: 1.55;
-  min-height: 100%;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3 { font-family: var(--serif); line-height: 1.15; letter-spacing: -0.01em; }
-
 button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
 input { font: inherit; color: inherit; }
-
-:focus-visible { outline: 2.5px solid var(--basil); outline-offset: 2px; border-radius: 8px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #2D7DD2; outline-offset: 2px; border-radius: 8px; }
 
 #root { min-height: 100vh; min-height: 100dvh; }
 
-/* The app is phone-shaped. On a wide screen it sits in a centered column. */
-.shell { max-width: 520px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+/* The fridge door: enamel with soft light from the left, and a handle down the right edge.
+   Phone-shaped; on a wide screen it stands in the middle like a fridge in a kitchen. */
+.door {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(90deg, #F6F8F5 0%, #EBEFEB 70%, #DEE4DF 100%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.35);
+  overflow-x: clip;
+}
+.door::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 110px;
+  width: 10px;
+  height: 340px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #C3CAC5, #E6EAE7 45%, #B7BFB9);
+  box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
 
-/* Opacity only, and no forwards fill: a transform on .shell would trap position: fixed children (the fridge dock). */
 .screen-in { animation: screenIn 0.3s ease backwards; }
 @keyframes screenIn { from { opacity: 0; } }
 

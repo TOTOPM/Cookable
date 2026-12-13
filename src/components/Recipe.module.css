@@ -1,29 +1,40 @@
-.day { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tomato); }
-.main { flex: 1; padding: 4px 20px 48px; }
-.hero { height: 170px; border-radius: 24px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; position: relative; overflow: hidden; }
-.hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
-.hero::before { width: 180px; height: 180px; left: -50px; bottom: -90px; }
-.hero::after { width: 110px; height: 110px; right: -20px; top: -40px; }
-.heroEmoji { font-size: 84px; position: relative; z-index: 1; animation: float 3s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-6px) rotate(-3deg); } }
-.title { font-size: 32px; font-weight: 800; }
-.tagline { color: var(--ink-soft); font-size: 16px; margin-top: 4px; }
-.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.meta span { background: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow); }
+/* A notepad page pinned to the door: ruled, readable, and handwriting only for the title. */
+.card {
+  position: relative; margin: 30px 34px 0 14px; padding: 26px 18px 24px;
+  background: #FFFFFF;
+  box-shadow: var(--paper-shadow); transform: rotate(-0.6deg);
+}
+.pin { position: absolute; top: -10px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #E0452F; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.2), 0 3px 4px rgba(0, 0, 0, 0.3); }
+.head { display: flex; gap: 6px; align-items: flex-start; }
+.titles { flex: 1; min-width: 0; }
+.title { font-family: var(--hand); font-weight: 700; font-size: 40px; line-height: 0.95; }
+.tagline { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+.doodle { flex: none; color: #2B2620; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tags li { padding: 4px 11px; border-radius: 10px; background: #FFF4C2; font-size: 13px; font-weight: 600; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
 
-.h2 { font-size: 22px; margin: 28px 0 12px; }
-.ings { list-style: none; display: grid; gap: 8px; }
-.ings li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
-.ingEmoji { font-size: 22px; }
-.ingName { flex: 1; font-weight: 500; }
-.tag { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
-.have .tag { background: var(--basil-tint); color: var(--basil-dark); }
-.buy { box-shadow: inset 0 0 0 1.5px var(--tomato-tint), var(--shadow); }
-.buy .tag { background: var(--tomato-tint); color: #A8341C; }
-.extra .tag { background: #FBF0CF; color: #85621A; }
+.people { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; padding: 10px 12px; border-radius: 16px; background: #F3F5F7; }
+.peopleLabel { font-weight: 600; }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper button { width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; font-size: 22px; font-weight: 600; box-shadow: var(--lift); }
+.stepper button:disabled { opacity: 0.35; box-shadow: none; cursor: default; }
+.stepper output { min-width: 78px; text-align: center; font-weight: 700; font-size: 16px; }
+
+.h2 { font-family: var(--hand); font-weight: 700; font-size: 30px; margin: 22px 0 6px; }
+.lines { list-style: none; }
+.line { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid #EEF1F3; font-size: 16px; }
+.amount { flex: none; min-width: 64px; font-weight: 700; }
+.ing { flex: 1; min-width: 0; }
+.have, .buy, .bonus { flex: none; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 8px; }
+.have { background: #DFF2D6; color: #2F6B2A; }
+.buy { background: #FFE1DA; color: #A92F1D; }
+.bonus { background: #FFF1C2; color: #7A5A08; }
 .staples { margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
 
-.steps { list-style: none; display: grid; gap: 14px; }
-.steps li { display: flex; gap: 14px; align-items: flex-start; }
-.stepNum { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/30px var(--serif); text-align: center; }
-.steps p { padding-top: 3px; font-size: 16px; }
+.steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; }
+.num { flex: none; width: 30px; height: 30px; border-radius: 50%; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2); }
+.steps p { padding-top: 3px; font-size: 16px; line-height: 1.5; }
+
+.foot { padding: 30px 34px 36px 14px; }
+.back { width: 100%; min-height: 52px; border-radius: 26px; background: #FFFFFF; font-weight: 600; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15); }

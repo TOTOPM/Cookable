@@ -1,0 +1,36 @@
+.doorArea { display: flex; flex-wrap: wrap; gap: 10px 8px; padding: 24px 36px 0 18px; min-height: 64px; }
+.empty { font-family: var(--hand); font-size: 24px; font-weight: 600; color: var(--ink-soft); }
+.hint { padding: 10px 36px 0 18px; font-size: 13px; color: var(--ink-soft); }
+
+.tray {
+  margin: 24px 12px 0; padding: 16px 14px 18px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55); border: 2px solid #FFFFFF; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.trayHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.trayTitle { font-family: var(--hand); font-weight: 700; font-size: 28px; line-height: 1; }
+.clear { font-size: 14px; font-weight: 600; text-decoration: underline; min-height: 44px; padding: 0 4px; }
+.search {
+  display: flex; align-items: center; gap: 10px; height: 46px; margin-top: 8px; padding: 0 14px;
+  border-radius: 14px; background: #FFFFFF; border: 2px solid #E2E0DA; color: var(--ink-soft);
+}
+.search:focus-within { border-color: var(--ink); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 16px; color: var(--ink); }
+.group { margin-top: 16px; }
+.groupTitle { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; }
+.magnets { display: flex; flex-wrap: wrap; gap: 8px; }
+.none { margin-top: 16px; font-family: var(--hand); font-size: 22px; font-weight: 600; }
+.staples { margin-top: 18px; font-size: 13px; color: var(--ink-soft); }
+
+/* Fixed to the bottom of the door; the page gets padding so the tray never hides under it. */
+.dock {
+  position: sticky; bottom: 0; z-index: 5; margin-top: auto;
+  display: flex; align-items: center; gap: 12px; padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, #EBEFEB 75%, rgba(235, 239, 235, 0));
+}
+.count { font-family: var(--hand); font-weight: 700; font-size: 24px; white-space: nowrap; }
+.next {
+  flex: 1; height: 58px; border-radius: 29px; background: var(--red); color: #FFFFFF; font-size: 18px; font-weight: 700;
+  box-shadow: 0 4px 0 var(--red-dark), 0 12px 18px -8px rgba(0, 0, 0, 0.4); transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.next:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
+.next:disabled { background: #C9C4BB; box-shadow: none; cursor: default; }
