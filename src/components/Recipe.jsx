@@ -1,6 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
 import TopBar from './TopBar';
 import Doodle from './Doodle';
-import { labels, scale, formatAmount } from '../utils/match';
+import { labels, scale, formatAmount, nameFor, fitSteps } from '../utils/match';
 import { byId, STAPLES } from '../data/ingredients';
 import styles from './Recipe.module.css';
 
@@ -12,19 +13,73 @@ function Line({ item, people, tag }) {
   return (
     <li className={styles.line}>
       <span className={styles.amount}>{formatAmount(s)}</span>
-      <span className={styles.ing}>{byId[item.id].name}</span>
+      <span className={styles.ing}>
+        {nameFor(s)}
+        {item.swapFor && <small className={styles.instead}>instead of {byId[item.swapFor].name.toLowerCase()}</small>}
+      </span>
       {tag && <span className={styles[tag.kind]}>{tag.text}</span>}
     </li>
   );
 }
 
+// "Simmer 10 minutes" or "5–6 minutes" -> 10 / 6. The longest time a step mentions.
+function minutesIn(text) {
+  const all = [...text.matchAll(/(\d+)(?:[–-](\d+))?\s*minutes?/g)].map(m => Number(m[2] ?? m[1]));
+  return all.length ? Math.max(...all) : null;
+}
+
+function useWakeLock(on) {
+  useEffect(() => {
+    if (!on || !('wakeLock' in navigator)) return undefined;
+    let lock = null;
+    const take = () => navigator.wakeLock.request('screen').then(l => { lock = l; }).catch(() => {});
+    take();
+    const again = () => document.visibilityState === 'visible' && take();
+    document.addEventListener('visibilitychange', again);
+    return () => { document.removeEventListener('visibilitychange', again); lock?.release().catch(() => {}); };
+  }, [on]);
+}
+
+function Timer({ minutes, onDone }) {
+  const [left, setLeft] = useState(minutes * 60);
+  const done = useRef(false);
+  useEffect(() => {
+    const t = setInterval(() => setLeft(s => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(t);
+  }, []);
+  useEffect(() => {
+    if (left === 0 && !done.current) {
+      done.current = true;
+      try { navigator.vibrate?.([300, 150, 300]); } catch { /* not on this device */ }
+      onDone();
+    }
+  }, [left, onDone]);
+  const m = Math.floor(left / 60);
+  const s = String(left % 60).padStart(2, '0');
+  return <span className={styles.timer} role="timer" aria-live="off">{m}:{s}</span>;
+}
+
 export default function Recipe({ match, people, onPeople, onBack }) {
   const { recipe, have, missing, extras } = match;
   const tags = [`${recipe.time} min`, ...labels(match)];
+  const steps = fitSteps(match);
+
+  const [cooking, setCooking] = useState(false);
+  const [done, setDone] = useState(() => new Set());
+  const [timers, setTimers] = useState({});
+  const [rang, setRang] = useState(null);
+  useWakeLock(cooking);
+
+  const toggleStep = i => setDone(prev => {
+    const next = new Set(prev);
+    if (next.has(i)) next.delete(i);
+    else next.add(i);
+    return next;
+  });
 
   return (
     <div className="door screen-in">
-      <TopBar left="← Notes" onLeft={onBack} />
+      <TopBar left="← Ideas" onLeft={onBack} />
 
       <article className={styles.card}>
         <span className={styles.pin} aria-hidden="true" />
@@ -50,20 +105,53 @@ export default function Recipe({ match, people, onPeople, onBack }) {
 
         <h2 className={styles.h2}>Ingredients</h2>
         <ul className={styles.lines}>
-          {have.map(i => <Line key={i.id} item={i} people={people} tag={{ kind: 'have', text: 'On your door' }} />)}
+          {have.map(i => <Line key={i.id} item={i} people={people} tag={{ kind: i.swapFor ? 'swap' : 'have', text: i.swapFor ? 'Swap' : 'On your door' }} />)}
           {missing.map(i => <Line key={i.id} item={i} people={people} tag={{ kind: 'buy', text: 'To buy' }} />)}
           {extras.map(i => <Line key={i.id} item={i} people={people} tag={{ kind: 'bonus', text: 'Bonus, you have it' }} />)}
         </ul>
         <p className={styles.staples}>Plus {STAPLES}.</p>
 
-        <h2 className={styles.h2}>Method</h2>
+        <div className={styles.methodHead}>
+          <h2 className={styles.h2}>Method</h2>
+          <button className={cooking ? styles.cookOn : styles.cook} onClick={() => setCooking(c => !c)} aria-pressed={cooking}>
+            {cooking ? 'Cooking mode on' : 'Start cooking'}
+          </button>
+        </div>
+        {cooking && <p className={styles.cookHint}>Your screen stays on. Tap a step’s number when it’s done.</p>}
+        {rang !== null && (
+          <p className={styles.ding} role="alert">
+            Step {rang + 1} timer is done.
+            <button onClick={() => setRang(null)}>OK</button>
+          </p>
+        )}
         <ol className={styles.steps}>
-          {recipe.steps.map((s, i) => (
-            <li key={i}>
-              <span className={styles.num} style={{ background: STEP_COLORS[i % STEP_COLORS.length] }}>{i + 1}</span>
-              <p>{s}</p>
-            </li>
-          ))}
+          {steps.map((parts, i) => {
+            const mins = minutesIn(recipe.steps[i]);
+            const isDone = done.has(i);
+            const body = parts.map((p, j) =>
+              typeof p === 'string' ? p
+                : p.optional ? <span key={j} className={styles.optional}>{p.text} <small>(optional)</small></span>
+                  : <strong key={j} className={styles.swapped}>{p.text}</strong>);
+            return (
+              <li key={i} className={isDone ? styles.stepDone : ''}>
+                {cooking ? (
+                  <button className={styles.num} style={{ background: isDone ? 'var(--ink)' : STEP_COLORS[i % STEP_COLORS.length] }} onClick={() => toggleStep(i)} aria-pressed={isDone} aria-label={`Step ${i + 1} ${isDone ? 'done' : 'not done'}`}>
+                    {isDone ? '✓' : i + 1}
+                  </button>
+                ) : (
+                  <span className={styles.num} style={{ background: STEP_COLORS[i % STEP_COLORS.length] }}>{i + 1}</span>
+                )}
+                <div className={styles.stepBody}>
+                  <p>{body}</p>
+                  {cooking && mins && (
+                    timers[i]
+                      ? <Timer minutes={mins} onDone={() => setRang(i)} />
+                      : <button className={styles.timerBtn} onClick={() => setTimers(t => ({ ...t, [i]: true }))}>Start {mins}-minute timer</button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </article>
       <div className={styles.foot}>

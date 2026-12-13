@@ -6,21 +6,21 @@ const MAINS = ['lunch', 'dinner'];
 export const dinner = [
   // ---------------------------------------------------------------- chicken & turkey
   {
-    id: 'roast-chicken', name: 'Lemon & rosemary roast chicken', time: 90, doodle: 'tray', meals: DINNER,
+    id: 'roast-chicken', name: 'Lemon & rosemary roast chicken', time: 90, doodle: 'roast', meals: DINNER,
     tagline: 'Crisp skin, juicy meat, potatoes roasted in the drippings',
-    needs: ['wholechicken 350g', 'potato 2', 'lemon 0.5'],
-    extras: ['rosemary 2g | thyme 2g', 'garlic 3clove', 'carrot 1', 'onion 0.5 | redonion 0.5', 'butter 10g'],
+    needs: ['wholechicken 0.25', 'potato 2', 'lemon 0.5'],
+    extras: ['rosemary 2g | thyme 2g', 'garlic 1clove', 'carrot 1', 'onion 0.5 | redonion 0.5', 'butter 10g'],
     steps: [
       'Heat the oven to 200°C. Rub the chicken with butter or oil, salt and pepper.',
       'Stuff it with the squeezed lemon halves, garlic and rosemary.',
       'Surround with chunks of potato, carrot and onion tossed in oil.',
-      'Roast about 20 minutes per 500g plus 20, until the juices run clear. Rest 10 minutes before carving.',
+      'Roast about 20 minutes per 500g plus 20 (about 1¼ hours for a 1.5kg bird), until the juices run clear. Rest 10 minutes before carving.',
     ],
   },
   {
     id: 'chicken-soup', name: 'Chicken soup', time: 90, doodle: 'pot', meals: MAINS,
     tagline: 'The Friday-night pot that fixes everything',
-    needs: ['wholechicken 300g | thighs 200g', 'carrot 1', 'celery 1 | leek 0.5'],
+    needs: ['wholechicken 0.25 | thighs 200g', 'carrot 1', 'celery 1 | leek 0.5'],
     extras: ['onion 0.5', 'dill 4g', 'parsley 4g', 'noodles 40g | ricenoodles 40g', 'potato 1', 'zucchini 0.5'],
     steps: [
       'Put the chicken in a pot with cold water to cover, bring to a simmer and skim.',
@@ -30,7 +30,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'sticky-wings', name: 'Sticky honey-soy wings', time: 45, doodle: 'tray', meals: DINNER,
+    id: 'sticky-wings', name: 'Sticky honey-soy wings', time: 45, doodle: 'roast', meals: DINNER,
     tagline: 'Glossy, finger-licking, no frying',
     needs: ['wings 350g', 'honey 1tbsp | maple 1tbsp | silan 1tbsp', 'soy 2tbsp'],
     extras: ['garlic 2clove', 'ginger 5g', 'sesame 1tsp', 'greenonion 1', 'chili 0.25', 'lime 0.5'],
@@ -42,7 +42,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'buffalo-wings', name: 'Hot wings with blue cheese dip', time: 45, doodle: 'tray', meals: DINNER,
+    id: 'buffalo-wings', name: 'Hot wings with blue cheese dip', time: 45, doodle: 'roast', meals: DINNER,
     tagline: 'Spicy, buttery, and the dip is non-negotiable',
     needs: ['wings 350g', 'hotsauce 2tbsp', 'butter 15g'],
     extras: ['bluecheese 30g', 'sourcream 40g | greekyogurt 40g', 'celery 1', 'carrot 1', 'lemon 0.25'],
@@ -56,7 +56,7 @@ export const dinner = [
   {
     id: 'lemongrass-chicken', name: 'Lemongrass chicken', time: 30, doodle: 'bowl', meals: MAINS,
     tagline: 'Caramelized, fragrant and very moreish',
-    needs: ['thighs 160g | chicken 160g', 'lemongrass 1', 'garlic 2clove'],
+    needs: ['thighs 160g | chicken 160g', 'lemongrass 1stalk', 'garlic 2clove'],
     extras: ['ginger 5g', 'soy 1tbsp', 'lime 0.5', 'rice 75g | ricenoodles 70g', 'chili 0.25', 'cilantro 3g', 'cucumber 0.5'],
     steps: [
       'Finely chop the lemongrass, garlic and ginger and mix with soy sauce and a spoon of sugar.',
@@ -114,7 +114,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'turkey-burgers', name: 'Juicy turkey burgers', time: 25, doodle: 'toast', meals: MAINS,
+    id: 'turkey-burgers', name: 'Juicy turkey burgers', time: 25, doodle: 'sandwich', meals: MAINS,
     tagline: 'Lighter burgers that don’t taste like it',
     needs: ['groundturkey 150g | groundchicken 150g', 'bread 2slice | pita 1 | baguette 80g', 'lettuce 30g'],
     extras: ['tomato 1', 'redonion 0.25', 'mayo 1tbsp', 'ketchup 1tbsp', 'cheddar 25g', 'avocado 0.5', 'greenonion 1'],
@@ -164,7 +164,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'lamb-chops', name: 'Lamb chops with mint yogurt', time: 25, doodle: 'pan', meals: DINNER,
+    id: 'lamb-chops', name: 'Lamb chops with mint yogurt', time: 25, doodle: 'skewer', meals: DINNER,
     tagline: 'Charred chops and a cool, herby sauce',
     needs: ['lambchops 3', 'garlic 2clove', 'mint 4g | rosemary 2g'],
     extras: ['greekyogurt 60g | yogurt 60g', 'lemon 0.5', 'couscous 60g | potato 2', 'tomato 1'],
@@ -176,7 +176,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'kofta', name: 'Lamb kofta with tahini', time: 25, doodle: 'tray', meals: MAINS,
+    id: 'kofta', name: 'Lamb kofta with tahini', time: 25, doodle: 'skewer', meals: MAINS,
     tagline: 'Spiced skewers, nutty sauce, warm pita',
     needs: ['groundlamb 150g | beef 150g', 'onion 0.5', 'parsley 6g'],
     extras: ['pita 1', 'tahini 1tbsp | yogurt 50g', 'tomato 1', 'cucumber 0.5', 'redonion 0.25', 'mint 2g', 'pinenuts 10g'],
@@ -212,7 +212,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'pigs-blanket', name: 'Hot dogs in puff pastry', time: 30, doodle: 'tray', meals: DINNER,
+    id: 'pigs-blanket', name: 'Hot dogs in puff pastry', time: 30, doodle: 'pie', meals: DINNER,
     tagline: 'Golden, flaky and gone in seconds',
     needs: ['hotdogs 3', 'puffpastry 80g'],
     extras: ['mustard 1tsp', 'ketchup 1tbsp', 'sesame 1tsp', 'eggs 1', 'cheddar 20g'],
@@ -226,7 +226,7 @@ export const dinner = [
 
   // ---------------------------------------------------------------- fish
   {
-    id: 'fish-chips', name: 'Oven fish & chips', time: 40, doodle: 'tray', meals: DINNER,
+    id: 'fish-chips', name: 'Oven fish & chips', time: 40, doodle: 'fish', meals: DINNER,
     tagline: 'The chippy classic, without the deep fryer',
     needs: ['whitefish 160g', 'potato 2', 'breadcrumbs 30g'],
     extras: ['lemon 0.5', 'peas 80g', 'mayo 1tbsp | greekyogurt 2tbsp', 'capers 1tsp', 'eggs 1', 'dill 2g'],
@@ -250,7 +250,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'fish-fennel', name: 'Baked fish with fennel & orange', time: 35, doodle: 'tray', meals: DINNER,
+    id: 'fish-fennel', name: 'Baked fish with fennel & orange', time: 35, doodle: 'fish', meals: DINNER,
     tagline: 'Light, aromatic and all in one dish',
     needs: ['whitefish 160g | salmon 160g', 'fennel 0.5', 'orange 1 | lemon 0.5'],
     extras: ['olives 25g', 'dill 3g', 'capers 1tsp', 'potato 1', 'redonion 0.25'],
@@ -396,7 +396,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'spinach-feta-pie', name: 'Spinach & feta pie', time: 45, doodle: 'tray', meals: MAINS,
+    id: 'spinach-feta-pie', name: 'Spinach & feta pie', time: 45, doodle: 'pie', meals: MAINS,
     tagline: 'Flaky pastry around a herby, cheesy filling',
     needs: ['puffpastry 100g', 'spinach 120g | kale 120g', 'feta 60g'],
     extras: ['eggs 1', 'dill 3g', 'greenonion 2', 'ricotta 50g | cottage 50g', 'sesame 1tsp'],
@@ -408,7 +408,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'tomato-tart', name: 'Tomato & goat cheese tart', time: 35, doodle: 'tray', meals: MAINS,
+    id: 'tomato-tart', name: 'Tomato & goat cheese tart', time: 35, doodle: 'pie', meals: MAINS,
     tagline: 'Looks impressive, takes almost no effort',
     needs: ['puffpastry 100g', 'tomato 2 | cherrytomato 150g', 'goatcheese 50g | mozzarella 60g | feta 50g'],
     extras: ['basil 3g | thyme 2g', 'pesto 1tbsp', 'olives 20g', 'redonion 0.25', 'honey 1tsp'],
@@ -456,7 +456,7 @@ export const dinner = [
     ],
   },
   {
-    id: 'labneh-flatbread', name: 'Za’atar flatbread with labneh', time: 25, doodle: 'tray', meals: MAINS,
+    id: 'labneh-flatbread', name: 'Za’atar flatbread with labneh', time: 25, doodle: 'pie', meals: MAINS,
     tagline: 'Hot, herby bread to tear and dip',
     needs: ['pizzadough 120g', 'garlic 1clove'],
     extras: ['labneh 80g | yogurt 80g', 'tomato 1 | cherrytomato 100g', 'cucumber 0.5', 'olives 25g', 'sesame 1tsp', 'mint 2g'],

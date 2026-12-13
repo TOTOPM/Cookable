@@ -1,5 +1,44 @@
 // Pen sketches of each kind of dish, drawn on the notes instead of stock photos.
 const PATHS = {
+  eggs: (
+    <>
+      <ellipse cx="48" cy="48" rx="38" ry="24" /><ellipse cx="48" cy="48" rx="30" ry="18" />
+      <path d="M30 44c-4-8 8-12 12-6 6-4 14 2 9 9 4 6-6 12-12 7-6 5-15-2-9-10z" /><circle cx="41" cy="44" r="4" fill="currentColor" />
+      <path d="M58 40c4-4 12-2 12 4s-6 9-12 6c-4-2-4-7 0-10z" /><circle cx="63" cy="45" r="3" fill="currentColor" />
+    </>
+  ),
+  roast: (
+    <>
+      <path d="M20 54c-2-16 12-30 30-30 16 0 28 10 28 24 0 10-8 16-22 16H34c-8 0-13-4-14-10z" />
+      <path d="M28 40c-6-2-10 2-10 6M70 34c6-4 12 0 12 4" /><path d="M12 66h72" /><path d="M38 34c4 2 10 2 14 0" />
+    </>
+  ),
+  fish: (
+    <>
+      <path d="M14 42c10-14 30-20 48-12 6 3 10 7 12 12-2 5-6 9-12 12-18 8-38 2-48-12z" />
+      <path d="M74 42l14-12v24z" /><circle cx="26" cy="40" r="2.5" fill="currentColor" />
+      <path d="M40 34c4 4 4 12 0 16M52 32c4 5 4 15 0 20" />
+    </>
+  ),
+  pie: (
+    <>
+      <path d="M12 50h72l-6 18H18z" /><path d="M12 50c4-14 18-22 36-22s32 8 36 22" />
+      <path d="M30 40l6 6M46 36l2 8M62 40l-4 6" /><path d="M20 50c4 3 8 3 12 0 4 3 8 3 12 0 4 3 8 3 12 0 4 3 8 3 12 0 4 3 8 3 12 0" />
+    </>
+  ),
+  skewer: (
+    <>
+      <path d="M8 66L88 22" /><path d="M80 20l10-2-2 10" />
+      <ellipse cx="34" cy="52" rx="12" ry="8" transform="rotate(-29 34 52)" /><ellipse cx="58" cy="39" rx="12" ry="8" transform="rotate(-29 58 39)" />
+      <path d="M26 54l4-4M54 41l4-4" />
+    </>
+  ),
+  sandwich: (
+    <>
+      <path d="M14 36c0-10 15-16 34-16s34 6 34 16H14z" /><path d="M12 42c6 4 10-2 16 2s10-2 16 2 10-2 16 2 10-2 16 2 10-2 8 0" />
+      <path d="M14 50h68" /><path d="M14 56h68c0 6-15 10-34 10S14 62 14 56z" />
+    </>
+  ),
   pan: (
     <>
       <ellipse cx="42" cy="44" rx="32" ry="22" /><path d="M73 40l20-8" />

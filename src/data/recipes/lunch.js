@@ -138,7 +138,7 @@ export const lunch = [
     ],
   },
   {
-    id: 'nicoise', name: 'Tuna niçoise salad', time: 20, doodle: 'salad', meals: MAINS,
+    id: 'nicoise', name: 'Tuna niçoise salad', time: 20, doodle: 'fish', meals: MAINS,
     tagline: 'Potatoes, green beans, eggs and tuna, French style',
     needs: ['tuna 1can', 'potato 2', 'greenbeans 80g', 'eggs 1'],
     extras: ['olives 25g', 'cherrytomato 80g | tomato 1', 'lettuce 40g', 'capers 1tsp', 'mustard 1tsp', 'redonion 0.25'],
@@ -200,7 +200,7 @@ export const lunch = [
 
   // ---------------------------------------------------------------- sandwiches, wraps & plates
   {
-    id: 'club-sandwich', name: 'Turkey club sandwich', time: 15, doodle: 'toast', meals: LUNCH,
+    id: 'club-sandwich', name: 'Turkey club sandwich', time: 15, doodle: 'sandwich', meals: LUNCH,
     tagline: 'Stacked high and held together with a toothpick',
     needs: ['bread 3slice', 'turkey 80g | chicken 80g', 'lettuce 30g'],
     extras: ['bacon 2', 'tomato 1', 'mayo 1tbsp', 'avocado 0.5', 'cheddar 20g'],
@@ -223,7 +223,7 @@ export const lunch = [
     ],
   },
   {
-    id: 'italian-sub', name: 'Italian sub', time: 10, doodle: 'toast', meals: LUNCH,
+    id: 'italian-sub', name: 'Italian sub', time: 10, doodle: 'sandwich', meals: LUNCH,
     tagline: 'Salami, mozzarella and everything good in a baguette',
     needs: ['baguette 100g | bread 2slice', 'salami 50g', 'mozzarella 50g | cheddar 40g'],
     extras: ['lettuce 30g | arugula 20g', 'tomato 1', 'olives 20g', 'pesto 1tbsp', 'redonion 0.25', 'pepper 0.5'],
@@ -235,7 +235,7 @@ export const lunch = [
     ],
   },
   {
-    id: 'pesto-panini', name: 'Mozzarella & pesto panini', time: 10, doodle: 'toast', meals: LUNCH,
+    id: 'pesto-panini', name: 'Mozzarella & pesto panini', time: 10, doodle: 'sandwich', meals: LUNCH,
     tagline: 'Gooey, herby and crisp on the outside',
     needs: ['bread 2slice | baguette 100g', 'mozzarella 60g', 'pesto 1tbsp'],
     extras: ['tomato 1', 'sundried 15g', 'arugula 15g', 'ham 40g', 'butter 10g'],
@@ -286,7 +286,7 @@ export const lunch = [
     ],
   },
   {
-    id: 'sardines-toast', name: 'Sardines on toast', time: 10, doodle: 'toast', meals: LUNCH,
+    id: 'sardines-toast', name: 'Sardines on toast', time: 10, doodle: 'fish', meals: LUNCH,
     tagline: 'Cheap, quick and full of good stuff',
     needs: ['sardines 1can', 'bread 1slice'],
     extras: ['lemon 0.25', 'tomato 1', 'parsley 3g', 'chili 0.25', 'capers 1tsp', 'redonion 0.25'],
@@ -310,7 +310,7 @@ export const lunch = [
     ],
   },
   {
-    id: 'hot-dogs', name: 'Hot dogs with quick slaw', time: 15, doodle: 'taco', meals: MAINS,
+    id: 'hot-dogs', name: 'Hot dogs with quick slaw', time: 15, doodle: 'sandwich', meals: MAINS,
     tagline: 'Ballpark lunch, with a crunchy upgrade',
     needs: ['hotdogs 2', 'baguette 100g | bread 2slice', 'cabbage 60g | redcabbage 60g'],
     extras: ['mustard 1tsp', 'ketchup 1tbsp', 'onion 0.25', 'mayo 1tbsp', 'carrot 0.5', 'jalapeno 1'],
@@ -322,7 +322,7 @@ export const lunch = [
     ],
   },
   {
-    id: 'pizza', name: 'Margherita pizza', time: 25, doodle: 'tray', meals: MAINS,
+    id: 'pizza', name: 'Margherita pizza', time: 25, doodle: 'pie', meals: MAINS,
     tagline: 'Homemade pizza night, in under half an hour',
     needs: ['pizzadough 150g', 'cannedtomato 80g | tomatopaste 2tbsp', 'mozzarella 80g'],
     extras: ['basil 4g', 'salami 30g', 'mushroom 50g', 'olives 20g', 'pepper 0.5', 'oregano 1g'],
@@ -396,7 +396,7 @@ export const lunch = [
     ],
   },
   {
-    id: 'asparagus-eggs', name: 'Asparagus with eggs & parmesan', time: 15, doodle: 'pan', meals: ['brunch', 'lunch'],
+    id: 'asparagus-eggs', name: 'Asparagus with eggs & parmesan', time: 15, doodle: 'eggs', meals: ['brunch', 'lunch'],
     tagline: 'Spring on a plate',
     needs: ['asparagus 150g', 'eggs 2', 'parmesan 20g'],
     extras: ['lemon 0.25', 'butter 10g', 'bread 1slice', 'chives 2g'],
@@ -485,7 +485,7 @@ export const lunch = [
     id: 'thai-noodle-soup', name: 'Thai coconut noodle soup', time: 25, doodle: 'noodles', meals: MAINS,
     tagline: 'Fragrant, creamy and a little bit spicy',
     needs: ['coconut 150ml', 'stock 300ml', 'ricenoodles 60g | noodles 70g'],
-    extras: ['lemongrass 1', 'ginger 5g', 'shrimp 100g | chicken 100g | tofu 100g', 'lime 0.5', 'cilantro 3g', 'chili 0.25', 'bokchoy 1', 'mushroom 50g', 'curry 1tsp'],
+    extras: ['lemongrass 1stalk', 'ginger 5g', 'shrimp 100g | chicken 100g | tofu 100g', 'lime 0.5', 'cilantro 3g', 'chili 0.25', 'bokchoy 1', 'mushroom 50g', 'curry 1tsp'],
     steps: [
       'Simmer the stock with bruised lemongrass, sliced ginger and curry paste for 10 minutes.',
       'Add the coconut milk, mushrooms and the protein and simmer 5 minutes.',

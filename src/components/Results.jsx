@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import TopBar from './TopBar';
+import SetupFields from './SetupFields';
 import Doodle from './Doodle';
-import { labels } from '../utils/match';
+import { labels, highlights, SWAPS } from '../utils/match';
 import { byId } from '../data/ingredients';
 import styles from './Results.module.css';
 
@@ -12,14 +14,37 @@ const DIET_LABEL = { any: null, vegetarian: 'Vegetarian', vegan: 'Vegan' };
 
 export const PAGE = 3;
 
-export default function Results({ dishes, setup, tab, onTab, shown, onMore, onOpen, onBack }) {
+// Says why a note is for you: what of yours it uses, any swap, or what to buy.
+function Why({ m }) {
+  if (m.missing.length) {
+    const name = x => {
+      const alt = SWAPS[x.id]?.[0];
+      return `${byId[x.id].name.toLowerCase()}${alt ? ` (or ${byId[alt].name.toLowerCase()})` : ''}`;
+    };
+    return <span className={styles.buy}>Buy: {m.missing.map(name).join(', ')}</span>;
+  }
+  const mine = highlights(m);
+  return (
+    <>
+      <span className={styles.uses}>
+        ✓ {mine.length ? `Uses your ${mine.join(' and ')}` : `Uses ${m.have.length + m.extras.length} things on your door`}
+      </span>
+      {m.swaps.map(s => (
+        <span key={s.id} className={styles.swap}>Swap: {byId[s.id].name.toLowerCase()} for {byId[s.swapFor].name.toLowerCase()}</span>
+      ))}
+    </>
+  );
+}
+
+export default function Results({ dishes, setup, onSetup, clockMeal, clockTime, tab, onTab, shown, onMore, onOpen, onBack }) {
+  const [adjusting, setAdjusting] = useState(false);
   const list = dishes[tab];
   const visible = list.slice(0, shown);
   const summary = [
     MEAL_LABEL[setup.meal],
     DIET_LABEL[setup.diet],
     setup.lowCarb ? 'Low-carb' : null,
-    setup.time === Infinity ? 'any time' : `up to ${setup.time} min`,
+    setup.time === Infinity ? 'no rush' : `up to ${setup.time} min`,
   ].filter(Boolean).join(' · ');
 
   return (
@@ -28,7 +53,17 @@ export default function Results({ dishes, setup, tab, onTab, shown, onMore, onOp
 
       <div className={styles.top}>
         <h1 className={styles.tape}>YOU CAN MAKE</h1>
-        <p className={styles.summary}>{summary}</p>
+        <div className={styles.summaryRow}>
+          <p className={styles.summary}>{summary}</p>
+          <button className={styles.adjust} onClick={() => setAdjusting(a => !a)} aria-expanded={adjusting}>
+            {adjusting ? 'Done' : 'Change'}
+          </button>
+        </div>
+        {adjusting && (
+          <div className={styles.adjustPanel}>
+            <SetupFields setup={setup} onChange={onSetup} clockMeal={clockMeal} clockTime={clockTime} compact />
+          </div>
+        )}
       </div>
 
       <div className={styles.tabs} role="tablist" aria-label="Which dishes">
@@ -53,11 +88,7 @@ export default function Results({ dishes, setup, tab, onTab, shown, onMore, onOp
                 <span className={styles.text}>
                   <span className={styles.name}>{m.recipe.name}</span>
                   <span className={styles.meta}>{[`${m.recipe.time} min`, ...labels(m)].join(' · ')}</span>
-                  {m.missing.length ? (
-                    <span className={styles.buy}>Buy: {m.missing.map(x => byId[x.id].name.toLowerCase()).join(', ')}</span>
-                  ) : (
-                    <span className={styles.uses}>✓ Uses {m.have.length + m.extras.length} things on your door</span>
-                  )}
+                  <Why m={m} />
                 </span>
                 <span className={styles.doodle}><Doodle kind={m.recipe.doodle} /></span>
               </button>

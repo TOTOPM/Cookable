@@ -17,7 +17,7 @@ export const mains = [
     ],
   },
   {
-    id: 'tuna-melt', name: 'Tuna melt', time: 10, doodle: 'toast', meals: ['lunch'],
+    id: 'tuna-melt', name: 'Tuna melt', time: 10, doodle: 'sandwich', meals: ['lunch'],
     tagline: 'Hot, cheesy and ready in ten',
     needs: ['bread 2slice', 'tuna 1can', 'cheddar 30g | mozzarella 30g'],
     extras: ['redonion 0.25 | onion 0.25', 'lemon 0.25', 'mayo 1tbsp | yogurt 1tbsp', 'tomato 0.5', 'mustard 1tsp'],
@@ -39,7 +39,7 @@ export const mains = [
     ],
   },
   {
-    id: 'grilled-cheese', name: 'Grilled cheese', time: 10, doodle: 'toast', meals: ['lunch'],
+    id: 'grilled-cheese', name: 'Grilled cheese', time: 10, doodle: 'sandwich', meals: ['lunch'],
     tagline: 'Golden, melty, no notes',
     needs: ['bread 2slice', 'cheddar 50g | mozzarella 50g', 'butter 15g'],
     extras: ['tomato 0.5', 'onion 0.25', 'chili 0.25', 'spinach 15g'],
@@ -220,7 +220,7 @@ export const mains = [
     ],
   },
   {
-    id: 'salmon-potatoes', name: 'Lemon salmon & potatoes', time: 35, doodle: 'tray', meals: MAINS,
+    id: 'salmon-potatoes', name: 'Lemon salmon & potatoes', time: 35, doodle: 'fish', meals: MAINS,
     tagline: 'One tray, one lemon, very little washing up',
     needs: ['salmon 150g', 'potato 2', 'lemon 0.5'],
     extras: ['garlic 1clove', 'broccoli 80g', 'zucchini 0.5', 'butter 10g'],
@@ -232,7 +232,7 @@ export const mains = [
     ],
   },
   {
-    id: 'salmon-greens', name: 'Crispy salmon with garlicky greens', time: 20, doodle: 'pan', meals: MAINS,
+    id: 'salmon-greens', name: 'Crispy salmon with garlicky greens', time: 20, doodle: 'fish', meals: MAINS,
     tagline: 'Crisp skin, bright greens, no carbs needed',
     needs: ['salmon 150g', 'broccoli 120g | spinach 80g | zucchini 1', 'garlic 1clove'],
     extras: ['lemon 0.5', 'butter 10g', 'chili 0.25', 'soy 1tsp'],
@@ -328,7 +328,7 @@ export const mains = [
     ],
   },
   {
-    id: 'traybake', name: 'Lemon chicken traybake', time: 45, doodle: 'tray', meals: ['dinner'],
+    id: 'traybake', name: 'Lemon chicken traybake', time: 45, doodle: 'roast', meals: ['dinner'],
     tagline: 'Throw it all on a tray and walk away',
     needs: ['thighs 180g | chicken 180g', 'potato 2', 'lemon 0.5'],
     extras: ['carrot 1', 'garlic 2clove', 'rosemary 2g | thyme 2g', 'zucchini 0.5', 'redonion 0.5 | onion 0.5', 'pepper 0.5'],

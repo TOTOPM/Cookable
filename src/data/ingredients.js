@@ -5,6 +5,7 @@
 //   flags: t = in the tray from the start (the rest open with "+ more" or come up in search)
 //          c = a starch or sugar, left out of low-carb dishes
 //          w = counted whole (an egg, a pita), never in halves
+//          u = rounded up: one whole chicken feeds up to four
 
 export const CATEGORIES = [
   { id: 'veg', label: 'Vegetables' },
@@ -109,7 +110,7 @@ const ROWS = [
   ['salmon', 'Salmon', 'meat', 'p', 't', '#FFB8A1', 'salmon fillet'],
   ['tuna', 'Canned tuna', 'meat', 'p', 't', '#C9DCEB', 'tinned tuna'],
   ['sausage', 'Sausages', 'meat', 'a', 'tw', '#E8A79A', 'merguez'],
-  ['wholechicken', 'Whole chicken', 'meat', 'a', '', '#F7D2BC', ''],
+  ['wholechicken', 'Whole chicken', 'meat', 'a', 'u', '#F7D2BC', ''],
   ['wings', 'Chicken wings', 'meat', 'a', '', '#F8C6A8', ''],
   ['groundchicken', 'Ground chicken', 'meat', 'a', '', '#F7D0BF', 'chicken mince'],
   ['turkey', 'Turkey breast', 'meat', 'a', '', '#F2CDB8', ''],
@@ -220,6 +221,7 @@ export const ingredients = ROWS.map(([id, name, cat, diet, flags, color, synonym
   tray: flags.includes('t'),
   carb: flags.includes('c'),
   whole: flags.includes('w'),
+  roundUp: flags.includes('u'),
   synonyms: synonyms ? synonyms.split(',').map(s => s.trim()) : [],
 }));
 
@@ -227,6 +229,12 @@ export const byId = Object.fromEntries(ingredients.map(i => [i.id, i]));
 
 // Already on the door when you open the app: things most kitchens have.
 export const BASICS = ['onion', 'garlic', 'eggs', 'rice', 'pasta', 'cannedtomato', 'butter', 'lemon'];
+
+// "Try a stocked fridge": a varied kitchen for people looking around rather than cooking.
+export const SAMPLE_FRIDGE = [
+  ...BASICS, 'tomato', 'cucumber', 'pepper', 'spinach', 'mushroom', 'feta', 'cheddar', 'yogurt',
+  'milk', 'chicken', 'bread', 'parsley', 'avocado', 'chickpeas', 'banana', 'oats',
+];
 
 // Always assumed to be in the kitchen, so they never count as missing.
 export const STAPLES = 'salt, pepper, cooking and olive oil, flour, sugar, vinegar and dried spices';

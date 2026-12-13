@@ -1,20 +1,37 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Kitchen from './components/Kitchen';
 import Setup from './components/Setup';
 import Results, { PAGE } from './components/Results';
 import Recipe from './components/Recipe';
-import { BASICS } from './data/ingredients';
-import { findDishes, mealForHour } from './utils/match';
+import { BASICS, byId } from './data/ingredients';
+import { findDishes, matchRecipe, mealForHour } from './utils/match';
 
 const PEOPLE_KEY = 'cookable.people';
+const DOOR_KEY = 'cookable.door';
+const SETUP_KEY = 'cookable.setup';
 
-function savedPeople() {
+// Storage can be missing or refuse (private mode, a sandboxed frame): the app still works.
+function load(store, key, fallback) {
   try {
-    const n = Number(localStorage.getItem(PEOPLE_KEY));
-    return n >= 1 && n <= 6 ? n : 1;
+    const raw = store().getItem(key);
+    return raw == null ? fallback : JSON.parse(raw);
   } catch {
-    return 1;
+    return fallback;
   }
+}
+function save(store, key, value) {
+  try { store().setItem(key, JSON.stringify(value)); } catch { /* not remembered, that's all */ }
+}
+const local = () => window.localStorage;
+const session = () => window.sessionStorage;
+
+// Each screen has its own address (#kitchen, #setup, #results, #recipe-shakshuka), so the
+// phone's back gesture steps back through the app and a refresh stays where you were.
+function routeFrom(hash) {
+  const h = hash.replace(/^#/, '');
+  if (h.startsWith('recipe-')) return { view: 'recipe', recipeId: h.slice(7) };
+  if (h === 'setup' || h === 'results') return { view: h };
+  return { view: 'kitchen' };
 }
 
 export default function App() {
@@ -22,71 +39,108 @@ export default function App() {
   const clockMeal = mealForHour(now.getHours());
   const clockTime = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
 
-  const [view, setView] = useState('kitchen');
-  const [kitchen, setKitchen] = useState(BASICS);
-  const [setup, setSetup] = useState({ meal: clockMeal, diet: 'any', lowCarb: false, time: 30 });
-  const [tab, setTab] = useState('ready');
+  const [route, setRoute] = useState(() => routeFrom(window.location.hash));
+  const [kitchen, setKitchen] = useState(() => {
+    const saved = load(local, DOOR_KEY, null);
+    return Array.isArray(saved) ? saved.filter(id => byId[id]) : BASICS;
+  });
+  const [setup, setSetup] = useState(() => {
+    const saved = load(session, SETUP_KEY, null);
+    const base = { meal: clockMeal, diet: 'any', lowCarb: false, time: 30 };
+    return saved ? { ...base, ...saved, time: saved.time === 'any' ? Infinity : saved.time } : base;
+  });
+  const [tab, setTab] = useState(null);
   const [shown, setShown] = useState(PAGE);
-  const [open, setOpen] = useState(null);
-  const [people, setPeople] = useState(savedPeople);
+  const [people, setPeople] = useState(() => {
+    const n = Number(load(local, PEOPLE_KEY, 1));
+    return n >= 1 && n <= 6 ? n : 1;
+  });
   const resultsScroll = useRef(0);
 
+  useEffect(() => save(local, DOOR_KEY, kitchen), [kitchen]);
+  useEffect(() => save(session, SETUP_KEY, { ...setup, time: setup.time === Infinity ? 'any' : setup.time }), [setup]);
+
+  useEffect(() => {
+    if (!window.history.state) window.history.replaceState({ depth: 0 }, '');
+    const onPop = () => setRoute(routeFrom(window.location.hash));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  function go(hash) {
+    const depth = (window.history.state?.depth ?? 0) + 1;
+    window.history.pushState({ depth }, '', `#${hash}`);
+    setRoute(routeFrom(hash));
+  }
+  // In-app back buttons behave like the phone's back gesture when there is somewhere to go back to.
+  function back(fallback) {
+    if ((window.history.state?.depth ?? 0) > 0) window.history.back();
+    else {
+      window.history.replaceState({ depth: 0 }, '', `#${fallback}`);
+      setRoute(routeFrom(fallback));
+    }
+  }
+
   const dishes = useMemo(() => findDishes(kitchen, setup), [kitchen, setup]);
+  const activeTab = tab ?? (dishes.ready.length ? 'ready' : 'shop');
 
   // New screens start at the top; coming back from a recipe returns to where you were.
   useLayoutEffect(() => {
-    window.scrollTo(0, view === 'results' ? resultsScroll.current : 0);
-  }, [view]);
+    window.scrollTo(0, route.view === 'results' ? resultsScroll.current : 0);
+  }, [route.view]);
 
   function showResults() {
-    setTab(dishes.ready.length ? 'ready' : 'shop');
+    setTab(null);
     setShown(PAGE);
     resultsScroll.current = 0;
-    setView('results');
+    go('results');
   }
 
   function openRecipe(match) {
     resultsScroll.current = window.scrollY;
-    setOpen(match);
-    setView('recipe');
+    go(`recipe-${match.recipe.id}`);
   }
 
   function changePeople(n) {
     setPeople(n);
-    try { localStorage.setItem(PEOPLE_KEY, String(n)); } catch { /* private mode: just don't remember */ }
+    save(local, PEOPLE_KEY, n);
   }
 
-  if (view === 'setup') {
+  if (route.view === 'setup') {
     return (
       <Setup
         setup={setup}
         onChange={setSetup}
         clockMeal={clockMeal}
         clockTime={clockTime}
-        onBack={() => setView('kitchen')}
+        onBack={() => back('kitchen')}
         onNext={showResults}
       />
     );
   }
 
-  if (view === 'results') {
+  if (route.view === 'results') {
     return (
       <Results
         dishes={dishes}
         setup={setup}
-        tab={tab}
+        onSetup={s => { setSetup(s); setTab(null); setShown(PAGE); }}
+        clockMeal={clockMeal}
+        clockTime={clockTime}
+        tab={activeTab}
         onTab={t => { setTab(t); setShown(PAGE); }}
         shown={shown}
         onMore={() => setShown(s => s + PAGE)}
         onOpen={openRecipe}
-        onBack={() => setView('setup')}
+        onBack={() => back('setup')}
       />
     );
   }
 
-  if (view === 'recipe' && open) {
-    return <Recipe match={open} people={people} onPeople={changePeople} onBack={() => setView('results')} />;
+  if (route.view === 'recipe') {
+    const match = matchRecipe(route.recipeId, kitchen, setup);
+    if (match) return <Recipe match={match} people={people} onPeople={changePeople} onBack={() => back('results')} />;
   }
 
-  return <Kitchen selected={kitchen} onChange={setKitchen} onNext={() => setView('setup')} />;
+  return <Kitchen selected={kitchen} onChange={setKitchen} onNext={() => go('setup')} />;
 }

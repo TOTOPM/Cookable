@@ -3,12 +3,6 @@
 .wall {
   max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
   display: flex; flex-direction: column; padding-top: 14px;
-  background-color: #F4F2EE;
-  background-image:
-    linear-gradient(#DAD5CC 2px, transparent 2px),
-    linear-gradient(90deg, #DAD5CC 2px, transparent 2px);
-  background-size: 64px 32px, 64px 64px;
-  background-position: 0 0, 0 0;
 }
 
 /* The fridge is drawn as two stacked blocks so the main door can stick on its own:
@@ -21,7 +15,6 @@
 }
 .freezer { border-bottom-width: 3px; border-radius: 30px 30px 0 0; padding: 14px 0 22px; }
 .main {
-  position: sticky; top: 0; z-index: 4;
   border-top-width: 3px; border-radius: 0 0 22px 22px; padding: 4px 0 16px;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 18px 24px -16px rgba(40, 60, 52, 0.6);
 }
@@ -38,7 +31,6 @@
 .step { font-size: 13px; font-weight: 500; color: #3F5A50; }
 .doorArea {
   display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px 8px; padding: 18px 34px 6px 14px; min-height: 64px;
-  max-height: 38vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
 }
 .empty { font-family: var(--hand); font-size: 24px; font-weight: 600; color: var(--ink-soft); }
 .hint { padding: 8px 34px 0 14px; font-size: 13px; color: #3F5A50; }
@@ -77,7 +69,7 @@
 /* Fixed to the bottom of the door; the page gets padding so the tray never hides under it. */
 .dock {
   position: sticky; bottom: 0; z-index: 5; margin-top: auto;
-  display: flex; align-items: center; gap: 12px; padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
+  padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
   background: linear-gradient(to top, #F4F2EE 75%, rgba(244, 242, 238, 0));
 }
 .count { font-family: var(--hand); font-weight: 700; font-size: 24px; white-space: nowrap; }
@@ -87,3 +79,37 @@
 }
 .next:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
 .next:disabled { background: #C9C4BB; box-shadow: none; cursor: default; }
+
+.dockRow { display: flex; align-items: center; gap: 12px; }
+.toast {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px;
+  padding: 6px 6px 6px 16px; border-radius: 16px; background: var(--ink); color: #FFFFFF; font-size: 15px;
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5); animation: toastIn 0.2s ease;
+}
+.toast button { min-height: 40px; padding: 0 16px; border-radius: 12px; background: #FFE680; color: var(--ink); font-weight: 700; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px); } }
+.trayActions { display: flex; gap: 14px; }
+
+/* Visible only when it has keyboard focus. */
+.skip {
+  position: absolute; left: 14px; top: 8px; z-index: 20; padding: 10px 16px; border-radius: 12px;
+  background: var(--ink); color: #FFFFFF; font-weight: 600; transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.sample { display: block; margin: 16px 36px 0 18px; text-align: left; font-size: 14px; color: #3F5A50; min-height: 44px; }
+.sample span { font-weight: 700; color: var(--ink); text-decoration: underline; }
+
+/* The door's magnets in a slim strip pinned to the top once the door is out of sight. */
+.strip {
+  position: fixed; top: 0; left: 50%; z-index: 6; width: min(480px, 100%); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px;
+  background: linear-gradient(90deg, #C9EADC, #D6F0E5 20%, #C3E5D7 75%, #B2DAC9);
+  border-bottom: 4px solid #A9D4C2; box-shadow: 0 10px 18px -12px rgba(40, 60, 52, 0.7);
+  animation: stripIn 0.2s ease;
+}
+@keyframes stripIn { from { transform: translate(-50%, -100%); } }
+.stripLabel { flex: none; font-size: 12px; font-weight: 700; color: #2F4D42; }
+.stripRow { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+.stripRow::-webkit-scrollbar { display: none; }
+.stripMagnet { flex: none; padding: 5px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }

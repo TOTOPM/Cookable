@@ -39,3 +39,9 @@
   font-family: var(--hand); font-weight: 700; font-size: 26px; box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.3);
 }
 .more:hover { background: #FFFDF5; }
+
+.summaryRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.summaryRow .summary { margin-top: 0; }
+.adjust { flex: none; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15); }
+.adjustPanel { margin-top: 10px; padding: 4px 14px 16px; border-radius: 18px; background: rgba(255, 255, 255, 0.6); border: 2px solid #FFFFFF; }
+.swap { font-size: 13px; font-weight: 600; color: #1F4E8C; }

@@ -1,5 +1,5 @@
 import { recipes } from '../data/recipes.js';
-import { byId } from '../data/ingredients.js';
+import { byId, BASICS } from '../data/ingredients.js';
 
 // Diets nest: whatever is vegan is also vegetarian, and so on.
 const DIET_RANK = { vegan: 0, vegetarian: 1, pescatarian: 2, any: 3 };
@@ -19,6 +19,7 @@ const parsed = recipes.map(r => ({
   needs: r.needs.map(parseLine),
   extras: r.extras.map(parseLine),
 }));
+const parsedById = Object.fromEntries(parsed.map(r => [r.id, r]));
 
 // How many recipes each ingredient appears in. An ingredient in fewer than two recipes
 // stays out of the tray and search, so nothing you stick on the door ever does nothing.
@@ -42,9 +43,27 @@ export function fits(item, { diet = 'any', lowCarb = false }) {
   return DIET_RANK[ing.diet] <= DIET_RANK[diet] && !(lowCarb && ing.carb);
 }
 
-// Works out what you have, what you'd buy and which extras you can add,
-// for one recipe, one kitchen and one set of restrictions. Null if the
-// restrictions rule the dish out entirely.
+// Kitchen swaps any cook would make without a second thought. When a dish needs one of
+// these and you have the stand-in, the dish counts as ready, and the recipe says so.
+export const SWAPS = {
+  cream: ['milk'], sourcream: ['greekyogurt', 'yogurt', 'labneh'], greekyogurt: ['yogurt', 'labneh'],
+  yogurt: ['greekyogurt', 'labneh'], labneh: ['greekyogurt'], mayo: ['greekyogurt', 'yogurt'],
+  lime: ['lemon'], lemon: ['lime'], shallot: ['onion', 'redonion'], redonion: ['onion', 'shallot'],
+  onion: ['redonion', 'shallot'], greenonion: ['onion', 'chives'], cherrytomato: ['tomato'], tomato: ['cherrytomato'],
+  cannedtomato: ['tomato'], baguette: ['bread'], bread: ['baguette'], pita: ['tortillas', 'bread'], tortillas: ['pita'],
+  ricotta: ['cottage'], cottage: ['ricotta'], feta: ['goatcheese'], goatcheese: ['feta'],
+  mozzarella: ['cheddar'], cheddar: ['mozzarella'], parmesan: ['cheddar'],
+  honey: ['maple', 'silan'], maple: ['honey', 'silan'], silan: ['honey', 'maple'],
+  cilantro: ['parsley'], parsley: ['cilantro'], milk: ['plantmilk'], plantmilk: ['milk'],
+  chicken: ['thighs', 'turkey'], thighs: ['chicken'], turkey: ['chicken'],
+  groundturkey: ['groundchicken', 'beef'], groundchicken: ['groundturkey', 'beef'], beef: ['groundlamb', 'groundturkey'],
+  whitefish: ['salmon'], noodles: ['ricenoodles'], ricenoodles: ['noodles'], rice: ['brownrice'], brownrice: ['rice'],
+  spinach: ['kale'], kale: ['spinach'], arugula: ['lettuce', 'spinach'], lettuce: ['arugula'],
+};
+
+// Works out what you have, what you'd buy and which extras you can add, for one recipe,
+// one kitchen and one set of restrictions. Null if the restrictions rule the dish out.
+// A swapped item is in `have` with `swapFor` set to what the recipe asked for.
 export function analyze(recipe, kitchen, rules) {
   const have = [];
   const missing = [];
@@ -52,7 +71,11 @@ export function analyze(recipe, kitchen, rules) {
     const allowed = options.filter(o => fits(o, rules));
     if (!allowed.length) return null;
     const owned = allowed.find(o => kitchen.has(o.id));
-    if (owned) have.push(owned);
+    if (owned) { have.push(owned); continue; }
+    const swap = allowed
+      .flatMap(o => (SWAPS[o.id] ?? []).map(id => ({ ...o, id, swapFor: o.id })))
+      .find(s => kitchen.has(s.id) && fits(s, rules) && !have.some(h => h.id === s.id));
+    if (swap) have.push(swap);
     else missing.push(allowed[0]);
   }
   const extras = [];
@@ -60,7 +83,21 @@ export function analyze(recipe, kitchen, rules) {
     const owned = options.find(o => kitchen.has(o.id) && fits(o, rules) && !have.some(h => h.id === o.id));
     if (owned) extras.push(owned);
   }
-  return { recipe, have, missing, extras };
+  return { recipe, have, missing, extras, swaps: have.filter(h => h.swapFor) };
+}
+
+// Each set of three notes shows different kinds of dish (by their sketch), so the first
+// three are never three egg pans. Order within kinds is kept.
+function vary(list, size = 3) {
+  const rest = [...list];
+  const out = [];
+  while (rest.length) {
+    const page = out.slice(out.length - (out.length % size));
+    const kinds = new Set(page.map(m => m.recipe.doodle));
+    const i = rest.findIndex(m => !kinds.has(m.recipe.doodle));
+    out.push(...rest.splice(i === -1 ? 0 : i, 1));
+  }
+  return out;
 }
 
 // The two result tabs: dishes you can make now, and ones a short shop away.
@@ -75,11 +112,26 @@ export function findDishes(kitchenIds, { meal, diet, lowCarb, time }) {
   const used = m => m.have.length + m.extras.length;
   const ready = matches
     .filter(m => m.missing.length === 0)
-    .sort((a, b) => used(b) - used(a) || a.recipe.time - b.recipe.time);
+    .sort((a, b) => a.swaps.length - b.swaps.length || used(b) - used(a) || a.recipe.time - b.recipe.time);
   const shop = matches
     .filter(m => m.missing.length > 0 && m.missing.length <= MAX_MISSING)
     .sort((a, b) => a.missing.length - b.missing.length || used(b) - used(a));
-  return { ready, shop };
+  return { ready: vary(ready), shop: vary(shop) };
+}
+
+// One recipe against your kitchen, whatever the meal and time (used to reopen a recipe).
+export function matchRecipe(id, kitchenIds, { diet = 'any', lowCarb = false } = {}) {
+  const r = parsedById[id];
+  if (!r) return null;
+  return analyze(r, new Set(kitchenIds), { diet, lowCarb }) ?? analyze(r, new Set(kitchenIds), { diet: 'any', lowCarb: false });
+}
+
+// The one or two ingredients that make a dish yours: not the basics, not the pantry.
+export function highlights(match) {
+  const plain = new Set([...BASICS, 'milk', 'plantmilk', 'stock', 'soy', 'tomatopaste']);
+  const pick = [...match.have, ...match.extras]
+    .filter(i => !plain.has(i.id) && byId[i.id].cat !== 'pantry' && byId[i.id].cat !== 'herbs');
+  return pick.slice(0, 2).map(i => byId[i.id].name.toLowerCase());
 }
 
 // What a dish is suitable for, worked out from its ingredients.
@@ -98,13 +150,17 @@ export function scale(item, people) {
   let qty;
   if (item.unit === 'g' || item.unit === 'ml') qty = Math.max(5, Math.round(raw / (raw < 100 ? 5 : 10)) * (raw < 100 ? 5 : 10));
   else if (item.unit === 'tbsp' || item.unit === 'tsp') qty = Math.max(0.5, Math.round(raw * 2) / 2);
+  else if (ing.roundUp) qty = Math.max(1, Math.ceil(raw)); // a whole chicken feeds four, so it's one up to four people
   else if (ing.whole || item.unit) qty = Math.max(1, Math.round(raw));
   else qty = Math.max(0.25, Math.round(raw * 4) / 4); // halves and quarters of a lemon or an onion
   return { ...item, qty };
 }
 
 const FRACTIONS = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
-const UNIT_WORDS = { clove: ['clove', 'cloves'], slice: ['slice', 'slices'], can: ['can', 'cans'], tbsp: ['tbsp', 'tbsp'], tsp: ['tsp', 'tsp'] };
+const UNIT_WORDS = {
+  clove: ['clove', 'cloves'], slice: ['slice', 'slices'], can: ['can', 'cans'], stalk: ['stalk', 'stalks'],
+  tbsp: ['tbsp', 'tbsp'], tsp: ['tsp', 'tsp'],
+};
 
 function formatNumber(n) {
   const whole = Math.floor(n);
@@ -120,6 +176,92 @@ export function formatAmount({ qty, unit }) {
   if (unit === 'g' || unit === 'ml') return `${n} ${unit}`;
   const [one, many] = UNIT_WORDS[unit] ?? [unit, unit];
   return `${n} ${qty > 1 ? many : one}`;
+}
+
+// "Lemons" -> "Lemon", "Tomatoes" -> "Tomato", "Cherries" -> "Cherry", "Radishes" -> "Radish".
+export function singular(name) {
+  if (/ies$/.test(name)) return name.replace(/ies$/, 'y');
+  if (/(oes|shes|ches)$/.test(name)) return name.replace(/es$/, '');
+  if (/[^s]s$/.test(name)) return name.slice(0, -1);
+  return name;
+}
+
+// The name to print next to an amount: "1 egg" and "½ lemon", but "2 eggs" and "200 g lentils".
+export function nameFor(item) {
+  const name = byId[item.id].name;
+  return !item.unit && item.qty <= 1 ? singular(name) : name;
+}
+
+// ---------------------------------------------------------------- the method, fitted to you
+
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const CHEESES = new Set(['cheddar', 'mozzarella', 'feta', 'parmesan', 'halloumi', 'goatcheese', 'cottage', 'ricotta', 'creamcheese', 'brie', 'bluecheese']);
+const termsFor = id => {
+  const name = byId[id].name.toLowerCase();
+  return [...new Set([name, singular(name)])].filter(t => t.length > 2);
+};
+
+// Splits each step into plain text and marked words, so the recipe can say "(optional)"
+// after an extra you don't have, and name the alternative you do have:
+//   'Drizzle with maple syrup.'  -> 'Drizzle with ', { text: 'maple syrup', optional: true }, '.'
+//   'Pour in the milk' (you chose cream) -> 'Pour in the ', { text: 'cream', swapped: true }
+export function fitSteps(match) {
+  const { recipe } = match;
+  const usedIds = new Set([...match.have, ...match.extras].map(i => i.id));
+  const replace = new Map(); // term -> name of what you actually use
+  const optional = new Set(); // terms for extras you don't have
+
+  for (const options of recipe.needs) {
+    const chosen = [...match.have, ...match.missing].find(h => options.some(o => o.id === (h.swapFor ?? h.id)));
+    if (!chosen) continue;
+    const to = byId[chosen.id].name.toLowerCase();
+    for (const o of options) if (o.id !== chosen.id) termsFor(o.id).forEach(t => replace.set(t, to));
+    if (chosen.swapFor) termsFor(chosen.swapFor).forEach(t => replace.set(t, to));
+  }
+  for (const options of recipe.extras) {
+    const owned = options.find(o => usedIds.has(o.id));
+    for (const o of options) {
+      if (owned && o.id === owned.id) continue;
+      if (owned) termsFor(o.id).forEach(t => replace.set(t, byId[owned.id].name.toLowerCase()));
+      else if (!usedIds.has(o.id)) termsFor(o.id).forEach(t => optional.add(t));
+    }
+  }
+  // "cheese" on its own is optional when none of the dish's cheeses is in your kitchen.
+  const cheeses = [...recipe.needs, ...recipe.extras].flat().filter(o => CHEESES.has(o.id));
+  if (cheeses.length && !cheeses.some(o => usedIds.has(o.id))) optional.add('cheese');
+  // Never mark or rename something you do have.
+  for (const id of usedIds) termsFor(id).forEach(t => { optional.delete(t); replace.delete(t); });
+
+  const terms = [...new Set([...replace.keys(), ...optional])].sort((a, b) => b.length - a.length);
+  if (!terms.length) return recipe.steps.map(s => [s]);
+  const re = new RegExp(`\\b(${terms.map(escapeRe).join('|')})\\b`, 'gi');
+
+  return recipe.steps.map(raw => {
+    // "the cream or milk" becomes "the cream" when cream is what you use.
+    let step = raw;
+    for (const [term, to] of replace) {
+      step = step.replace(new RegExp(`\\b${escapeRe(to)} or ${escapeRe(term)}\\b|\\b${escapeRe(term)} or ${escapeRe(to)}\\b`, 'gi'), to);
+    }
+    const parts = [];
+    let last = 0;
+    const lower = step.toLowerCase();
+    for (const m of step.matchAll(re)) {
+      const term = m[0].toLowerCase();
+      // Rename only when the step doesn't already name what you have; otherwise mark it optional.
+      const to = replace.get(term);
+      const alreadyNamed = to && new RegExp(`\\b${escapeRe(to)}\\b`).test(lower);
+      parts.push(step.slice(last, m.index));
+      if (to && !alreadyNamed) {
+        const text = m.index === 0 ? to[0].toUpperCase() + to.slice(1) : to;
+        parts.push({ text, swapped: true });
+      } else {
+        parts.push({ text: m[0], optional: true });
+      }
+      last = m.index + m[0].length;
+    }
+    parts.push(step.slice(last));
+    return parts.filter(p => p !== '');
+  });
 }
 
 // Meal suggested by the clock, so most people never need to change it.

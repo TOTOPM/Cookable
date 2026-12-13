@@ -5,8 +5,8 @@
   --ink-soft: #5A564F;
   --door: #EEF1EE;
   --rim: #A9D4C2;
-  --red: #E0452F;
-  --red-dark: #A92F1D;
+  --red: #C9381F; /* white text on it passes 4.5:1 */
+  --red-dark: #8E2213;
   --green: #2F8A4C;
   --note-yellow: #FFE680;
   --note-pink: #FFC9D4;
@@ -18,8 +18,12 @@
   --hand: 'Caveat', 'Comic Sans MS', cursive;
 }
 
+/* The kitchen wall runs behind everything, so on a wide screen the fridge stands in a kitchen. */
 html, body {
-  background: #F4F2EE;
+  background-color: #F4F2EE;
+  background-image: linear-gradient(#DAD5CC 2px, transparent 2px), linear-gradient(90deg, #DAD5CC 2px, transparent 2px);
+  background-size: 64px 32px, 64px 64px;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--round);
   font-size: 16px;
