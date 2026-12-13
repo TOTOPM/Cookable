@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import TopBar from './TopBar';
+import { Logo } from './TopBar';
 import Note from './Note';
 import Magnet from './Magnet';
 import { CATEGORIES, ingredients, byId, STAPLES } from '../data/ingredients';
@@ -17,10 +17,15 @@ export default function Kitchen({ selected, onChange, onNext }) {
   const remove = id => onChange(selected.filter(x => x !== id));
 
   return (
-    <div className="door screen-in">
-      <TopBar right="Step 1 of 2" />
-      <Note title="What's in the kitchen?">The basics are already on the door. Stick on the rest!</Note>
-
+    <div className={`${styles.wall} screen-in`}>
+      <div className={styles.fridge}>
+        <div className={styles.freezer}>
+          <span className={styles.handle} aria-hidden="true" />
+          <div className={styles.badge}><Logo size={22} /><span className={styles.step}>Step 1 of 2</span></div>
+          <Note title="What's in the kitchen?">The basics are already on the door. Stick on the rest!</Note>
+        </div>
+        <div className={styles.main}>
+          <span className={styles.handle} aria-hidden="true" />
       <section className={styles.doorArea} aria-label="On your fridge door">
         {selected.length ? (
           selected.map(id => (
@@ -31,6 +36,9 @@ export default function Kitchen({ selected, onChange, onNext }) {
         )}
       </section>
       {selected.length > 0 && <p className={styles.hint}>Tap a magnet to take it off.</p>}
+        </div>
+        <span className={styles.feet} aria-hidden="true" />
+      </div>
 
       <section className={styles.tray} aria-label="Magnet tray">
         <div className={styles.trayHead}>

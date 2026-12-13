@@ -4,7 +4,7 @@
   --ink: #23201C;
   --ink-soft: #5A564F;
   --door: #EEF1EE;
-  --rim: #D3D9D4;
+  --rim: #A9D4C2;
   --red: #E0452F;
   --red-dark: #A92F1D;
   --green: #2F8A4C;
@@ -19,7 +19,7 @@
 }
 
 html, body {
-  background: #DDE3DE;
+  background: #F4F2EE;
   color: var(--ink);
   font-family: var(--round);
   font-size: 16px;
@@ -45,7 +45,7 @@ a { color: inherit; }
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(90deg, #F6F8F5 0%, #EBEFEB 70%, #DEE4DF 100%);
+  background: linear-gradient(90deg, #D6F0E5 0%, #C9EADC 30%, #C3E5D7 75%, #B2DAC9 100%);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.35);
   overflow-x: clip;
 }
