@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Logo } from './TopBar';
 import Note from './Note';
 import Magnet from './Magnet';
@@ -13,20 +13,30 @@ export default function Kitchen({ selected, onChange, onNext }) {
   const q = query.trim().toLowerCase();
   const tray = ingredients.filter(i => !onDoor.has(i.id) && (!q || i.name.toLowerCase().includes(q)));
 
+  // When a magnet goes on, scroll the door to it, so you see it land even on a crowded door.
+  const doorRef = useRef(null);
+  const count = useRef(selected.length);
+  useEffect(() => {
+    const door = doorRef.current;
+    if (door && selected.length > count.current) door.scrollTo({ top: door.scrollHeight, behavior: 'smooth' });
+    count.current = selected.length;
+  }, [selected.length]);
+
   const add = id => onChange([...selected, id]);
   const remove = id => onChange(selected.filter(x => x !== id));
 
   return (
     <div className={`${styles.wall} screen-in`}>
-      <div className={styles.fridge}>
-        <div className={styles.freezer}>
-          <span className={styles.handle} aria-hidden="true" />
-          <div className={styles.badge}><Logo size={22} /><span className={styles.step}>Step 1 of 2</span></div>
-          <Note title="What's in the kitchen?">The basics are already on the door. Stick on the rest!</Note>
-        </div>
-        <div className={styles.main}>
-          <span className={styles.handle} aria-hidden="true" />
-      <section className={styles.doorArea} aria-label="On your fridge door">
+      {/* The freezer scrolls away; the main door sticks to the top of the screen, so the magnets
+          you tap in the tray are always seen landing on it. */}
+      <div className={styles.freezer}>
+        <span className={styles.handle} aria-hidden="true" />
+        <div className={styles.badge}><Logo size={22} /><span className={styles.step}>Step 1 of 2</span></div>
+        <Note title="What's in the kitchen?">The basics are already on the door. Stick on the rest!</Note>
+      </div>
+      <div className={styles.main}>
+        <span className={styles.handle} aria-hidden="true" />
+        <section ref={doorRef} className={styles.doorArea} aria-label="On your fridge door" aria-live="polite">
         {selected.length ? (
           selected.map(id => (
             <Magnet key={id} on color={byId[id].color} label={byId[id].name} onClick={() => remove(id)} />
@@ -34,10 +44,8 @@ export default function Kitchen({ selected, onChange, onNext }) {
         ) : (
           <p className={styles.empty}>The door's empty. Tap magnets in the tray below.</p>
         )}
-      </section>
-      {selected.length > 0 && <p className={styles.hint}>Tap a magnet to take it off.</p>}
-        </div>
-        <span className={styles.feet} aria-hidden="true" />
+        </section>
+        {selected.length > 0 && <p className={styles.hint}>Tap a magnet to take it off.</p>}
       </div>
 
       <section className={styles.tray} aria-label="Magnet tray">
