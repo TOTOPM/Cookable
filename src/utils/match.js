@@ -13,12 +13,29 @@ function parseItem(text) {
 }
 const parseLine = line => line.split('|').map(parseItem);
 
-// Parsed once: needs are lists of options ("a | b"), extras are single items.
+// Parsed once: every line, needed or extra, is a list of options ("a | b").
 const parsed = recipes.map(r => ({
   ...r,
   needs: r.needs.map(parseLine),
-  extras: r.extras.map(parseItem),
+  extras: r.extras.map(parseLine),
 }));
+
+// How many recipes each ingredient appears in. An ingredient in fewer than two recipes
+// stays out of the tray and search, so nothing you stick on the door ever does nothing.
+export const MIN_RECIPES = 2;
+export const usage = {};
+for (const r of parsed) {
+  const ids = new Set([...r.needs, ...r.extras].flat().map(o => o.id));
+  for (const id of ids) usage[id] = (usage[id] ?? 0) + 1;
+}
+export const isCovered = id => (usage[id] ?? 0) >= MIN_RECIPES;
+
+// Finds ingredients by name or any other name they go by (courgette finds zucchini).
+export function matchesSearch(ingredient, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  return [ingredient.name, ...ingredient.synonyms].some(n => n.toLowerCase().includes(q));
+}
 
 export function fits(item, { diet = 'any', lowCarb = false }) {
   const ing = byId[item.id];
@@ -38,7 +55,11 @@ export function analyze(recipe, kitchen, rules) {
     if (owned) have.push(owned);
     else missing.push(allowed[0]);
   }
-  const extras = recipe.extras.filter(e => kitchen.has(e.id) && fits(e, rules) && !have.some(h => h.id === e.id));
+  const extras = [];
+  for (const options of recipe.extras) {
+    const owned = options.find(o => kitchen.has(o.id) && fits(o, rules) && !have.some(h => h.id === o.id));
+    if (owned) extras.push(owned);
+  }
   return { recipe, have, missing, extras };
 }
 

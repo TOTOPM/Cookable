@@ -79,7 +79,9 @@ export default function Results({ dishes, setup, tab, onTab, shown, onMore, onOp
 
       <div className={styles.foot}>
         {visible.length < list.length && (
-          <button className={styles.more} onClick={onMore}>Tear off {Math.min(PAGE, list.length - visible.length)} more ideas</button>
+          <button className={styles.more} onClick={onMore}>
+            Tear off {Math.min(PAGE, list.length - visible.length)} more {list.length - visible.length === 1 ? 'idea' : 'ideas'}
+          </button>
         )}
       </div>
     </div>

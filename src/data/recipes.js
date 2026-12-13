@@ -4,173 +4,12 @@
 // meals: when it makes sense to eat it. doodle: the pen sketch on its note (see Doodle.jsx).
 // Diet and low-carb are worked out from the ingredients (see match.js), so they can't drift out of sync.
 
-const ALL_DAY = ['breakfast', 'brunch', 'lunch', 'dinner'];
+import { breakfast } from './recipes/breakfast.js';
+
 const MAINS = ['lunch', 'dinner'];
 
-export const recipes = [
-  // ---------------------------------------------------------------- breakfast & brunch
-  {
-    id: 'overnight-oats', name: 'Overnight oats', time: 5, doodle: 'jar', meals: ['breakfast', 'brunch'],
-    tagline: 'Five minutes tonight, breakfast ready tomorrow',
-    needs: ['oats 50g', 'milk 120ml | plantmilk 120ml | yogurt 120g', 'berries 60g | banana 1'],
-    extras: ['honey 1tsp', 'peanut 1tbsp'],
-    steps: [
-      'Stir the oats into the milk or yogurt with a pinch of salt.',
-      'Top with the fruit and a drizzle of honey.',
-      'Cover and chill overnight, or for at least 2 hours.',
-    ],
-  },
-  {
-    id: 'banana-pancakes', name: 'Two-ingredient banana pancakes', time: 15, doodle: 'stack', meals: ['breakfast', 'brunch'],
-    tagline: 'Fluffy, naturally sweet, no flour needed',
-    needs: ['banana 1', 'eggs 2'],
-    extras: ['berries 50g', 'honey 1tsp', 'butter 10g', 'oats 20g'],
-    steps: [
-      'Mash the banana until smooth and whisk in the eggs (and oats, if using).',
-      'Cook small spoonfuls in a buttered pan over medium-low heat, 1–2 minutes a side.',
-      'Stack and top with berries and honey.',
-    ],
-  },
-  {
-    id: 'scrambled-toast', name: 'Soft scrambled eggs on toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch', 'lunch'],
-    tagline: 'Slow, buttery, and done before the coffee',
-    needs: ['eggs 2', 'bread 1slice', 'butter 10g'],
-    extras: ['cheese 15g', 'spinach 20g', 'tomato 1', 'chili 0.5'],
-    steps: [
-      'Toast the bread.',
-      'Melt the butter over low heat and add the beaten eggs.',
-      'Stir slowly, pulling the eggs in from the edges, until just set.',
-      'Pile onto the toast and season well.',
-    ],
-  },
-  {
-    id: 'avocado-toast', name: 'Loaded avocado toast', time: 10, doodle: 'toast', meals: ALL_DAY,
-    tagline: 'A proper meal when you’re short on time',
-    needs: ['bread 1slice', 'avocado 0.5'],
-    extras: ['eggs 1', 'lemon 0.25', 'chili 0.25', 'tomato 0.5', 'cheese 15g'],
-    steps: [
-      'Toast the bread.',
-      'Mash the avocado with lemon juice, salt and chili.',
-      'Fry or poach the egg.',
-      'Spread, top with the egg and sliced tomato.',
-    ],
-  },
-  {
-    id: 'pb-banana-toast', name: 'Peanut butter banana toast', time: 5, doodle: 'toast', meals: ['breakfast', 'brunch'],
-    tagline: 'Sweet, salty and keeps you going till lunch',
-    needs: ['bread 1slice', 'peanut 1tbsp', 'banana 1'],
-    extras: ['honey 1tsp', 'berries 40g'],
-    steps: [
-      'Toast the bread.',
-      'Spread thickly with peanut butter.',
-      'Top with sliced banana, a pinch of salt and a drizzle of honey.',
-    ],
-  },
-  {
-    id: 'israeli-breakfast', name: 'Israeli breakfast plate', time: 15, doodle: 'salad', meals: ['breakfast', 'brunch', 'lunch'],
-    tagline: 'Chopped salad, eggs, and something to dip',
-    needs: ['tomato 1', 'cucumber 1', 'eggs 2'],
-    extras: ['onion 0.25', 'lemon 0.25', 'cheese 30g', 'yogurt 60g', 'bread 1slice', 'avocado 0.5'],
-    steps: [
-      'Dice the tomato, cucumber and onion very small.',
-      'Dress with lemon juice, olive oil and salt.',
-      'Fry or boil the eggs.',
-      'Serve with cheese, yogurt and bread on the side.',
-    ],
-  },
-  {
-    id: 'yogurt-bowl', name: 'Yogurt & fruit bowl', time: 5, doodle: 'bowl', meals: ['breakfast', 'brunch'],
-    tagline: 'Cold, creamy and ready in five',
-    needs: ['yogurt 170g', 'berries 60g | banana 1'],
-    extras: ['oats 20g', 'honey 1tsp', 'peanut 1tbsp'],
-    steps: [
-      'Spoon the yogurt into a bowl.',
-      'Add the fruit, then the oats for crunch.',
-      'Finish with honey or a spoon of peanut butter.',
-    ],
-  },
-  {
-    id: 'french-toast', name: 'French toast', time: 15, doodle: 'stack', meals: ['breakfast', 'brunch'],
-    tagline: 'Crisp outside, custardy inside',
-    needs: ['bread 2slice', 'eggs 1', 'milk 60ml | plantmilk 60ml'],
-    extras: ['butter 10g', 'berries 50g', 'honey 1tsp', 'banana 0.5'],
-    steps: [
-      'Whisk the egg, milk and a pinch of cinnamon and sugar.',
-      'Soak each slice of bread for 20 seconds a side.',
-      'Fry in butter until golden, 2–3 minutes a side.',
-      'Top with fruit and honey.',
-    ],
-  },
-  {
-    id: 'veggie-omelette', name: 'Veggie omelette', time: 10, doodle: 'pan', meals: ALL_DAY,
-    tagline: 'Whatever veg is left, folded into eggs',
-    needs: ['eggs 3', 'pepper 0.5 | spinach 30g | mushroom 60g | tomato 1'],
-    extras: ['cheese 20g', 'onion 0.25', 'butter 10g', 'chili 0.25'],
-    steps: [
-      'Soften the chopped veg in a little butter or oil.',
-      'Pour in the beaten eggs and tilt the pan to spread them.',
-      'When almost set, add cheese, fold in half and slide onto a plate.',
-    ],
-  },
-  {
-    id: 'breakfast-burrito', name: 'Breakfast burrito', time: 15, doodle: 'taco', meals: ['breakfast', 'brunch', 'lunch'],
-    tagline: 'Eggs, cheese and beans, wrapped to go',
-    needs: ['tortillas 1', 'eggs 2', 'cheese 25g'],
-    extras: ['beans 60g', 'avocado 0.5', 'pepper 0.5', 'chili 0.25', 'onion 0.25', 'bacon 2'],
-    steps: [
-      'Warm the beans and soften any pepper and onion.',
-      'Scramble the eggs until just set.',
-      'Fill the warm tortilla with eggs, cheese, beans and avocado.',
-      'Roll up tightly and toast seam-side down for a minute.',
-    ],
-  },
-  {
-    id: 'smoothie', name: 'Banana berry smoothie', time: 5, doodle: 'glass', meals: ['breakfast', 'brunch'],
-    tagline: 'Breakfast you can drink on the way out',
-    needs: ['banana 1', 'milk 200ml | plantmilk 200ml | yogurt 150g'],
-    extras: ['berries 60g', 'oats 20g', 'peanut 1tbsp', 'honey 1tsp'],
-    steps: [
-      'Put everything in a blender.',
-      'Blend until smooth, adding a splash more milk if too thick.',
-    ],
-  },
-  {
-    id: 'shakshuka', name: 'Shakshuka', time: 25, doodle: 'pan', meals: ['brunch', 'lunch', 'dinner'],
-    tagline: 'Eggs poached in a spiced tomato and pepper sauce',
-    needs: ['eggs 2', 'tomato 2 | cannedtomato 200g', 'onion 0.5', 'garlic 1clove', 'pepper 0.5'],
-    extras: ['cheese 25g', 'spinach 30g', 'chili 0.25', 'bread 1slice'],
-    steps: [
-      'Soften the sliced onion and pepper in oil for 6–8 minutes.',
-      'Add garlic, cumin and paprika, then the tomatoes. Simmer 10 minutes until thick.',
-      'Make little wells and crack in the eggs.',
-      'Cover and cook 5–6 minutes until the whites set. Serve with bread.',
-    ],
-  },
-  {
-    id: 'frittata', name: 'Clear-out-the-fridge frittata', time: 25, doodle: 'pan', meals: ['brunch', 'lunch', 'dinner'],
-    tagline: 'Every last vegetable, baked into eggs',
-    needs: ['eggs 3', 'cheese 25g', 'spinach 30g | zucchini 0.5 | mushroom 60g | pepper 0.5 | broccoli 80g'],
-    extras: ['onion 0.25', 'tomato 1', 'potato 1', 'bacon 2'],
-    steps: [
-      'Sauté whatever veg you have in an ovenproof pan.',
-      'Whisk the eggs with most of the cheese and plenty of pepper.',
-      'Pour over the veg and cook gently for 5 minutes.',
-      'Top with the rest of the cheese and finish under the grill until puffed.',
-    ],
-  },
-  {
-    id: 'potato-hash', name: 'Crispy potato & pepper hash', time: 30, doodle: 'pan', meals: ['brunch', 'dinner'],
-    tagline: 'Crunchy potatoes, sweet peppers, one pan',
-    needs: ['potato 2', 'onion 0.5', 'pepper 0.5'],
-    extras: ['eggs 1', 'chili 0.25', 'bacon 2', 'cheese 20g', 'mushroom 50g'],
-    steps: [
-      'Dice the potatoes small and fry in oil for 12 minutes, turning now and then.',
-      'Add the onion and pepper and cook until the potatoes are crisp.',
-      'Season well with paprika, salt and pepper.',
-      'Top with a fried egg if you have one.',
-    ],
-  },
-
+// Lunch and dinner. Breakfast and brunch live in recipes/breakfast.js.
+const mains = [
   // ---------------------------------------------------------------- lunch
   {
     id: 'tuna-salad', name: 'Lemony tuna salad', time: 10, doodle: 'salad', meals: MAINS,
@@ -187,8 +26,8 @@ export const recipes = [
   {
     id: 'tuna-melt', name: 'Tuna melt', time: 10, doodle: 'toast', meals: ['lunch'],
     tagline: 'Hot, cheesy and ready in ten',
-    needs: ['bread 2slice', 'tuna 1can', 'cheese 30g'],
-    extras: ['onion 0.25', 'lemon 0.25', 'yogurt 1tbsp', 'tomato 0.5'],
+    needs: ['bread 2slice', 'tuna 1can', 'cheddar 30g | mozzarella 30g'],
+    extras: ['redonion 0.25 | onion 0.25', 'lemon 0.25', 'mayo 1tbsp | yogurt 1tbsp', 'tomato 0.5', 'mustard 1tsp'],
     steps: [
       'Mix the tuna with yogurt or mayo, lemon and chopped onion.',
       'Spread on the bread and top with cheese.',
@@ -198,8 +37,8 @@ export const recipes = [
   {
     id: 'greek-salad', name: 'Chunky Greek-style salad', time: 10, doodle: 'salad', meals: MAINS,
     tagline: 'Big pieces, salty cheese, lots of lemon',
-    needs: ['tomato 2', 'cucumber 1', 'cheese 50g'],
-    extras: ['onion 0.25', 'pepper 0.5', 'lemon 0.5', 'chickpeas 80g', 'bread 1slice'],
+    needs: ['tomato 2 | cherrytomato 150g', 'cucumber 1', 'feta 50g'],
+    extras: ['redonion 0.25 | onion 0.25', 'pepper 0.5', 'olives 30g', 'lemon 0.5', 'oregano 2g', 'pita 1 | bread 1slice'],
     steps: [
       'Cut the tomatoes, cucumber and pepper into big chunks.',
       'Add thinly sliced onion and crumbled cheese.',
@@ -209,7 +48,7 @@ export const recipes = [
   {
     id: 'grilled-cheese', name: 'Grilled cheese', time: 10, doodle: 'toast', meals: ['lunch'],
     tagline: 'Golden, melty, no notes',
-    needs: ['bread 2slice', 'cheese 50g', 'butter 15g'],
+    needs: ['bread 2slice', 'cheddar 50g | mozzarella 50g', 'butter 15g'],
     extras: ['tomato 0.5', 'onion 0.25', 'chili 0.25', 'spinach 15g'],
     steps: [
       'Butter the outsides of the bread.',
@@ -220,8 +59,8 @@ export const recipes = [
   {
     id: 'quesadillas', name: 'Chicken quesadillas', time: 20, doodle: 'taco', meals: MAINS,
     tagline: 'Golden, melty and done in one pan',
-    needs: ['tortillas 2', 'chicken 120g', 'cheese 50g'],
-    extras: ['pepper 0.5', 'onion 0.25', 'corn 40g', 'avocado 0.5', 'chili 0.25'],
+    needs: ['tortillas 2', 'chicken 120g | thighs 120g', 'cheddar 50g | mozzarella 50g'],
+    extras: ['pepper 0.5', 'onion 0.25', 'corn 40g | cannedcorn 40g', 'avocado 0.5', 'jalapeno 1 | chili 0.25', 'sourcream 30g', 'cilantro 3g'],
     steps: [
       'Season the chicken with cumin and paprika, fry until cooked and shred it.',
       'Soften the sliced pepper and onion.',
@@ -233,7 +72,7 @@ export const recipes = [
     id: 'burrito-bowl', name: 'Burrito bowl', time: 25, doodle: 'bowl', meals: MAINS,
     tagline: 'Everything good about a burrito, in a bowl',
     needs: ['rice 75g', 'beans 120g', 'corn 60g | tomato 1 | pepper 0.5'],
-    extras: ['avocado 0.5', 'onion 0.25', 'lemon 0.25', 'chili 0.25', 'cheese 20g', 'yogurt 40g', 'chicken 120g'],
+    extras: ['avocado 0.5', 'redonion 0.25 | onion 0.25', 'lime 0.5 | lemon 0.25', 'jalapeno 1 | chili 0.25', 'cheddar 20g', 'sourcream 40g | yogurt 40g', 'chicken 120g | thighs 120g', 'cilantro 3g'],
     steps: [
       'Cook the rice and stir through lemon juice.',
       'Warm the beans with cumin and garlic.',
@@ -257,7 +96,7 @@ export const recipes = [
     id: 'tomato-soup', name: 'Tomato soup', time: 30, doodle: 'pot', meals: MAINS,
     tagline: 'Smooth, warming, and very cheap',
     needs: ['cannedtomato 200g | tomato 3', 'onion 0.5'],
-    extras: ['garlic 1clove', 'carrot 0.5', 'milk 50ml', 'butter 10g', 'bread 1slice', 'cheese 25g'],
+    extras: ['garlic 1clove', 'carrot 0.5', 'cream 30ml | milk 50ml', 'butter 10g', 'basil 3g', 'bread 1slice', 'cheddar 25g'],
     steps: [
       'Soften the onion, garlic and carrot, then add the tomatoes and 200ml water.',
       'Simmer 15 minutes, then blend until smooth.',
@@ -268,8 +107,8 @@ export const recipes = [
   {
     id: 'minestrone', name: 'Minestrone', time: 35, doodle: 'pot', meals: MAINS,
     tagline: 'A big pot that gets better tomorrow',
-    needs: ['cannedtomato 150g', 'onion 0.5', 'carrot 1', 'beans 80g | chickpeas 80g'],
-    extras: ['zucchini 0.5', 'pasta 30g', 'garlic 1clove', 'spinach 30g', 'potato 1', 'cheese 15g'],
+    needs: ['cannedtomato 150g', 'onion 0.5', 'carrot 1', 'whitebeans 80g | kidneybeans 80g | chickpeas 80g'],
+    extras: ['zucchini 0.5', 'celery 0.5', 'pasta 30g', 'garlic 1clove', 'spinach 30g | kale 30g', 'potato 1', 'parmesan 15g', 'basil 3g | parsley 3g'],
     steps: [
       'Soften the diced onion, carrot and garlic for 8 minutes.',
       'Add the tomatoes, beans, diced potato or zucchini and 300ml water.',
@@ -282,8 +121,8 @@ export const recipes = [
   {
     id: 'chicken-fried-rice', name: 'Chicken fried rice', time: 20, doodle: 'bowl', meals: MAINS,
     tagline: 'The best thing that ever happened to yesterday’s rice',
-    needs: ['rice 75g', 'chicken 120g', 'eggs 1', 'soy 1tbsp', 'onion 0.5 | garlic 1clove'],
-    extras: ['carrot 0.5', 'corn 40g', 'pepper 0.5', 'chili 0.25'],
+    needs: ['rice 75g', 'chicken 120g | thighs 120g', 'eggs 1', 'soy 1tbsp', 'greenonion 2 | onion 0.5 | garlic 1clove'],
+    extras: ['carrot 0.5', 'peas 40g | corn 40g', 'pepper 0.5', 'chili 0.25', 'ginger 5g'],
     steps: [
       'Cook the rice if you don’t have leftovers, then spread it out to cool.',
       'Stir-fry bite-size chicken in a hot pan until golden. Set aside.',
@@ -307,7 +146,7 @@ export const recipes = [
     id: 'bolognese', name: 'Spaghetti bolognese', time: 45, doodle: 'pasta', meals: MAINS,
     tagline: 'A weeknight ragù with whatever veg needs using',
     needs: ['pasta 90g', 'beef 120g', 'cannedtomato 200g | tomato 3', 'onion 0.5', 'garlic 1clove'],
-    extras: ['carrot 0.5', 'mushroom 50g', 'cheese 15g', 'zucchini 0.5'],
+    extras: ['carrot 0.5', 'celery 0.5', 'mushroom 50g', 'parmesan 15g', 'tomatopaste 1tbsp', 'basil 3g'],
     steps: [
       'Soften the onion, garlic and any finely diced carrot or mushroom.',
       'Brown the beef, breaking it up as it cooks.',
@@ -319,7 +158,7 @@ export const recipes = [
     id: 'aglio-olio', name: 'Garlic & spinach pasta', time: 15, doodle: 'pasta', meals: MAINS,
     tagline: 'Five ingredients, fifteen minutes',
     needs: ['pasta 90g', 'garlic 2clove', 'spinach 50g'],
-    extras: ['chili 0.25', 'lemon 0.25', 'cheese 15g', 'mushroom 50g'],
+    extras: ['chili 0.25', 'lemon 0.25', 'parmesan 15g', 'mushroom 50g', 'parsley 5g'],
     steps: [
       'Boil the pasta in well-salted water.',
       'Gently fry thinly sliced garlic and chili in plenty of oil until just golden.',
@@ -330,19 +169,19 @@ export const recipes = [
   {
     id: 'mushroom-pasta', name: 'Creamy mushroom pasta', time: 25, doodle: 'pasta', meals: MAINS,
     tagline: 'Silky without any cream in sight',
-    needs: ['pasta 90g', 'mushroom 120g', 'garlic 1clove', 'butter 15g', 'milk 120ml | cheese 30g'],
-    extras: ['onion 0.25', 'spinach 30g', 'lemon 0.25'],
+    needs: ['pasta 90g', 'mushroom 120g', 'garlic 1clove', 'butter 15g', 'cream 80ml | milk 120ml'],
+    extras: ['shallot 1 | onion 0.25', 'spinach 30g', 'parmesan 15g', 'thyme 1g', 'lemon 0.25'],
     steps: [
       'Brown the mushrooms in butter on high heat; don’t stir too early.',
       'Add garlic and onion for 2 minutes, then a spoon of flour.',
-      'Pour in the milk slowly, stirring, until smooth. No milk? Melt the cheese in with a splash of pasta water instead.',
+      'Pour in the cream or milk slowly, stirring, until you have a smooth sauce.',
       'Toss in the pasta and spinach, and grate over the cheese.',
     ],
   },
   {
     id: 'carbonara', name: 'Bacon carbonara', time: 20, doodle: 'pasta', meals: MAINS,
     tagline: 'Silky, peppery, four ingredients',
-    needs: ['pasta 90g', 'bacon 3', 'eggs 1', 'cheese 30g'],
+    needs: ['pasta 90g', 'bacon 3', 'eggs 1', 'parmesan 30g'],
     extras: ['garlic 1clove', 'spinach 30g', 'mushroom 50g'],
     steps: [
       'Boil the pasta.',
@@ -378,7 +217,7 @@ export const recipes = [
   {
     id: 'thai-chicken-curry', name: 'Thai chicken curry', time: 30, doodle: 'pot', meals: MAINS,
     tagline: 'Faster than delivery, and better',
-    needs: ['chicken 150g', 'coconut 150ml', 'curry 1tbsp'],
+    needs: ['chicken 150g | thighs 150g', 'coconut 150ml', 'curry 1tbsp'],
     extras: ['rice 75g', 'pepper 0.5', 'zucchini 0.5', 'broccoli 60g', 'garlic 1clove', 'chili 0.25', 'lemon 0.25'],
     steps: [
       'Put the rice on, if you’re having it.',
@@ -415,7 +254,7 @@ export const recipes = [
     id: 'beef-tacos', name: 'Beef tacos', time: 20, doodle: 'taco', meals: MAINS,
     tagline: 'Taco night, from whatever’s in the fridge',
     needs: ['tortillas 3', 'beef 120g', 'onion 0.5', 'tomato 1 | cannedtomato 80g'],
-    extras: ['cheese 25g', 'avocado 0.5', 'chili 0.25', 'lemon 0.25', 'corn 40g'],
+    extras: ['cheddar 25g', 'lettuce 30g', 'avocado 0.5', 'sourcream 30g', 'jalapeno 1 | chili 0.25', 'lime 0.5 | lemon 0.25', 'cilantro 3g'],
     steps: [
       'Brown the beef with the onion, cumin and paprika.',
       'Add a little tomato and cook until saucy.',
@@ -426,7 +265,7 @@ export const recipes = [
   {
     id: 'taco-skillet', name: 'Low-carb taco skillet', time: 20, doodle: 'pan', meals: MAINS,
     tagline: 'All the taco flavor, none of the shells',
-    needs: ['beef 150g', 'pepper 0.5', 'tomato 1 | cannedtomato 100g', 'cheese 30g'],
+    needs: ['beef 150g', 'pepper 0.5', 'tomato 1 | cannedtomato 100g', 'cheddar 30g'],
     extras: ['onion 0.25', 'avocado 0.5', 'chili 0.25', 'yogurt 40g', 'zucchini 0.5'],
     steps: [
       'Brown the beef with onion, cumin, paprika and chili.',
@@ -450,7 +289,7 @@ export const recipes = [
   {
     id: 'chicken-stirfry', name: 'Chicken & broccoli stir-fry', time: 20, doodle: 'noodles', meals: MAINS,
     tagline: 'Crunchy greens, garlicky sauce, done in twenty',
-    needs: ['chicken 150g', 'broccoli 120g', 'soy 1tbsp', 'garlic 1clove'],
+    needs: ['chicken 150g | thighs 150g', 'broccoli 120g', 'soy 1tbsp', 'garlic 1clove'],
     extras: ['rice 75g', 'noodles 80g', 'carrot 0.5', 'pepper 0.5', 'chili 0.25', 'mushroom 50g'],
     steps: [
       'Get the rice or noodles going, if you’re having them.',
@@ -486,7 +325,7 @@ export const recipes = [
   {
     id: 'yogurt-chicken', name: 'Yogurt-marinated chicken', time: 30, doodle: 'tray', meals: MAINS,
     tagline: 'Juicy chicken with a cool, lemony sauce',
-    needs: ['chicken 150g', 'yogurt 100g', 'lemon 0.5'],
+    needs: ['thighs 150g | chicken 150g', 'yogurt 100g | greekyogurt 100g', 'lemon 0.5'],
     extras: ['rice 75g', 'tomato 1', 'cucumber 0.5', 'garlic 1clove', 'chickpeas 60g'],
     steps: [
       'Marinate the chicken in half the yogurt with lemon, garlic and spices.',
@@ -498,8 +337,8 @@ export const recipes = [
   {
     id: 'traybake', name: 'Lemon chicken traybake', time: 45, doodle: 'tray', meals: ['dinner'],
     tagline: 'Throw it all on a tray and walk away',
-    needs: ['chicken 180g', 'potato 2', 'lemon 0.5'],
-    extras: ['carrot 1', 'garlic 2clove', 'zucchini 0.5', 'onion 0.5', 'pepper 0.5'],
+    needs: ['thighs 180g | chicken 180g', 'potato 2', 'lemon 0.5'],
+    extras: ['carrot 1', 'garlic 2clove', 'rosemary 2g | thyme 2g', 'zucchini 0.5', 'redonion 0.5 | onion 0.5', 'pepper 0.5'],
     steps: [
       'Chop the potatoes and veg and toss with oil, salt and herbs.',
       'Nestle the chicken on top with lemon halves and garlic.',
@@ -510,8 +349,8 @@ export const recipes = [
   {
     id: 'chicken-zucchini', name: 'Garlic chicken & zucchini', time: 20, doodle: 'pan', meals: MAINS,
     tagline: 'A quick, juicy one-pan dinner',
-    needs: ['chicken 150g', 'zucchini 1', 'garlic 1clove'],
-    extras: ['lemon 0.25', 'cheese 15g', 'tomato 1', 'chili 0.25', 'butter 10g'],
+    needs: ['chicken 150g | thighs 150g', 'zucchini 1', 'garlic 1clove'],
+    extras: ['lemon 0.25', 'parmesan 15g', 'cherrytomato 80g | tomato 1', 'chili 0.25', 'butter 10g', 'basil 3g'],
     steps: [
       'Season and sear the chicken until golden and cooked through. Rest it.',
       'Fry the sliced zucchini in the same pan until browned.',
@@ -522,7 +361,7 @@ export const recipes = [
   {
     id: 'tomato-soup-grilled', name: 'Tomato soup & grilled cheese', time: 30, doodle: 'pot', meals: ['dinner'],
     tagline: 'The coziest combination there is',
-    needs: ['cannedtomato 200g | tomato 3', 'onion 0.5', 'bread 2slice', 'cheese 40g'],
+    needs: ['cannedtomato 200g | tomato 3', 'onion 0.5', 'bread 2slice', 'cheddar 40g'],
     extras: ['garlic 1clove', 'butter 15g', 'milk 50ml', 'carrot 0.5'],
     steps: [
       'Soften the onion and garlic, add the tomatoes and 200ml water, simmer 15 minutes.',
@@ -534,8 +373,8 @@ export const recipes = [
   {
     id: 'loaded-sweetpotato', name: 'Loaded sweet potato', time: 40, doodle: 'tray', meals: MAINS,
     tagline: 'Crispy skin, stuffed and very filling',
-    needs: ['sweetpotato 1', 'beans 100g', 'cheese 30g'],
-    extras: ['yogurt 40g', 'corn 40g', 'avocado 0.5', 'chili 0.25', 'onion 0.25'],
+    needs: ['sweetpotato 1', 'beans 100g', 'cheddar 30g | feta 30g'],
+    extras: ['sourcream 40g | yogurt 40g', 'corn 40g | cannedcorn 40g', 'avocado 0.5', 'chili 0.25', 'greenonion 1 | onion 0.25'],
     steps: [
       'Prick the sweet potato and bake at 200°C for 35–40 minutes.',
       'Warm the beans with cumin and a pinch of chili.',
@@ -547,7 +386,7 @@ export const recipes = [
     id: 'veggie-chili', name: 'Veggie chili', time: 35, doodle: 'pot', meals: MAINS,
     tagline: 'A big, smoky pot that freezes beautifully',
     needs: ['beans 150g', 'cannedtomato 200g', 'onion 0.5', 'pepper 0.5'],
-    extras: ['corn 40g', 'chili 0.25', 'garlic 1clove', 'rice 75g', 'cheese 20g', 'yogurt 40g', 'avocado 0.5'],
+    extras: ['corn 40g | cannedcorn 40g', 'kidneybeans 80g', 'chili 0.25', 'garlic 1clove', 'rice 75g', 'cheddar 20g', 'sourcream 40g | yogurt 40g', 'avocado 0.5', 'cilantro 3g'],
     steps: [
       'Soften the onion, pepper and garlic.',
       'Add cumin, paprika and chili and cook for a minute.',
@@ -558,7 +397,7 @@ export const recipes = [
   {
     id: 'stuffed-peppers', name: 'Cheesy stuffed peppers', time: 40, doodle: 'tray', meals: ['dinner'],
     tagline: 'Pepper boats filled with rice, tomato and cheese',
-    needs: ['pepper 1', 'rice 50g', 'cheese 40g', 'tomato 1 | cannedtomato 100g'],
+    needs: ['pepper 1', 'rice 50g', 'mozzarella 40g | cheddar 40g', 'tomato 1 | cannedtomato 100g'],
     extras: ['beef 80g', 'onion 0.25', 'beans 60g', 'corn 40g', 'mushroom 50g'],
     steps: [
       'Halve the pepper and roast at 200°C for 10 minutes.',
@@ -570,12 +409,12 @@ export const recipes = [
   {
     id: 'risotto', name: 'Mushroom risotto', time: 40, doodle: 'bowl', meals: ['dinner'],
     tagline: 'Twenty minutes of stirring, worth every one',
-    needs: ['rice 80g', 'mushroom 120g', 'onion 0.5', 'butter 20g', 'cheese 30g'],
+    needs: ['rice 80g', 'mushroom 120g', 'onion 0.5 | shallot 1', 'butter 20g', 'parmesan 30g', 'stock 400ml'],
     extras: ['garlic 1clove', 'spinach 30g', 'lemon 0.25'],
     steps: [
       'Brown the mushrooms in butter and set aside.',
       'Soften the onion and garlic, then toast the rice for a minute.',
-      'Add hot stock a ladle at a time, stirring, for about 18 minutes.',
+      'Add the hot stock a ladle at a time, stirring, for about 18 minutes.',
       'Stir in the mushrooms, butter and cheese. Rest 2 minutes.',
     ],
   },
@@ -592,3 +431,5 @@ export const recipes = [
     ],
   },
 ];
+
+export const recipes = [...breakfast, ...mains];

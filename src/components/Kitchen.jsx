@@ -3,6 +3,7 @@ import { Logo } from './TopBar';
 import Note from './Note';
 import Magnet from './Magnet';
 import { CATEGORIES, ingredients, byId, STAPLES } from '../data/ingredients';
+import { isCovered, matchesSearch } from '../utils/match';
 import styles from './Kitchen.module.css';
 
 const MIN_ITEMS = 2;
@@ -11,7 +12,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
   const [query, setQuery] = useState('');
   const onDoor = new Set(selected);
   const q = query.trim().toLowerCase();
-  const tray = ingredients.filter(i => !onDoor.has(i.id) && (!q || i.name.toLowerCase().includes(q)));
+  const tray = ingredients.filter(i => isCovered(i.id) && !onDoor.has(i.id) && matchesSearch(i, q));
 
   // When a magnet goes on, scroll the door to it, so you see it land even on a crowded door.
   const doorRef = useRef(null);

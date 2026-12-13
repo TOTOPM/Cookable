@@ -17,7 +17,7 @@ Stick what's in your kitchen on a fridge door, say what you're cooking and how l
 
 ## Stack
 
-React 19 + Vite, CSS Modules, no backend. Data lives in `src/data/` (45 ingredients, 49 recipes for breakfast, brunch, lunch and dinner).
+React 19 + Vite, CSS Modules, no backend. Data lives in `src/data/`: the ingredient list (177, with search synonyms) and recipes split by meal. `npm run check` reports any ingredient used in fewer than two recipes; until every one is covered, those stay out of the tray and search.
 
 ```bash
 npm install
