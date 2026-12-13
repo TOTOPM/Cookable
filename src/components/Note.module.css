@@ -1,4 +1,4 @@
 .note { position: relative; margin: 26px 44px 0 20px; padding: 22px 18px 16px; box-shadow: var(--paper-shadow); }
 .tape { position: absolute; top: -10px; left: 50%; width: 90px; height: 22px; margin-left: -45px; background: rgba(255, 255, 255, 0.6); transform: rotate(3deg); }
 .title { font-family: var(--hand); font-weight: 700; font-size: 36px; line-height: 0.95; }
-.text { margin-top: 8px; font-family: var(--hand); font-weight: 600; font-size: 21px; line-height: 1.1; color: #4F4316; }
+.text { margin-top: 10px; font-family: var(--hand); font-weight: 700; font-size: 23px; line-height: 1.1; color: #3D3410; }
