@@ -19,19 +19,14 @@ function keepFocus(e, change) {
   if (focused && next) requestAnimationFrame(() => next.focus());
 }
 
-// "Egg", "Egg and Milk", "Egg, Milk and Butter"
-const listNames = items => {
-  const names = items.map(i => i.name);
-  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
-};
-
 export default function Kitchen({ selected, onChange, onNext }) {
   const [query, setQuery] = useState('');
   const onDoor = new Set(selected);
   const q = query.trim().toLowerCase();
   const tray = ingredients.filter(i => isCovered(i.id) && !onDoor.has(i.id) && matchesSearch(i, q));
-  // Searching for something already on the door says so, rather than "no such thing".
-  const alreadyOn = q ? ingredients.filter(i => onDoor.has(i.id) && matchesSearch(i, q)) : [];
+  // What's already on the door shows again at the end of its category, ticked, so each
+  // category reads as the whole picture: what you could add, then what you have.
+  const mine = selected.map(id => byId[id]).filter(i => matchesSearch(i, q));
 
   // Once the door scrolls out of sight, a slim strip of its magnets floats at the top of the
   // screen, so you still see each one land while you browse the tray. The strip floats over
@@ -135,12 +130,10 @@ export default function Kitchen({ selected, onChange, onNext }) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Find an ingredient" aria-label="Find an ingredient" />
         </label>
-        {tray.length > 0 && alreadyOn.length > 0 && (
-          <p className={styles.none}>{listNames(alreadyOn)} {alreadyOn.length === 1 ? 'is' : 'are'} already on your door.</p>
-        )}
         {CATEGORIES.map(cat => {
           const all = tray.filter(i => i.cat === cat.id);
-          if (!all.length) return null;
+          const have = mine.filter(i => i.cat === cat.id);
+          if (!all.length && !have.length) return null;
           const more = all.filter(i => !i.tray);
           const open = openCat === cat.id;
           // While searching, every match shows; otherwise the tray items, plus the rest when open.
@@ -149,7 +142,8 @@ export default function Kitchen({ selected, onChange, onNext }) {
             <div key={cat.id} className={styles.group}>
               <h3 className={styles.groupTitle} ref={el => { heads.current[cat.id] = el; }}>{cat.label}</h3>
               <div className={styles.magnets} id={`tray-${cat.id}`}>
-                {shown.map(i => <Magnet key={i.id} on={false} action="add" icon={i.id} tint={i.color} label={i.name} size="sm" onClick={e => keepFocus(e, () => add(i.id))} />)}
+                {shown.map(i => <Magnet key={i.id} on={false} action="add" icon={i.id} tint={i.color} label={i.name} size="tile" onClick={e => keepFocus(e, () => add(i.id))} />)}
+                {have.map(i => <Magnet key={i.id} on action="remove" icon={i.id} tint="#FFFFFF" color={i.color} label={i.name} size="tile" onClick={e => keepFocus(e, () => remove(i.id))} />)}
                 {!q && more.length > 0 && !open && (
                   <button className={styles.more} onClick={() => toggle(cat.id)} aria-expanded="false" aria-controls={`tray-${cat.id}`}>
                     Show more
@@ -164,7 +158,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
             </div>
           );
         })}
-        {!tray.length && <p className={styles.none}>{q ? (alreadyOn.length ? `${listNames(alreadyOn)} ${alreadyOn.length === 1 ? 'is' : 'are'} already on your door.` : `No “${query.trim()}” here. Try another name.`) : 'You have everything!'}</p>}
+        {q && !tray.length && !mine.length && <p className={styles.none}>No “{query.trim()}” here. Try another name.</p>}
         <p className={styles.staples}>We assume you have {STAPLES}.</p>
         {!sameAs(selected, SAMPLE_FRIDGE) && (
           <button className={styles.sample} onClick={() => change(SAMPLE_FRIDGE, 'Filled a stocked fridge')}>

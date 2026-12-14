@@ -33,7 +33,7 @@
 .empty { font-family: var(--hand); font-size: 24px; font-weight: 600; color: var(--ink-soft); }
 
 .tray {
-  margin: 14px 12px 0; padding: 16px 14px 18px; border-radius: 20px;
+  margin: 14px 8px 0; padding: 16px 10px 18px; border-radius: 20px;
   background: rgba(255, 255, 255, 0.88); border: 2px solid #FFFFFF; box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.35);
 }
 .trayTitle { font-size: 18px; font-weight: 700; line-height: 1.25; }
@@ -46,9 +46,9 @@
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 16px; color: var(--ink); }
 .group { margin-top: 16px; }
 .groupTitle { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; }
-.magnets { display: flex; flex-wrap: wrap; gap: 8px; }
+.magnets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .more {
-  min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: 14px; font-weight: 600; color: var(--ink);
+  min-height: 76px; padding: 0 8px; border-radius: 14px; font-size: 14px; font-weight: 600; color: var(--ink);
   background: #FFF4C2; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
 }
 .more:hover { background: #FFE98A; }

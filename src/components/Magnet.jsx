@@ -26,7 +26,7 @@ export default function Magnet({ on, color = '#FFFFFF', label, onClick, size = '
       aria-label={name}
     >
       {action === 'add' && <span className={styles.plus} aria-hidden="true">+</span>}
-      {icon && <IngredientIcon id={icon} color={tint} />}
+      {icon && <IngredientIcon id={icon} color={tint} size={size === 'tile' ? 32 : undefined} />}
       {action === 'remove' && <span className={styles.tick} aria-hidden="true">✓</span>}
       {label}
       {action === 'remove' && <span className={styles.x} aria-hidden="true">×</span>}
