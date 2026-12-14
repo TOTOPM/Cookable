@@ -244,14 +244,16 @@ export function nameFor(item) {
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const CHEESES = new Set(['cheddar', 'mozzarella', 'feta', 'parmesan', 'halloumi', 'goatcheese', 'cottage', 'ricotta', 'creamcheese', 'brie', 'bluecheese']);
 // Two-word names that start with another ingredient's name, so "olive oil" is never read
-// as olives, nor "tomato paste" as tomatoes. Olive oil is a staple, not on the list.
-const COMPOUNDS = [...new Set([...Object.values(byId).flatMap(i => [i.name, i.plural]), 'olive oil', 'sesame oil', 'coconut oil']
+// as olives, nor "tomato paste" as tomatoes. Olive oil and chili flakes are staples, not on the list.
+const COMPOUNDS = [...new Set([...Object.values(byId).flatMap(i => [i.name, i.plural]), 'olive oil', 'sesame oil', 'coconut oil', 'chili flakes', 'chili powder']
   .map(n => n.toLowerCase()).filter(n => n.includes(' ')))];
 // Words that belong with the ingredient before them: "lemon juice", "pomegranate seeds".
 const JOINED = /^ (?:juice|zest|wedges?|seeds|sauce)\b/;
+// Shorter words the method uses for an ingredient: "a pinch of chili", "a sprinkle of sesame".
+const STEP_WORDS = { chili: ['chili'], sesame: ['sesame'] };
 const termsFor = id => {
   const { name, plural } = byId[id];
-  return [...new Set([name, plural, singular(name)].map(t => t.toLowerCase()))].filter(t => t.length > 2);
+  return [...new Set([name, plural, singular(name), ...(STEP_WORDS[id] ?? [])].map(t => t.toLowerCase()))].filter(t => t.length > 2);
 };
 
 // Splits each step into plain text and marked words, so the recipe can say "(optional)"
