@@ -13,7 +13,7 @@
   background: linear-gradient(90deg, #C9EADC 0%, #D6F0E5 20%, #C3E5D7 75%, #B2DAC9 100%);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
 }
-.freezer { border-bottom-width: 3px; border-radius: 30px 30px 0 0; padding: 14px 0 22px; }
+.freezer { border-bottom-width: 3px; border-radius: 30px 30px 0 0; padding: 12px 0 14px; }
 .main {
   border-top-width: 3px; border-radius: 0 0 22px 22px; padding: 4px 0 16px;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 18px 24px -16px rgba(40, 60, 52, 0.6);
@@ -23,25 +23,20 @@
   background: linear-gradient(90deg, #B7BFB9, #F2F4F2 45%, #A9B1AB);
   box-shadow: -2px 3px 5px rgba(0, 0, 0, 0.18);
 }
-/* The sticky note on the freezer door stays clear of the handle. */
-.freezer > div:last-of-type { margin: 20px 36px 0 16px; }
-.freezer .handle { bottom: 16px; height: 70px; }
-.main .handle { top: 18px; height: 110px; }
+.freezer .handle { bottom: 12px; height: 36px; }
+.main .handle { top: 18px; height: 90px; }
 .badge { display: flex; align-items: center; justify-content: space-between; padding: 0 36px 0 18px; }
 .step { font-size: 13px; font-weight: 500; color: #3F5A50; }
 .doorArea {
-  display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px 8px; padding: 18px 34px 6px 14px; min-height: 64px;
+  display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 6px; padding: 10px 30px 4px 12px; min-height: 52px;
 }
 .empty { font-family: var(--hand); font-size: 24px; font-weight: 600; color: var(--ink-soft); }
-.hint { padding: 8px 34px 0 14px; font-size: 13px; color: #3F5A50; }
 
 .tray {
-  margin: 30px 12px 0; padding: 16px 14px 18px; border-radius: 20px;
+  margin: 14px 12px 0; padding: 16px 14px 18px; border-radius: 20px;
   background: rgba(255, 255, 255, 0.88); border: 2px solid #FFFFFF; box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.35);
 }
-.trayHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.trayTitle { font-family: var(--hand); font-weight: 700; font-size: 28px; line-height: 1; }
-.trayHint { margin-top: 2px; font-size: 14px; color: var(--ink-soft); }
+.trayTitle { font-size: 18px; font-weight: 700; line-height: 1.25; }
 .clear { font-size: 14px; font-weight: 600; text-decoration: underline; min-height: 44px; padding: 0 4px; }
 .search {
   display: flex; align-items: center; gap: 10px; height: 46px; margin-top: 8px; padding: 0 14px;
@@ -88,7 +83,6 @@
 }
 .toast button { min-height: 40px; padding: 0 16px; border-radius: 12px; background: #FFE680; color: var(--ink); font-weight: 700; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } }
-.trayActions { display: flex; gap: 14px; }
 
 /* Visible only when it has keyboard focus. */
 .skip {
@@ -97,7 +91,7 @@
 }
 .skip:focus { transform: none; }
 
-.sample { display: block; margin: 16px 36px 0 18px; text-align: left; font-size: 14px; color: #3F5A50; min-height: 44px; }
+.sample { display: block; margin-top: 8px; text-align: left; font-size: 14px; color: #3F5A50; min-height: 44px; }
 .sample span { font-weight: 700; color: var(--ink); text-decoration: underline; }
 
 /* The door's magnets in a slim strip pinned to the top once the door is out of sight. */
@@ -113,3 +107,30 @@
 .stripRow { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
 .stripRow::-webkit-scrollbar { display: none; }
 .stripMagnet { flex: none; padding: 5px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
+
+/* The freezer: just the logo and the question. */
+.title { padding: 6px 36px 0 18px; font-family: var(--hand); font-weight: 700; font-size: 32px; line-height: 1; }
+
+/* Label-maker tape on the door: these are things you have. */
+.tape {
+  display: inline-block; margin: 12px 0 0 12px; padding: 4px 10px; background: #1E1E1E; color: #FFFFFF;
+  font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  transform: rotate(-1deg); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+.doorActions { display: flex; gap: 16px; padding: 4px 30px 0 12px; }
+.doorActions .clear { min-height: 36px; font-size: 13px; color: #2F4D42; }
+.plusWord { color: var(--green); }
+
+/* Short screens (iPhone SE and the like): tighten the fridge so a row of things to add
+   still shows on the first screen. */
+@media (max-height: 700px) {
+  .wall { padding-top: 8px; }
+  .freezer { padding: 8px 0 8px; }
+  .title { font-size: 27px; padding-top: 2px; }
+  .tape { margin-top: 8px; }
+  .doorArea { gap: 6px 5px; padding-top: 8px; }
+  .doorActions .clear { min-height: 32px; }
+  .tray { margin-top: 10px; padding-top: 12px; }
+  .search { margin-top: 6px; }
+  .group { margin-top: 10px; }
+}

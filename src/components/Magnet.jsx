@@ -9,16 +9,24 @@ function tilt(seed, max = 3) {
 
 // A fridge magnet that's also a button. "On" sits on the door with a shadow;
 // "off" waits in the tray as a dashed outline.
-export default function Magnet({ on, color = '#FFFFFF', label, onClick, size = 'md', pressed }) {
+// action says what a tap does, with a sign nobody has to decode:
+//   'add'    -> "+ Tomatoes" in the tray
+//   'remove' -> "✓ Onions ×" on the door
+export default function Magnet({ on, color = '#FFFFFF', label, onClick, size = 'md', pressed, action }) {
+  const name = action === 'add' ? `Add ${label}` : action === 'remove' ? `Take ${label} off` : undefined;
   return (
     <button
       type="button"
-      className={`${styles.magnet} ${on ? styles.on : styles.off} ${styles[size]}`}
+      className={`${styles.magnet} ${on ? styles.on : styles.off} ${styles[size]} ${action ? styles[action] : ''}`}
       style={{ '--c': color, '--r': `${tilt(label)}deg` }}
       onClick={onClick}
-      aria-pressed={pressed ?? on}
+      aria-pressed={action ? undefined : (pressed ?? on)}
+      aria-label={name}
     >
+      {action === 'add' && <span className={styles.plus} aria-hidden="true">+</span>}
+      {action === 'remove' && <span className={styles.tick} aria-hidden="true">✓</span>}
       {label}
+      {action === 'remove' && <span className={styles.x} aria-hidden="true">×</span>}
     </button>
   );
 }

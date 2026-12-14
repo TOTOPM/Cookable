@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Logo } from './TopBar';
-import Note from './Note';
 import Magnet from './Magnet';
 import { CATEGORIES, ingredients, byId, STAPLES, BASICS, SAMPLE_FRIDGE } from '../data/ingredients';
 import { isCovered, matchesSearch } from '../utils/match';
@@ -76,35 +75,34 @@ export default function Kitchen({ selected, onChange, onNext }) {
     <div className={`${styles.wall} screen-in`}>
       <button className={styles.skip} onClick={() => cta.current?.focus()}>Skip to “What can I make?”</button>
 
-      {/* The freezer scrolls away; the main door sticks to the top of the screen, so the magnets
-          you tap in the tray are always seen landing on it. */}
+      {/* The freezer holds just the title, so the tray of things to add starts on the first screen. */}
       <div className={styles.freezer}>
         <span className={styles.handle} aria-hidden="true" />
         <div className={styles.badge}><Logo size={22} /><span className={styles.step}>Step 1 of 2</span></div>
-        <Note title="What's in the kitchen?">Tap everything you have in the tray below. We've already stuck on the basics.</Note>
-        {!sameAs(selected, SAMPLE_FRIDGE) && (
-          <button className={styles.sample} onClick={() => change(SAMPLE_FRIDGE, 'Filled a stocked fridge')}>
-            Just looking around? <span>Try a stocked fridge →</span>
-          </button>
-        )}
+        <h1 className={styles.title}>What's in your kitchen?</h1>
       </div>
+      {/* The door says plainly that these are things you have; each one can be taken off. */}
       <div className={styles.main}>
         <span className={styles.handle} aria-hidden="true" />
-        <section className={styles.doorArea} aria-label="On your fridge door">
+        <span className={styles.tape}>✓ Already in your kitchen</span>
+        <section className={styles.doorArea} aria-label="Already in your kitchen">
           {selected.length ? (
             selected.map(id => (
-              <Magnet key={id} on color={byId[id].color} label={byId[id].name} onClick={() => remove(id)} />
+              <Magnet key={id} on action="remove" size="sm" color={byId[id].color} label={byId[id].name} onClick={() => remove(id)} />
             ))
           ) : (
-            <p className={styles.empty}>The door's empty. Tap magnets in the tray below.</p>
+            <p className={styles.empty}>Nothing yet. Add what you have below.</p>
           )}
         </section>
-        {selected.length > 0 && <p className={styles.hint}>Tap a magnet to take it off.</p>}
+        <div className={styles.doorActions}>
+          {!sameAs(selected, BASICS) && <button className={styles.clear} onClick={() => change(BASICS, 'Back to the basics')}>Back to basics</button>}
+          {selected.length > 0 && <button className={styles.clear} onClick={() => change([], 'Cleared everything')}>Clear all</button>}
+        </div>
       </div>
       <div ref={doorEnd} aria-hidden="true" />
       {strip && (
         <div className={styles.strip} aria-hidden="true">
-          <span className={styles.stripLabel}>On the door</span>
+          <span className={styles.stripLabel}>In your kitchen</span>
           <div ref={stripRef} className={styles.stripRow}>
             {selected.map(id => (
               <span key={id} className={styles.stripMagnet} style={{ background: byId[id].color }}>{byId[id].name}</span>
@@ -114,14 +112,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
       )}
 
       <section className={styles.tray} aria-label="Magnet tray">
-        <div className={styles.trayHead}>
-          <h2 className={styles.trayTitle}>Magnet tray</h2>
-          <div className={styles.trayActions}>
-            {!sameAs(selected, BASICS) && <button className={styles.clear} onClick={() => change(BASICS, 'Back to the basics')}>Back to basics</button>}
-            {selected.length > 0 && <button className={styles.clear} onClick={() => change([], 'Cleared the door')}>Clear</button>}
-          </div>
-        </div>
-        <p className={styles.trayHint}>Tap a magnet to stick it on the door.</p>
+        <h2 className={styles.trayTitle}>Tap <span className={styles.plusWord}>+</span> to add what else you have</h2>
         <label className={styles.search}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Find an ingredient" aria-label="Find an ingredient" />
@@ -137,7 +128,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
             <div key={cat.id} className={styles.group}>
               <h3 className={styles.groupTitle} ref={el => { heads.current[cat.id] = el; }}>{cat.label}</h3>
               <div className={styles.magnets} id={`tray-${cat.id}`}>
-                {shown.map(i => <Magnet key={i.id} on={false} label={i.name} size="sm" onClick={() => add(i.id)} />)}
+                {shown.map(i => <Magnet key={i.id} on={false} action="add" label={i.name} size="sm" onClick={() => add(i.id)} />)}
                 {!q && more.length > 0 && !open && (
                   <button className={styles.more} onClick={() => toggle(cat.id)} aria-expanded="false" aria-controls={`tray-${cat.id}`}>
                     Show more
@@ -152,8 +143,13 @@ export default function Kitchen({ selected, onChange, onNext }) {
             </div>
           );
         })}
-        {!tray.length && <p className={styles.none}>{q ? `No “${query}” in the tray.` : 'Everything is on the door!'}</p>}
+        {!tray.length && <p className={styles.none}>{q ? `No “${query}” here. Try another name.` : 'You have everything!'}</p>}
         <p className={styles.staples}>We assume you have {STAPLES}.</p>
+        {!sameAs(selected, SAMPLE_FRIDGE) && (
+          <button className={styles.sample} onClick={() => change(SAMPLE_FRIDGE, 'Filled a stocked fridge')}>
+            Just looking around? <span>Try a stocked fridge</span>
+          </button>
+        )}
       </section>
 
       <div className={styles.dock}>
@@ -164,7 +160,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
           </div>
         )}
         <div className={styles.dockRow}>
-          <span className={styles.count}>{selected.length} on the door</span>
+          <span className={styles.count}>{selected.length} in your kitchen</span>
           <button ref={cta} className={styles.next} onClick={onNext} disabled={selected.length < MIN_ITEMS}>
             {selected.length < MIN_ITEMS ? `Stick on ${MIN_ITEMS - selected.length} more` : 'What can I make?'}
           </button>
