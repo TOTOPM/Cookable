@@ -10,9 +10,9 @@
 
 const MORNING = ['breakfast', 'brunch'];
 const SOUP_VEG = 'carrot 2 | potato 1.5 | zucchini 1 | broccoli 200g | cauliflower 0.5 | butternut 250g | pumpkin 250g | sweetpotato 1 | peas 150g | leek 1 | mushroom 200g';
-const PASTA_VEG = 'zucchini 1 | broccoli 120g | spinach 80g | pepper 1 | cherrytomato 150g | peas 80g | kale 60g | asparagus 100g | eggplant 0.5';
-const STIRFRY_PROTEIN = 'chicken 150g | thighs 150g | beef 150g | tofu 150g | shrimp 120g | groundturkey 150g | groundchicken 150g';
-const STIRFRY_VEG = 'pepper 1 | broccoli 120g | carrot 1 | zucchini 1 | mushroom 100g | cabbage 120g | greenbeans 100g | bokchoy 1 | spinach 80g';
+const PASTA_VEG = 'zucchini 1 | broccoli 120g | spinach 80g | pepper 1 | cherrytomato 150g | kale 60g | asparagus 100g | eggplant 0.5';
+const STIRFRY_PROTEIN = 'chicken 150g | thighs 150g | steak 150g | tofu 150g | shrimp 120g';
+const STIRFRY_VEG = 'pepper 1 | broccoli 120g | zucchini 1 | mushroom 100g | cabbage 120g | greenbeans 100g | bokchoy 1';
 
 export const everyday = [
   // ---------------------------------------------------------------- basics
@@ -128,7 +128,7 @@ export const everyday = [
     id: 'any-pasta', name: '{1} pasta', time: 20, doodle: 'pasta', meals: ['dinner', 'lunch'], cuisine: 'Italian',
     tagline: 'Pasta, one vegetable, garlic and cheese',
     needs: ['pasta 90g', PASTA_VEG],
-    extras: ['garlic 2clove', 'parmesan 15g | cheddar 20g | feta 30g', 'butter 15g', 'chili 0.25', 'lemon 0.25', 'cream 40ml'],
+    extras: ['peas 40g', 'garlic 2clove', 'parmesan 15g | cheddar 20g | feta 30g', 'butter 15g', 'chili 0.25', 'lemon 0.25', 'cream 40ml'],
     steps: [
       'Cook the pasta in well-salted water. Save a cup of the water before draining.',
       'Meanwhile, fry the vegetables in oil over high heat until golden, then add the garlic and chili for a minute.',
@@ -140,7 +140,7 @@ export const everyday = [
     id: 'any-stirfry', name: '{0} & {1} stir-fry', time: 20, doodle: 'noodles', meals: ['dinner', 'lunch'],
     tagline: 'Whatever protein and veg you have, done in one hot pan',
     needs: [STIRFRY_PROTEIN, STIRFRY_VEG],
-    extras: ['soy 2tbsp', 'garlic 1clove', 'ginger 5g', 'rice 75g | noodles 80g', 'honey 1tsp | maple 1tsp', 'chili 0.25', 'greenonion 1', 'sesame 1tsp'],
+    extras: ['carrot 0.5 | spinach 40g', 'soy 2tbsp', 'garlic 1clove', 'ginger 5g', 'rice 75g | noodles 80g', 'honey 1tsp | maple 1tsp', 'chili 0.25', 'greenonion 1', 'sesame 1tsp'],
     steps: [
       'Cook the rice or noodles.',
       'Slice everything thin. Fry the protein in a very hot pan with a little oil until browned, then take it out.',
@@ -171,12 +171,12 @@ export const everyday = [
     ],
   },
   {
-    id: 'fridge-salad', name: '{0} & {1} salad', time: 10, doodle: 'salad', meals: ['lunch', 'dinner'],
+    id: 'fridge-salad', name: '{1} salad bowl', time: 10, doodle: 'salad', meals: ['lunch', 'dinner'],
     tagline: 'Greens, something filling, a quick dressing',
-    needs: ['lettuce 80g | arugula 50g | spinach 60g | cucumber 1 | tomato 2 | cherrytomato 150g', 'chicken 120g | tuna 1can | eggs 2 | feta 60g | halloumi 80g | chickpeas 120g | beans 120g | salmon 120g | avocado 1'],
-    extras: ['cucumber 0.5', 'tomato 1 | cherrytomato 80g', 'redonion 0.25 | onion 0.25', 'lemon 0.5', 'mustard 1tsp', 'bread 1slice', 'olives 25g'],
+    needs: ['lettuce 80g | arugula 50g | spinach 60g | cucumber 1 | tomato 2 | cherrytomato 150g', 'chicken 120g | feta 60g | halloumi 80g | chickpeas 120g | beans 120g | salmon 120g | avocado 1'],
+    extras: ['eggs 1 | tuna 1can', 'cucumber 0.5', 'tomato 1 | cherrytomato 80g', 'redonion 0.25 | onion 0.25', 'lemon 0.5', 'mustard 1tsp', 'bread 1slice', 'olives 25g'],
     steps: [
-      'Cook what needs cooking: boil the eggs for 8 minutes, or pan-fry the chicken, salmon or halloumi.',
+      'Cook what needs cooking: pan-fry the chicken, salmon or halloumi, or warm the beans with a pinch of cumin.',
       'Chop the vegetables and toss with the greens.',
       'Whisk olive oil, lemon juice, mustard, salt and pepper, and dress the salad.',
       'Top with the rest and serve with bread.',

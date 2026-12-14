@@ -157,14 +157,20 @@ export function highlights(match) {
 }
 
 // The dish's name. Flexible recipes name themselves after what you have: '{0} soup' with a
-// carrot is "Carrot soup" ({0} is the first line of needs, {1} the second).
+// carrot is "Carrot soup" ({0} is the first line of needs, {1} the second). Some ingredients
+// go by a shorter word in a dish's name: "Chicken stir-fry", not "Chicken breast stir-fry".
+const NAME_WORD = {
+  chicken: 'Chicken', thighs: 'Chicken', beef: 'Beef', groundlamb: 'Lamb', groundturkey: 'Turkey',
+  groundchicken: 'Chicken', asparagus: 'Asparagus', tuna: 'Tuna',
+};
 export function dishName(match) {
   const { recipe } = match;
   if (!recipe.name.includes('{')) return recipe.name;
   return recipe.name.replace(/\{(\d)\}/g, (_, n, at) => {
     const options = recipe.needs[n];
     const chosen = [...match.have, ...match.missing].find(h => options.some(o => o.id === (h.swapFor ?? h.id)));
-    const word = singular(byId[(chosen ?? options[0]).id].name);
+    const id = (chosen ?? options[0]).id;
+    const word = NAME_WORD[id] ?? singular(byId[id].name);
     return at === 0 ? word : word.toLowerCase();
   });
 }
