@@ -35,7 +35,7 @@ export const isCovered = id => (usage[id] ?? 0) >= MIN_RECIPES;
 export function matchesSearch(ingredient, query) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
-  return [ingredient.name, ...ingredient.synonyms].some(n => n.toLowerCase().includes(q));
+  return [ingredient.name, ingredient.plural, ...ingredient.synonyms].some(n => n.toLowerCase().includes(q));
 }
 
 export function fits(item, { diet = 'any', lowCarb = false }) {
@@ -136,7 +136,7 @@ export function highlights(match) {
   const plain = new Set([...BASICS, 'milk', 'plantmilk', 'stock', 'soy', 'tomatopaste']);
   const pick = [...match.have, ...match.extras]
     .filter(i => !plain.has(i.id) && byId[i.id].cat !== 'pantry' && byId[i.id].cat !== 'herbs');
-  return pick.slice(0, 2).map(i => byId[i.id].name.toLowerCase());
+  return pick.slice(0, 2).map(i => byId[i.id].plural.toLowerCase());
 }
 
 // What a dish is suitable for, worked out from its ingredients.
@@ -194,18 +194,13 @@ export function singular(name) {
   return name;
 }
 
-// "Whole chicken" -> "Whole chickens", "Avocado" -> "Avocados", "Cucumber" -> "Cucumbers".
-function plural(name) {
-  if (/s$/.test(name)) return name;
-  if (/[^aeiou]y$/.test(name)) return name.replace(/y$/, 'ies');
-  return `${name}s`;
-}
-
-// The name to print next to an amount: "1 egg", "½ lemon", "2 whole chickens", "200 g lentils".
+// The name to print next to an amount: "1 egg", "½ lemon", "2 whole chickens",
+// "120 g cherry tomatoes", "2 cloves garlic".
 export function nameFor(item) {
-  const name = byId[item.id].name;
-  if (item.unit) return name;
-  return item.qty <= 1 ? singular(name) : plural(name);
+  const ing = byId[item.id];
+  if (item.unit === 'g' || item.unit === 'ml') return ing.plural;
+  if (item.unit) return ing.name;
+  return item.qty <= 1 ? ing.name : ing.plural;
 }
 
 // ---------------------------------------------------------------- the method, fitted to you
@@ -213,8 +208,8 @@ export function nameFor(item) {
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const CHEESES = new Set(['cheddar', 'mozzarella', 'feta', 'parmesan', 'halloumi', 'goatcheese', 'cottage', 'ricotta', 'creamcheese', 'brie', 'bluecheese']);
 const termsFor = id => {
-  const name = byId[id].name.toLowerCase();
-  return [...new Set([name, singular(name)])].filter(t => t.length > 2);
+  const { name, plural } = byId[id];
+  return [...new Set([name, plural, singular(name)].map(t => t.toLowerCase()))].filter(t => t.length > 2);
 };
 
 // Splits each step into plain text and marked words, so the recipe can say "(optional)"
@@ -230,7 +225,7 @@ export function fitSteps(match) {
   for (const options of recipe.needs) {
     const chosen = [...match.have, ...match.missing].find(h => options.some(o => o.id === (h.swapFor ?? h.id)));
     if (!chosen) continue;
-    const to = byId[chosen.id].name.toLowerCase();
+    const to = byId[chosen.id].plural.toLowerCase();
     for (const o of options) if (o.id !== chosen.id) termsFor(o.id).forEach(t => replace.set(t, to));
     if (chosen.swapFor) termsFor(chosen.swapFor).forEach(t => replace.set(t, to));
   }
@@ -238,7 +233,7 @@ export function fitSteps(match) {
     const owned = options.find(o => usedIds.has(o.id));
     for (const o of options) {
       if (owned && o.id === owned.id) continue;
-      if (owned) termsFor(o.id).forEach(t => replace.set(t, byId[owned.id].name.toLowerCase()));
+      if (owned) termsFor(o.id).forEach(t => replace.set(t, byId[owned.id].plural.toLowerCase()));
       else if (!usedIds.has(o.id)) termsFor(o.id).forEach(t => optional.add(t));
     }
   }

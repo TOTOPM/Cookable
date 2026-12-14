@@ -1,3 +1,4 @@
+import IngredientIcon from './IngredientIcon';
 import styles from './Magnet.module.css';
 
 // A stable little tilt per label, so magnets look hand-placed but don't jiggle on re-render.
@@ -12,7 +13,8 @@ function tilt(seed, max = 3) {
 // action says what a tap does, with a sign nobody has to decode:
 //   'add'    -> "+ Tomatoes" in the tray
 //   'remove' -> "✓ Onions ×" on the door
-export default function Magnet({ on, color = '#FFFFFF', label, onClick, size = 'md', pressed, action }) {
+// icon: an ingredient id, to show its drawn icon on its color (with `tint`) in the tray.
+export default function Magnet({ on, color = '#FFFFFF', label, onClick, size = 'md', pressed, action, icon, tint }) {
   const name = action === 'add' ? `Add ${label}` : action === 'remove' ? `Take ${label} off` : undefined;
   return (
     <button
@@ -24,6 +26,7 @@ export default function Magnet({ on, color = '#FFFFFF', label, onClick, size = '
       aria-label={name}
     >
       {action === 'add' && <span className={styles.plus} aria-hidden="true">+</span>}
+      {icon && <IngredientIcon id={icon} color={tint} />}
       {action === 'remove' && <span className={styles.tick} aria-hidden="true">✓</span>}
       {label}
       {action === 'remove' && <span className={styles.x} aria-hidden="true">×</span>}

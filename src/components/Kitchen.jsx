@@ -128,7 +128,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
             <div key={cat.id} className={styles.group}>
               <h3 className={styles.groupTitle} ref={el => { heads.current[cat.id] = el; }}>{cat.label}</h3>
               <div className={styles.magnets} id={`tray-${cat.id}`}>
-                {shown.map(i => <Magnet key={i.id} on={false} action="add" label={i.name} size="sm" onClick={() => add(i.id)} />)}
+                {shown.map(i => <Magnet key={i.id} on={false} action="add" icon={i.id} tint={i.color} label={i.name} size="sm" onClick={() => add(i.id)} />)}
                 {!q && more.length > 0 && !open && (
                   <button className={styles.more} onClick={() => toggle(cat.id)} aria-expanded="false" aria-controls={`tray-${cat.id}`}>
                     Show more

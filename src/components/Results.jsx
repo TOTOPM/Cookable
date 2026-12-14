@@ -19,7 +19,7 @@ function Why({ m }) {
   if (m.missing.length) {
     const name = x => {
       const alt = SWAPS[x.id]?.[0];
-      return `${byId[x.id].name.toLowerCase()}${alt ? ` (or ${byId[alt].name.toLowerCase()})` : ''}`;
+      return `${byId[x.id].plural.toLowerCase()}${alt ? ` (or ${byId[alt].plural.toLowerCase()})` : ''}`;
     };
     return <span className={styles.buy}>Buy: {m.missing.map(name).join(', ')}</span>;
   }

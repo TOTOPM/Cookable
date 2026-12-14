@@ -17,7 +17,7 @@
 @keyframes stick { from { transform: rotate(var(--r)) scale(0.7); } }
 
 /* Signs that say what a tap does */
-.add { padding-left: 10px; }
+.add { padding-left: 8px; gap: 6px; }
 .plus { font-size: 19px; line-height: 1; font-weight: 700; color: var(--green); margin-right: 1px; }
 .remove { padding: 0 7px 0 11px; gap: 5px; }
 .tick { font-size: 11px; color: #2F6B2A; }
