@@ -148,7 +148,7 @@ const ROWS = [
   ['milk', 'Milk', 'dairy', 'g', 't', '#E9F0F5', ''],
   ['butter', 'Butter', 'dairy', 'g', 't', '#FFF0A8', ''],
   ['yogurt', 'Yogurt', 'dairy', 'g', 't', '#F1F4F8', 'plain yogurt'],
-  ['cheddar', 'Cheddar', 'dairy', 'g', 't', '#FFD66B', 'yellow cheese, hard cheese'],
+  ['cheddar', 'Cheddar', 'dairy', 'g', 't', '#FFD66B', 'yellow cheese, hard cheese, gouda, edam, emmental, sliced cheese'],
   ['mozzarella', 'Mozzarella', 'dairy', 'g', 't', '#FBF6E6', ''],
   ['feta', 'Feta', 'dairy', 'g', 't', '#F7F3E4', 'bulgarian cheese, white cheese'],
   ['creamcheese', 'Cream cheese', 'dairy', 'g', 't', '#F5F1EA', ''],
