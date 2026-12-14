@@ -2,7 +2,7 @@ import { useState } from 'react';
 import TopBar from './TopBar';
 import SetupFields from './SetupFields';
 import Doodle from './Doodle';
-import { labels, highlights, SWAPS } from '../utils/match';
+import { labels, highlights, SWAPS, dishName, oneAway } from '../utils/match';
 import { byId } from '../data/ingredients';
 import styles from './Results.module.css';
 
@@ -36,10 +36,11 @@ function Why({ m }) {
   );
 }
 
-export default function Results({ dishes, setup, onSetup, people, onPeople, clockMeal, clockTime, tab, onTab, shown, onMore, onOpen, onBack }) {
+export default function Results({ dishes, setup, onSetup, people, onPeople, clockMeal, clockTime, tab, onTab, shown, onMore, onOpen, onAdd, onBack }) {
   const [adjusting, setAdjusting] = useState(false);
   const list = dishes[tab];
   const visible = list.slice(0, shown);
+  const unlock = tab === 'ready' && !list.length ? oneAway(dishes.shop) : [];
   const summary = [
     MEAL_LABEL[setup.meal],
     DIET_LABEL[setup.diet],
@@ -87,7 +88,7 @@ export default function Results({ dishes, setup, onSetup, people, onPeople, cloc
               >
                 <span className={styles.pin} style={{ background: PIN_COLORS[i % 4] }} aria-hidden="true" />
                 <span className={styles.text}>
-                  <span className={styles.name}>{m.recipe.name}</span>
+                  <span className={styles.name}>{dishName(m)}</span>
                   <span className={styles.meta}>{[`${m.recipe.time} min`, m.recipe.cuisine, ...labels(m)].filter(Boolean).join(' · ')}</span>
                   <Why m={m} />
                 </span>
@@ -100,8 +101,25 @@ export default function Results({ dishes, setup, onSetup, people, onPeople, cloc
         <div className={styles.empty}>
           {tab === 'ready' ? (
             <>
-              <p>Nothing you can make with only what's on the door.</p>
-              {dishes.shop.length > 0 && <button className={styles.emptyLink} onClick={() => onTab('shop')}>See {dishes.shop.length} dishes that need a quick shop →</button>}
+              <p>Nothing you can make with only what's on the door, yet.</p>
+              {unlock.length > 0 && (
+                <>
+                  <p className={styles.unlockLead}>You're one thing away. Have any of these?</p>
+                  <ul className={styles.unlocks}>
+                    {unlock.map(({ id, dishes: list }) => (
+                      <li key={id}>
+                        <button className={styles.unlock} onClick={() => onAdd(id)}>
+                          <span className={styles.unlockName}>+ I have {byId[id].plural.toLowerCase()}</span>
+                          <span className={styles.unlockFor}>
+                            {list.length === 1 ? dishName(list[0]) : `${dishName(list[0])} and ${list.length - 1} more`}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {dishes.shop.length > 0 && <button className={styles.emptyLink} onClick={() => onTab('shop')}>See all {dishes.shop.length} dishes that need a quick shop →</button>}
             </>
           ) : (
             <p>Nothing within three items of your kitchen. Try more time, or fewer restrictions.</p>

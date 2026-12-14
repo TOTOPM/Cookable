@@ -66,7 +66,7 @@ export const breakfast = [
   {
     id: 'yogurt-bowl', name: 'Yogurt & fruit bowl', time: 5, doodle: 'bowl', meals: MORNING,
     tagline: 'Cold, creamy and ready in five',
-    needs: ['greekyogurt 170g | yogurt 170g', `${BERRIES} | banana 1 | mango 80g | kiwi 1 | peach 1 | plum 1 | cherry 80g | apricot 2 | grapes 80g`],
+    needs: ['greekyogurt 170g | yogurt 170g', `${BERRIES} | banana 1 | mango 80g | kiwi 1 | peach 1 | plum 1 | cherry 80g | apricot 2 | grapes 80g | apple 1 | pear 1 | orange 1`],
     extras: ['oats 20g', 'honey 1tsp | maple 1tsp | silan 1tsp', 'almonds 10g | walnuts 10g', 'peanut 1tbsp'],
     steps: [
       'Spoon the yogurt into a bowl.',
@@ -86,10 +86,10 @@ export const breakfast = [
     ],
   },
   {
-    id: 'smoothie', name: 'Banana berry smoothie', time: 5, doodle: 'glass', meals: MORNING,
+    id: 'smoothie', name: '{0} smoothie', time: 5, doodle: 'glass', meals: MORNING,
     tagline: 'Breakfast you can drink on the way out',
-    needs: ['banana 1', 'milk 200ml | plantmilk 200ml | yogurt 150g'],
-    extras: [BERRIES, 'oats 20g', 'peanut 1tbsp', 'honey 1tsp | dates 2'],
+    needs: ['banana 1 | strawberry 120g | blueberry 100g | raspberry 100g | peach 1 | kiwi 2 | mango 120g', 'milk 200ml | plantmilk 200ml | yogurt 150g | greekyogurt 150g'],
+    extras: [`${BERRIES} | banana 0.5`, 'oats 20g', 'peanut 1tbsp', 'honey 1tsp | dates 2'],
     steps: [
       'Put everything in a blender.',
       'Blend until smooth, adding a splash more milk if too thick.',
@@ -185,8 +185,8 @@ export const breakfast = [
   {
     id: 'chickpea-toast', name: 'Smashed chickpea toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch', 'lunch'],
     tagline: 'Creamy, lemony and plant-based',
-    needs: ['chickpeas 100g', 'bread 1slice | pita 1', 'lemon 0.25'],
-    extras: ['avocado 0.5', 'cucumber 0.25', 'chili 0.25', 'parsley 2g | cilantro 2g', 'tahini 1tsp'],
+    needs: ['chickpeas 100g', 'bread 1slice | pita 1'],
+    extras: ['lemon 0.25', 'avocado 0.5', 'cucumber 0.25', 'chili 0.25', 'parsley 2g | cilantro 2g', 'tahini 1tsp'],
     steps: [
       'Toast the bread.',
       'Mash the chickpeas with lemon juice, olive oil, salt and a spoon of tahini.',
@@ -245,8 +245,8 @@ export const breakfast = [
   {
     id: 'mushroom-toast', name: 'Garlic mushrooms on toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch'],
     tagline: 'Juicy, garlicky mushrooms on crisp toast',
-    needs: ['mushroom 150g', 'bread 1slice | baguette 60g', 'garlic 1clove'],
-    extras: ['thyme 1g | parsley 2g', 'spinach 30g', 'butter 10g', 'lemon 0.25', 'goatcheese 20g', 'eggs 1'],
+    needs: ['mushroom 150g', 'bread 1slice | baguette 60g'],
+    extras: ['garlic 1clove', 'thyme 1g | parsley 2g', 'spinach 30g', 'butter 10g', 'lemon 0.25', 'goatcheese 20g', 'eggs 1'],
     steps: [
       'Fry the sliced mushrooms in a hot pan with oil until golden.',
       'Add the garlic, thyme and a knob of butter for the last minute.',
@@ -281,8 +281,8 @@ export const breakfast = [
   {
     id: 'salmon-scramble', name: 'Smoked salmon scrambled eggs', time: 10, doodle: 'eggs', meals: MORNING,
     tagline: 'Silky eggs with ribbons of salmon',
-    needs: ['eggs 2', 'smokedsalmon 40g', 'butter 10g'],
-    extras: ['chives 2g | dill 2g', 'creamcheese 20g', 'bread 1slice | baguette 60g', 'lemon 0.25'],
+    needs: ['eggs 2', 'smokedsalmon 40g'],
+    extras: ['butter 10g', 'chives 2g | dill 2g', 'creamcheese 20g', 'bread 1slice | baguette 60g', 'lemon 0.25'],
     steps: [
       'Melt the butter over low heat and add the beaten eggs.',
       'Stir slowly until almost set.',
@@ -305,8 +305,8 @@ export const breakfast = [
   {
     id: 'ricotta-pancakes', name: 'Lemon ricotta pancakes', time: 20, doodle: 'stack', meals: MORNING,
     tagline: 'Light, fluffy and just a little fancy',
-    needs: ['ricotta 80g', 'eggs 1', 'lemon 0.25'],
-    extras: ['blueberry 50g | raspberry 50g', 'maple 1tbsp | honey 1tbsp', 'butter 10g', 'milk 30ml'],
+    needs: ['ricotta 80g', 'eggs 1'],
+    extras: ['lemon 0.25', 'blueberry 50g | raspberry 50g', 'maple 1tbsp | honey 1tbsp', 'butter 10g', 'milk 30ml'],
     steps: [
       'Whisk the ricotta, egg, lemon zest, 3 spoons of flour, a spoon of sugar and a pinch of baking powder.',
       'Fold in the berries.',
@@ -378,8 +378,8 @@ export const breakfast = [
   {
     id: 'eggs-purgatory', name: 'Eggs in purgatory', time: 20, doodle: 'pan', meals: ['brunch', 'dinner'], cuisine: 'Italian',
     tagline: 'Eggs poached in a garlicky tomato sauce, from the cupboard',
-    needs: ['eggs 2', 'cannedtomato 200g', 'garlic 2clove'],
-    extras: ['onion 0.25', 'chili 0.25', 'basil 3g | parsley 3g', 'parmesan 15g', 'bread 1slice'],
+    needs: ['eggs 2', 'cannedtomato 200g'],
+    extras: ['garlic 2clove', 'onion 0.25', 'chili 0.25', 'basil 3g | parsley 3g', 'parmesan 15g', 'bread 1slice'],
     steps: [
       'Fry the sliced garlic (and onion) in olive oil with chili flakes until fragrant.',
       'Add the tomatoes and a pinch of salt and sugar; simmer 8 minutes.',
@@ -390,8 +390,8 @@ export const breakfast = [
   {
     id: 'scrambled-toast', name: 'Soft scrambled eggs on toast', time: 10, doodle: 'toast', meals: ['breakfast', 'brunch'],
     tagline: 'Slow, buttery, and done before the coffee',
-    needs: ['eggs 2', 'bread 1slice', 'butter 10g'],
-    extras: ['chives 2g', 'cheddar 15g | goatcheese 20g', 'spinach 20g', 'tomato 1', 'chili 0.25'],
+    needs: ['eggs 2', 'bread 1slice'],
+    extras: ['butter 10g', 'chives 2g', 'cheddar 15g | goatcheese 20g', 'spinach 20g', 'tomato 1', 'chili 0.25'],
     steps: [
       'Toast the bread.',
       'Melt the butter over low heat and add the beaten eggs.',
@@ -474,7 +474,7 @@ export const breakfast = [
   {
     id: 'veggie-omelette', name: 'Veggie omelette', time: 10, doodle: 'eggs', meals: ['breakfast', 'brunch', 'lunch'],
     tagline: 'Whatever veg is left, folded into eggs',
-    needs: ['eggs 3', 'pepper 0.5 | spinach 30g | mushroom 60g | tomato 1 | zucchini 0.5 | kale 30g'],
+    needs: ['eggs 3', 'pepper 0.5 | spinach 30g | mushroom 60g | tomato 1 | zucchini 0.5 | kale 30g | broccoli 60g | asparagus 60g | leek 0.5 | potato 1 | cherrytomato 80g'],
     extras: ['cheddar 20g | feta 20g | goatcheese 20g | mozzarella 20g', 'onion 0.25 | greenonion 1', 'butter 10g', 'chives 2g | parsley 2g', 'chili 0.25'],
     steps: [
       'Soften the chopped veg in a little butter or oil.',
@@ -509,8 +509,8 @@ export const breakfast = [
   {
     id: 'green-shakshuka', name: 'Green shakshuka', time: 20, doodle: 'pan', meals: ['brunch', 'dinner'], cuisine: 'North African',
     tagline: 'Leeks, greens and herbs with soft eggs',
-    needs: ['eggs 2', 'spinach 80g | kale 80g', 'leek 0.5 | greenonion 2'],
-    extras: ['feta 30g | goatcheese 30g', 'cilantro 3g | parsley 3g', 'garlic 1clove', 'zucchini 0.5', 'jalapeno 1 | chili 0.25', 'labneh 40g | yogurt 40g'],
+    needs: ['eggs 2', 'spinach 80g | kale 80g'],
+    extras: ['leek 0.5 | greenonion 2', 'feta 30g | goatcheese 30g', 'cilantro 3g | parsley 3g', 'garlic 1clove', 'zucchini 0.5', 'jalapeno 1 | chili 0.25', 'labneh 40g | yogurt 40g'],
     steps: [
       'Soften the sliced leek and zucchini in olive oil for 6 minutes.',
       'Add garlic, chili and the greens and cook until wilted.',
@@ -520,11 +520,11 @@ export const breakfast = [
   },
   {
     id: 'shakshuka', name: 'Shakshuka', time: 25, doodle: 'pan', meals: ['brunch', 'dinner'], cuisine: 'North African',
-    tagline: 'Eggs poached in a spiced tomato and pepper sauce',
-    needs: ['eggs 2', 'tomato 2 | cannedtomato 200g', 'onion 0.5', 'garlic 1clove', 'pepper 0.5'],
-    extras: ['feta 25g', 'spinach 30g', 'chili 0.25', 'cilantro 3g | parsley 3g', 'tomatopaste 1tsp', 'bread 1slice | pita 1'],
+    tagline: 'Eggs poached in a spiced tomato sauce',
+    needs: ['eggs 2', 'tomato 2 | cannedtomato 200g'],
+    extras: ['pepper 0.5', 'garlic 1clove', 'onion 0.5', 'feta 25g', 'spinach 30g', 'chili 0.25', 'cilantro 3g | parsley 3g', 'tomatopaste 1tsp', 'bread 1slice | pita 1'],
     steps: [
-      'Soften the sliced onion and pepper in oil for 6–8 minutes.',
+      'Soften the sliced onion and bell pepper in oil for 6–8 minutes.',
       'Add garlic, cumin, paprika and tomato paste, then the tomatoes. Simmer 10 minutes.',
       'Make little wells and crack in the eggs.',
       'Cover and cook 5–6 minutes until the whites set. Serve with bread.',
@@ -533,8 +533,8 @@ export const breakfast = [
   {
     id: 'frittata', name: 'Clear-out-the-fridge frittata', time: 25, doodle: 'pan', meals: ['brunch', 'lunch'], cuisine: 'Italian',
     tagline: 'Every last vegetable, baked into eggs',
-    needs: ['eggs 3', 'feta 30g | cheddar 30g | goatcheese 30g | parmesan 20g', 'spinach 30g | zucchini 0.5 | mushroom 60g | pepper 0.5 | broccoli 80g | asparagus 60g'],
-    extras: ['onion 0.25 | greenonion 1', 'tomato 1 | cherrytomato 60g', 'potato 1', 'bacon 2 | ham 40g', 'basil 2g | parsley 2g'],
+    needs: ['eggs 3', 'spinach 30g | zucchini 0.5 | mushroom 60g | pepper 0.5 | broccoli 80g | asparagus 60g | potato 1 | leek 0.5 | kale 30g'],
+    extras: ['feta 30g | cheddar 30g | goatcheese 30g | parmesan 20g', 'onion 0.25 | greenonion 1', 'tomato 1 | cherrytomato 60g', 'potato 1', 'bacon 2 | ham 40g', 'basil 2g | parsley 2g'],
     steps: [
       'Sauté whatever veg you have in an ovenproof pan.',
       'Whisk the eggs with most of the cheese and plenty of pepper.',
@@ -545,8 +545,8 @@ export const breakfast = [
   {
     id: 'tofu-scramble', name: 'Tofu scramble', time: 15, doodle: 'pan', meals: ['breakfast', 'brunch'],
     tagline: 'A hearty plant-based take on scrambled eggs',
-    needs: ['tofu 150g', 'spinach 40g | kale 40g | pepper 0.5 | mushroom 60g', 'onion 0.25 | greenonion 1'],
-    extras: ['tomato 1 | cherrytomato 60g', 'avocado 0.5', 'bread 1slice', 'chili 0.25', 'soy 1tsp'],
+    needs: ['tofu 150g', 'spinach 40g | kale 40g | pepper 0.5 | mushroom 60g'],
+    extras: ['onion 0.25 | greenonion 1', 'tomato 1 | cherrytomato 60g', 'avocado 0.5', 'bread 1slice', 'chili 0.25', 'soy 1tsp'],
     steps: [
       'Crumble the tofu with your hands.',
       'Soften the onion and veg in oil, then add the tofu with turmeric, paprika and salt.',
@@ -581,8 +581,8 @@ export const breakfast = [
   {
     id: 'potato-hash', name: 'Crispy potato & pepper hash', time: 30, doodle: 'pan', meals: ['brunch', 'breakfast'],
     tagline: 'Crunchy potatoes, sweet peppers, one pan',
-    needs: ['potato 1.5 | sweetpotato 1', 'onion 0.5 | redonion 0.5', 'pepper 0.5'],
-    extras: ['eggs 1', 'chili 0.25', 'bacon 2 | sausage 1', 'cheddar 20g', 'mushroom 50g', 'greenonion 1'],
+    needs: ['potato 1.5 | sweetpotato 1', 'pepper 0.5'],
+    extras: ['onion 0.5 | redonion 0.5', 'eggs 1', 'chili 0.25', 'bacon 2 | sausage 1', 'cheddar 20g', 'mushroom 50g', 'greenonion 1'],
     steps: [
       'Dice the potatoes small and fry in oil for 12 minutes, turning now and then.',
       'Add the onion and pepper and cook until the potatoes are crisp.',

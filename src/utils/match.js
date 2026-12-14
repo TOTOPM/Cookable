@@ -1,6 +1,8 @@
 import { recipes } from '../data/recipes.js';
 import { byId, BASICS } from '../data/ingredients.js';
 
+const BASIC_SET = new Set(BASICS);
+
 // Diets nest: whatever is vegan is also vegetarian, and so on.
 const DIET_RANK = { vegan: 0, vegetarian: 1, pescatarian: 2, any: 3 };
 export const MAX_MISSING = 3;
@@ -109,9 +111,12 @@ export function findDishes(kitchenIds, { meal, diet, lowCarb, time }) {
     .map(r => analyze(r, kitchen, rules))
     .filter(Boolean);
 
-  // How much of your kitchen a dish uses. Optional extras count up to three, so a dish with a
-  // long list of nice-to-haves doesn't outrank simpler dishes every time.
-  const used = m => m.have.length + Math.min(m.extras.length, 3);
+  // How much of your kitchen a dish uses. What you added yourself counts double the basics,
+  // so a dish built on your chicken and broccoli comes before plain eggs on toast. Optional
+  // extras count up to three, so a long list of nice-to-haves doesn't win every time.
+  const weight = i => (BASIC_SET.has(i.id) ? 1 : 2);
+  const sum = list => list.reduce((total, i) => total + weight(i), 0);
+  const used = m => sum(m.have) + sum([...m.extras].sort((a, b) => weight(b) - weight(a)).slice(0, 3));
   // A recipe's first meal is where it fits best: an omelette can be lunch, but real lunch
   // dishes come first at lunch.
   const offMeal = m => (m.recipe.meals[0] === meal ? 0 : 1);
@@ -122,6 +127,18 @@ export function findDishes(kitchenIds, { meal, diet, lowCarb, time }) {
     .filter(m => m.missing.length > 0 && m.missing.length <= MAX_MISSING)
     .sort((a, b) => offMeal(a) - offMeal(b) || a.missing.length - b.missing.length || used(b) - used(a));
   return { ready: vary(ready), shop: vary(shop) };
+}
+
+// The single items that would turn the most "Quick shop" dishes into "Ready now" ones:
+// [{ id: 'eggs', dishes: [match, ...] }, ...], most dishes first.
+export function oneAway(shop, limit = 3) {
+  const byItem = new Map();
+  for (const m of shop) {
+    if (m.missing.length !== 1) continue;
+    const { id } = m.missing[0];
+    byItem.set(id, [...(byItem.get(id) ?? []), m]);
+  }
+  return [...byItem].map(([id, dishes]) => ({ id, dishes })).sort((a, b) => b.dishes.length - a.dishes.length).slice(0, limit);
 }
 
 // One recipe against your kitchen, whatever the meal and time (used to reopen a recipe).
@@ -137,6 +154,19 @@ export function highlights(match) {
   const pick = [...match.have, ...match.extras]
     .filter(i => !plain.has(i.id) && byId[i.id].cat !== 'pantry' && byId[i.id].cat !== 'herbs');
   return pick.slice(0, 2).map(i => byId[i.id].plural.toLowerCase());
+}
+
+// The dish's name. Flexible recipes name themselves after what you have: '{0} soup' with a
+// carrot is "Carrot soup" ({0} is the first line of needs, {1} the second).
+export function dishName(match) {
+  const { recipe } = match;
+  if (!recipe.name.includes('{')) return recipe.name;
+  return recipe.name.replace(/\{(\d)\}/g, (_, n, at) => {
+    const options = recipe.needs[n];
+    const chosen = [...match.have, ...match.missing].find(h => options.some(o => o.id === (h.swapFor ?? h.id)));
+    const word = singular(byId[(chosen ?? options[0]).id].name);
+    return at === 0 ? word : word.toLowerCase();
+  });
 }
 
 // What a dish is suitable for, worked out from its ingredients.

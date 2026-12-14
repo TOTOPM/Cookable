@@ -9,7 +9,8 @@ import { breakfast } from './recipes/breakfast.js';
 import { lunch } from './recipes/lunch.js';
 import { dinner } from './recipes/dinner.js';
 import { mains } from './recipes/mains.js';
+import { everyday } from './recipes/everyday.js';
 
 // Every recipe in the app, one file per kind of meal. npm run check (and every build)
 // verifies that each ingredient on the list appears in at least two of them.
-export const recipes = [...breakfast, ...lunch, ...dinner, ...mains];
+export const recipes = [...breakfast, ...lunch, ...dinner, ...mains, ...everyday];

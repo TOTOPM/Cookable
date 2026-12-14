@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import TopBar from './TopBar';
 import Doodle from './Doodle';
-import { labels, scale, formatAmount, nameFor, fitSteps, batchesFor } from '../utils/match';
+import { labels, scale, formatAmount, nameFor, fitSteps, batchesFor, dishName } from '../utils/match';
 import { byId, STAPLES } from '../data/ingredients';
 import styles from './Recipe.module.css';
 
@@ -85,7 +85,7 @@ export default function Recipe({ match, people, onPeople, onBack }) {
         <span className={styles.pin} aria-hidden="true" />
         <div className={styles.head}>
           <div className={styles.titles}>
-            <h1 className={styles.title}>{recipe.name}</h1>
+            <h1 className={styles.title}>{dishName(match)}</h1>
             <p className={styles.tagline}>{recipe.tagline}</p>
           </div>
           <span className={styles.doodle}><Doodle kind={recipe.doodle} size={96} /></span>

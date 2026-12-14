@@ -230,13 +230,16 @@ export const ingredients = ROWS.map(([id, name, cat, diet, flags, color, synonym
 
 export const byId = Object.fromEntries(ingredients.map(i => [i.id, i]));
 
-// Already on the door when you open the app: things most kitchens have.
-export const BASICS = ['onion', 'garlic', 'eggs', 'rice', 'pasta', 'cannedtomato', 'butter', 'lemon'];
+// Already on the door when you open the app: what most kitchens have on most days, and
+// enough on its own for a handful of dishes (eggs on toast, cheese omelette, butter &
+// cheese pasta, mac and cheese, tomato & egg rice), so "Ready now" is never empty until
+// you take these off. Each one is a tap to remove.
+export const BASICS = ['eggs', 'bread', 'butter', 'milk', 'cheddar', 'onion', 'garlic', 'pasta', 'rice', 'cannedtomato'];
 
 // "Try a stocked fridge": a varied kitchen for people looking around rather than cooking.
 export const SAMPLE_FRIDGE = [
-  ...BASICS, 'tomato', 'cucumber', 'pepper', 'spinach', 'mushroom', 'feta', 'cheddar', 'yogurt',
-  'milk', 'chicken', 'bread', 'parsley', 'avocado', 'chickpeas', 'banana', 'oats',
+  ...BASICS, 'tomato', 'cucumber', 'pepper', 'spinach', 'mushroom', 'feta', 'yogurt', 'lemon',
+  'chicken', 'parsley', 'avocado', 'chickpeas', 'banana', 'oats',
 ];
 
 // Always assumed to be in the kitchen, so they never count as missing.

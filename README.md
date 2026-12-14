@@ -17,7 +17,7 @@ Stick what's in your kitchen on a fridge door, say what you're cooking and how l
 
 ## Stack
 
-React 19 + Vite, CSS Modules, no backend. Data lives in `src/data/`: the ingredient list (177, with search synonyms) and 167 recipes, one file per kind of meal. Every ingredient appears in at least two recipes; `npm run check` reports coverage, and every build runs it strictly, so an ingredient can't be added without recipes that use it.
+React 19 + Vite, CSS Modules, no backend. Data lives in `src/data/`: the ingredient list (177, with search synonyms) and 185 recipes, one file per kind of meal plus everyday dishes that work from the basics or from whatever you have ("Carrot soup", "Chicken & bell pepper stir-fry"). Every ingredient appears in at least two recipes, and thousands of simulated kitchens must find something to cook (`node scripts/kitchens.mjs` shows what blocks them). `npm run check` reports both, and every build runs it strictly, so the library can't drift into empty results.
 
 ```bash
 npm install

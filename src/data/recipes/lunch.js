@@ -21,8 +21,8 @@ export const lunch = [
   {
     id: 'lentil-salad', name: 'Warm lentil & feta salad', time: 25, doodle: 'salad', meals: MAINS,
     tagline: 'Earthy lentils, sharp dressing, salty cheese',
-    needs: ['lentils 70g', 'feta 40g | goatcheese 40g', 'redonion 0.25 | shallot 1'],
-    extras: [GREENS, 'cherrytomato 80g', 'parsley 5g', 'mustard 1tsp', 'lemon 0.25', 'pepper 0.5'],
+    needs: ['lentils 70g', 'feta 40g | goatcheese 40g'],
+    extras: ['redonion 0.25 | shallot 1', GREENS, 'cherrytomato 80g', 'parsley 5g', 'mustard 1tsp', 'lemon 0.25', 'pepper 0.5'],
     steps: [
       'Simmer the lentils in salted water for 20 minutes until just tender. Drain.',
       'Whisk olive oil, vinegar, mustard and a pinch of sugar.',
@@ -116,8 +116,8 @@ export const lunch = [
   {
     id: 'kohlrabi-slaw', name: 'Kohlrabi & apple slaw', time: 10, doodle: 'salad', meals: MAINS,
     tagline: 'Crunchy, cool and gone in minutes',
-    needs: ['kohlrabi 0.5', 'apple 0.5 | pear 0.5', 'lemon 0.25'],
-    extras: ['dill 3g | mint 3g', 'yogurt 40g | mayo 1tbsp', 'walnuts 15g', 'carrot 0.5'],
+    needs: ['kohlrabi 0.5', 'apple 0.5 | pear 0.5'],
+    extras: ['lemon 0.25', 'dill 3g | mint 3g', 'yogurt 40g | mayo 1tbsp', 'walnuts 15g', 'carrot 0.5'],
     steps: [
       'Peel the kohlrabi and cut it into matchsticks with the apple.',
       'Toss straight away with lemon juice so the apple stays white.',
@@ -164,8 +164,8 @@ export const lunch = [
   {
     id: 'artichoke-bean-salad', name: 'White bean & artichoke salad', time: 10, doodle: 'salad', meals: MAINS,
     tagline: 'A pantry salad that tastes like the Mediterranean',
-    needs: ['whitebeans 120g', 'artichoke 80g', 'lemon 0.5'],
-    extras: ['sundried 20g', 'parsley 5g | basil 4g', 'arugula 20g', 'parmesan 15g', 'redonion 0.25', 'tuna 1can'],
+    needs: ['whitebeans 120g', 'artichoke 80g'],
+    extras: ['lemon 0.5', 'sundried 20g', 'parsley 5g | basil 4g', 'arugula 20g', 'parmesan 15g', 'redonion 0.25', 'tuna 1can'],
     steps: [
       'Drain and rinse the beans; quarter the artichoke hearts.',
       'Toss with lemon juice, olive oil, salt and pepper.',
@@ -200,10 +200,10 @@ export const lunch = [
 
   // ---------------------------------------------------------------- sandwiches, wraps & plates
   {
-    id: 'club-sandwich', name: 'Turkey club sandwich', time: 15, doodle: 'sandwich', meals: LUNCH, cuisine: 'American',
+    id: 'club-sandwich', name: 'Club sandwich', time: 15, doodle: 'sandwich', meals: LUNCH, cuisine: 'American',
     tagline: 'Stacked high and held together with a toothpick',
-    needs: ['bread 3slice', 'turkey 80g | chicken 80g', 'lettuce 30g'],
-    extras: ['bacon 2', 'tomato 1', 'mayo 1tbsp', 'avocado 0.5', 'cheddar 20g'],
+    needs: ['bread 3slice', 'turkey 80g | chicken 80g'],
+    extras: ['lettuce 30g', 'bacon 2', 'tomato 1', 'mayo 1tbsp', 'avocado 0.5', 'cheddar 20g'],
     steps: [
       'Toast the bread and fry the bacon until crisp.',
       'Spread the toast with mayo.',
@@ -312,8 +312,8 @@ export const lunch = [
   {
     id: 'hot-dogs', name: 'Hot dogs with quick slaw', time: 15, doodle: 'sandwich', meals: ['lunch', 'dinner'], cuisine: 'American',
     tagline: 'Ballpark lunch, with a crunchy upgrade',
-    needs: ['hotdogs 2', 'baguette 100g | bread 2slice', 'cabbage 60g | redcabbage 60g'],
-    extras: ['mustard 1tsp', 'ketchup 1tbsp', 'onion 0.25', 'mayo 1tbsp', 'carrot 0.5', 'jalapeno 1'],
+    needs: ['hotdogs 2', 'baguette 100g | bread 2slice'],
+    extras: ['cabbage 60g | redcabbage 60g', 'mustard 1tsp', 'ketchup 1tbsp', 'onion 0.25', 'mayo 1tbsp', 'carrot 0.5', 'jalapeno 1'],
     steps: [
       'Simmer or grill the hot dogs for 5 minutes.',
       'Shred the cabbage and carrot and mix with mayo and a splash of vinegar.',
@@ -350,8 +350,8 @@ export const lunch = [
   {
     id: 'cauliflower-tahini', name: 'Roasted cauliflower with tahini', time: 35, doodle: 'tray', meals: MAINS, cuisine: 'Middle Eastern',
     tagline: 'Deeply browned florets, nutty sauce, a pop of pomegranate',
-    needs: ['cauliflower 0.5', 'tahini 2tbsp', 'lemon 0.5'],
-    extras: ['parsley 4g | cilantro 4g', 'pomegranate 0.25', 'pinenuts 10g', 'pita 1', 'chickpeas 80g'],
+    needs: ['cauliflower 0.5', 'tahini 2tbsp'],
+    extras: ['lemon 0.5', 'parsley 4g | cilantro 4g', 'pomegranate 0.25', 'pinenuts 10g', 'pita 1', 'chickpeas 80g'],
     steps: [
       'Cut the cauliflower into florets, toss with oil, salt and cumin.',
       'Roast at 230°C for 25 minutes until well browned.',
@@ -422,8 +422,8 @@ export const lunch = [
   {
     id: 'okra-stew', name: 'Okra in tomato sauce', time: 35, doodle: 'pot', meals: MAINS, cuisine: 'Middle Eastern',
     tagline: 'A Middle Eastern home classic, bright with lemon',
-    needs: ['okra 200g', 'cannedtomato 200g | tomato 3', 'onion 0.5', 'garlic 2clove'],
-    extras: ['lemon 0.5', 'cilantro 4g', 'rice 75g', 'stewbeef 120g | groundlamb 100g', 'tomatopaste 1tbsp'],
+    needs: ['okra 200g', 'cannedtomato 200g | tomato 3'],
+    extras: ['garlic 2clove', 'onion 0.5', 'lemon 0.5', 'cilantro 4g', 'rice 75g', 'stewbeef 120g | groundlamb 100g', 'tomatopaste 1tbsp'],
     steps: [
       'Trim the okra tops without cutting into the pods.',
       'Soften the onion and garlic, add tomato paste, the tomatoes and a cup of water.',
@@ -436,8 +436,8 @@ export const lunch = [
   {
     id: 'red-lentil-soup', name: 'Red lentil soup', time: 30, doodle: 'pot', meals: MAINS,
     tagline: 'Silky, spiced and ready before you’re hungry',
-    needs: ['redlentils 70g', 'onion 0.5', 'carrot 1'],
-    extras: ['stock 400ml', 'ginger 5g', 'garlic 1clove', 'lemon 0.25', 'coconut 60ml', 'cilantro 3g', 'tomatopaste 1tbsp'],
+    needs: ['redlentils 70g', 'carrot 1'],
+    extras: ['onion 0.5', 'stock 400ml', 'ginger 5g', 'garlic 1clove', 'lemon 0.25', 'coconut 60ml', 'cilantro 3g', 'tomatopaste 1tbsp'],
     steps: [
       'Soften the onion, carrot, garlic and ginger with cumin and turmeric.',
       'Add the lentils, tomato paste and 400ml stock or water.',
@@ -448,8 +448,8 @@ export const lunch = [
   {
     id: 'pea-mint-soup', name: 'Pea & mint soup', time: 20, doodle: 'pot', meals: MAINS,
     tagline: 'Bright green, sweet and fresh',
-    needs: ['peas 150g', 'leek 0.5 | onion 0.5 | greenonion 2', 'stock 250ml'],
-    extras: ['mint 4g', 'cream 30ml | sourcream 30g', 'feta 25g', 'butter 10g', 'bread 1slice'],
+    needs: ['peas 150g', 'stock 250ml'],
+    extras: ['leek 0.5 | onion 0.5 | greenonion 2', 'mint 4g', 'cream 30ml | sourcream 30g', 'feta 25g', 'butter 10g', 'bread 1slice'],
     steps: [
       'Soften the leek or onion in butter for 5 minutes.',
       'Add the peas and stock and simmer 5 minutes.',
@@ -472,8 +472,8 @@ export const lunch = [
   {
     id: 'squash-soup', name: 'Roasted squash soup', time: 40, doodle: 'pot', meals: MAINS,
     tagline: 'Sweet, golden and silky',
-    needs: ['butternut 250g | pumpkin 250g', 'onion 0.25', 'stock 300ml'],
-    extras: ['ginger 5g', 'coconut 60ml | cream 40ml', 'sage 2g', 'garlic 1clove', 'chili 0.25', 'pinenuts 10g'],
+    needs: ['butternut 250g | pumpkin 250g', 'stock 300ml'],
+    extras: ['onion 0.25', 'ginger 5g', 'coconut 60ml | cream 40ml', 'sage 2g', 'garlic 1clove', 'chili 0.25', 'pinenuts 10g'],
     steps: [
       'Roast the cubed squash and onion with oil at 220°C for 25 minutes.',
       'Tip into a pot with the stock and ginger and simmer 5 minutes.',

@@ -1,11 +1,14 @@
 // Checks the recipe library:
 // 1. every ingredient appears in at least MIN_RECIPES recipes (fails the build with --strict);
-// 2. one portion looks like one portion: the main ingredients of a single-portion recipe
+// 2. kitchens find something to cook: in simulated kitchens (see kitchens.mjs), the share
+//    with an empty "Ready now" stays under the limits below (fails the build with --strict);
+// 3. one portion looks like one portion: the main ingredients of a single-portion recipe
 //    should weigh roughly what one person eats. Outliers are listed to look at, not failed,
 //    since the weights below are estimates.
 import { ingredients, CATEGORIES } from '../src/data/ingredients.js';
 import { recipes } from '../src/data/recipes.js';
 import { RECIPE_COUNT, usage, MIN_RECIPES } from '../src/utils/match.js';
+import { simulate, printReport } from './kitchens.mjs';
 
 const strict = process.argv.includes('--strict');
 const gaps = ingredients.filter(i => (usage[i.id] ?? 0) < MIN_RECIPES);
@@ -43,7 +46,20 @@ if (odd.length) {
   odd.forEach(({ r, g }) => console.log(`  ${g} g  ${r.name}`));
 }
 
-if (strict && gaps.length) {
-  console.error(`\n${gaps.length} ingredients appear in fewer than ${MIN_RECIPES} recipes.`);
+// Most share of kitchens allowed to see nothing ready. A kitchen that kept the basics should
+// always find something. One cleared down to a few random things is harder, breakfast most
+// of all (no eggs, bread or oats leaves little to eat in the morning), and those get the
+// "one item away" suggestions instead.
+const EMPTY_LIMIT = { kept: { breakfast: 0.05, lunch: 0.05, dinner: 0.05 }, cleared: { breakfast: 0.6, lunch: 0.25, dinner: 0.25 } };
+const report = simulate();
+console.log('\nKitchens with nothing in "Ready now" (simulated):');
+printReport(report);
+const over = Object.entries(EMPTY_LIMIT).flatMap(([kind, meals]) =>
+  Object.entries(meals).filter(([meal, limit]) => report[kind][meal].empty > limit).map(([meal, limit]) =>
+    `${kind} kitchens at ${meal}: ${(report[kind][meal].empty * 100).toFixed(0)}% empty (limit ${limit * 100}%)`));
+
+if (strict && (gaps.length || over.length)) {
+  if (gaps.length) console.error(`\n${gaps.length} ingredients appear in fewer than ${MIN_RECIPES} recipes.`);
+  over.forEach(line => console.error(`\nToo many empty kitchens: ${line}. Run node scripts/kitchens.mjs to see what blocks them.`));
   process.exit(1);
 }

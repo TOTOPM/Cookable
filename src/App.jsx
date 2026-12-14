@@ -82,7 +82,7 @@ export default function App() {
   }
 
   const dishes = useMemo(() => findDishes(kitchen, setup), [kitchen, setup]);
-  const activeTab = tab ?? (dishes.ready.length ? 'ready' : 'shop');
+  const activeTab = tab ?? 'ready';
 
   // New screens start at the top; coming back from a recipe returns to where you were.
   useLayoutEffect(() => {
@@ -136,6 +136,7 @@ export default function App() {
         shown={shown}
         onMore={() => setShown(s => s + PAGE)}
         onOpen={openRecipe}
+        onAdd={id => { setKitchen(k => (k.includes(id) ? k : [...k, id])); setTab('ready'); setShown(PAGE); }}
         onBack={() => back('setup')}
       />
     );

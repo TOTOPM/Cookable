@@ -7,8 +7,8 @@ export const dinner = [
   {
     id: 'roast-chicken', name: 'Lemon & rosemary roast chicken', time: 90, doodle: 'roast', meals: DINNER, serves: 4, keeps: '3 days',
     tagline: 'Crisp skin, juicy meat, potatoes roasted in the drippings',
-    needs: ['wholechicken 1', 'potato 6', 'lemon 1'],
-    extras: ['rosemary 5g | thyme 5g', 'garlic 4clove', 'carrot 3', 'onion 2 | redonion 2', 'butter 30g'],
+    needs: ['wholechicken 1', 'potato 6'],
+    extras: ['lemon 1', 'rosemary 5g | thyme 5g', 'garlic 4clove', 'carrot 3', 'onion 2 | redonion 2', 'butter 30g'],
     steps: [
       'Heat the oven to 200°C. Rub the chicken with butter or oil, salt and pepper.',
       'Stuff it with the squeezed lemon halves, garlic and rosemary.',
@@ -19,8 +19,8 @@ export const dinner = [
   {
     id: 'chicken-soup', name: 'Chicken soup', time: 90, doodle: 'pot', meals: ['dinner', 'lunch'], serves: 6, keeps: '4 days, or freeze it',
     tagline: 'The slow, golden pot that fixes everything',
-    needs: ['wholechicken 1 | thighs 900g', 'carrot 3', 'celery 3 | leek 2'],
-    extras: ['onion 1', 'dill 15g', 'parsley 15g', 'noodles 200g | ricenoodles 200g', 'potato 2', 'zucchini 1'],
+    needs: ['wholechicken 1 | thighs 900g', 'carrot 3'],
+    extras: ['celery 3 | leek 2', 'onion 1', 'dill 15g', 'parsley 15g', 'noodles 200g | ricenoodles 200g', 'potato 2', 'zucchini 1'],
     steps: [
       'Put the chicken in a big pot with about 3 litres of cold water, bring to a simmer and skim.',
       'Add the onion, carrot, celery, leek and parsley stalks.',
@@ -67,8 +67,8 @@ export const dinner = [
   {
     id: 'artichoke-chicken', name: 'Chicken with artichokes & lemon', time: 35, doodle: 'pan', meals: DINNER,
     tagline: 'A bright, briny one-pan supper',
-    needs: ['thighs 160g | chicken 160g', 'artichoke 100g', 'lemon 0.5'],
-    extras: ['olives 25g', 'garlic 2clove', 'oregano 2g | thyme 2g', 'capers 1tsp', 'stock 100ml', 'potato 1', 'parsley 3g'],
+    needs: ['thighs 160g | chicken 160g', 'artichoke 100g'],
+    extras: ['lemon 0.5', 'olives 25g', 'garlic 2clove', 'oregano 2g | thyme 2g', 'capers 1tsp', 'stock 100ml', 'potato 1', 'parsley 3g'],
     steps: [
       'Season and brown the chicken in an ovenproof pan.',
       'Add garlic, artichokes, olives, capers, lemon slices and stock.',
@@ -115,8 +115,8 @@ export const dinner = [
   {
     id: 'turkey-burgers', name: 'Juicy turkey burgers', time: 25, doodle: 'sandwich', meals: ['dinner', 'lunch'],
     tagline: 'Lighter burgers that don’t taste like it',
-    needs: ['groundturkey 150g | groundchicken 150g', 'bread 2slice | pita 1 | baguette 80g', 'lettuce 30g'],
-    extras: ['tomato 1', 'redonion 0.25', 'mayo 1tbsp', 'ketchup 1tbsp', 'cheddar 25g', 'avocado 0.5', 'greenonion 1'],
+    needs: ['groundturkey 150g | groundchicken 150g', 'bread 2slice | pita 1 | baguette 80g'],
+    extras: ['lettuce 30g', 'tomato 1', 'redonion 0.25', 'mayo 1tbsp', 'ketchup 1tbsp', 'cheddar 25g', 'avocado 0.5', 'greenonion 1'],
     steps: [
       'Mix the mince with chopped green onion, salt, pepper and a little mustard.',
       'Shape into patties and fry 5 minutes a side until cooked through.',
@@ -153,8 +153,8 @@ export const dinner = [
   {
     id: 'beef-stew', name: 'Slow beef stew', time: 150, doodle: 'pot', meals: DINNER, serves: 4, keeps: '4 days, and it gets better',
     tagline: 'Fall-apart beef in a deep, rich gravy',
-    needs: ['stewbeef 800g', 'carrot 4', 'onion 2', 'potato 6'],
-    extras: ['celery 2', 'tomatopaste 2tbsp', 'stock 1000ml', 'thyme 5g | rosemary 5g', 'mushroom 250g', 'garlic 3clove'],
+    needs: ['stewbeef 800g', 'carrot 4', 'potato 6'],
+    extras: ['onion 2', 'celery 2', 'tomatopaste 2tbsp', 'stock 1000ml', 'thyme 5g | rosemary 5g', 'mushroom 250g', 'garlic 3clove'],
     steps: [
       'Toss the beef in seasoned flour and brown well in batches.',
       'Soften the onion, celery and garlic, then stir in the tomato paste.',
@@ -165,8 +165,8 @@ export const dinner = [
   {
     id: 'lamb-chops', name: 'Lamb chops with mint yogurt', time: 25, doodle: 'skewer', meals: DINNER,
     tagline: 'Charred chops and a cool, herby sauce',
-    needs: ['lambchops 3', 'garlic 2clove', 'mint 4g | rosemary 2g'],
-    extras: ['greekyogurt 60g | yogurt 60g', 'lemon 0.5', 'couscous 60g | potato 1.5', 'tomato 1'],
+    needs: ['lambchops 3', 'mint 4g | rosemary 2g'],
+    extras: ['garlic 2clove', 'greekyogurt 60g | yogurt 60g', 'lemon 0.5', 'couscous 60g | potato 1.5', 'tomato 1'],
     steps: [
       'Rub the chops with garlic, oil, salt and chopped rosemary.',
       'Grill or pan-fry 3 minutes a side, then rest.',
@@ -175,10 +175,10 @@ export const dinner = [
     ],
   },
   {
-    id: 'kofta', name: 'Lamb kofta with tahini', time: 25, doodle: 'skewer', meals: ['dinner', 'lunch'], cuisine: 'Middle Eastern',
-    tagline: 'Spiced skewers, nutty sauce, warm pita',
-    needs: ['groundlamb 150g | beef 150g', 'onion 0.5', 'parsley 6g'],
-    extras: ['pita 1', 'tahini 1tbsp | yogurt 50g', 'tomato 1', 'cucumber 0.5', 'redonion 0.25', 'mint 2g', 'pinenuts 10g'],
+    id: 'kofta', name: '{0} kofta', time: 25, doodle: 'skewer', meals: ['dinner', 'lunch'], cuisine: 'Middle Eastern',
+    tagline: 'Spiced skewers with a cool, creamy sauce',
+    needs: ['groundlamb 150g | beef 150g'],
+    extras: ['parsley 6g', 'onion 0.5', 'pita 1', 'tahini 1tbsp | yogurt 50g', 'tomato 1', 'cucumber 0.5', 'redonion 0.25', 'mint 2g', 'pinenuts 10g'],
     steps: [
       'Grate the onion and squeeze out the juice.',
       'Mix the meat with onion, chopped parsley, cumin, cinnamon and salt; shape into sausages.',
@@ -189,8 +189,8 @@ export const dinner = [
   {
     id: 'pork-apples', name: 'Pork chops with apples & sage', time: 30, doodle: 'pan', meals: DINNER,
     tagline: 'Savory chops with soft, sweet apples',
-    needs: ['porkchops 1', 'apple 1', 'onion 0.5'],
-    extras: ['sage 2g | thyme 2g', 'mustard 1tsp', 'butter 15g', 'cream 30ml', 'potato 1.5', 'stock 80ml'],
+    needs: ['porkchops 1', 'apple 1'],
+    extras: ['onion 0.5', 'sage 2g | thyme 2g', 'mustard 1tsp', 'butter 15g', 'cream 30ml', 'potato 1.5', 'stock 80ml'],
     steps: [
       'Season the chop and sear it 4 minutes a side. Rest on a plate.',
       'In the same pan, fry sliced onion and apple in butter with sage until golden.',
@@ -239,10 +239,10 @@ export const dinner = [
   {
     id: 'chraime', name: 'Chraime', time: 30, doodle: 'pan', meals: DINNER, cuisine: 'Libyan',
     tagline: 'Fish simmered in a fiery garlic and tomato sauce',
-    needs: ['whitefish 160g | salmon 160g', 'cannedtomato 200g | tomato 3', 'garlic 3clove', 'pepper 0.5 | chili 0.5'],
-    extras: ['cilantro 4g', 'lemon 0.5', 'bread 1slice | pita 1', 'tomatopaste 1tbsp', 'chili 0.25'],
+    needs: ['whitefish 160g | salmon 160g', 'cannedtomato 200g | tomato 3', 'garlic 3clove'],
+    extras: ['pepper 0.5 | chili 0.5', 'cilantro 4g', 'lemon 0.5', 'bread 1slice | pita 1', 'tomatopaste 1tbsp', 'chili 0.25'],
     steps: [
-      'Fry plenty of garlic and sliced pepper in oil with paprika, cumin and chili.',
+      'Fry plenty of garlic and sliced bell pepper in oil with paprika, cumin and chili flakes.',
       'Add tomato paste and tomatoes with a splash of water; simmer 10 minutes.',
       'Nestle in the fish, cover and cook gently 8–10 minutes.',
       'Finish with lemon and cilantro and mop up with bread.',
@@ -287,8 +287,8 @@ export const dinner = [
   {
     id: 'sardine-pasta', name: 'Sardine pasta with crispy crumbs', time: 20, doodle: 'pasta', meals: ['dinner', 'lunch'], cuisine: 'Italian',
     tagline: 'A Sicilian-style pantry pasta',
-    needs: ['pasta 90g', 'sardines 1can', 'garlic 2clove'],
-    extras: ['breadcrumbs 20g', 'lemon 0.5', 'chili 0.25', 'parsley 4g', 'capers 1tsp', 'fennel 0.25', 'raisins 10g | pinenuts 10g'],
+    needs: ['pasta 90g', 'sardines 1can'],
+    extras: ['garlic 2clove', 'breadcrumbs 20g', 'lemon 0.5', 'chili 0.25', 'parsley 4g', 'capers 1tsp', 'fennel 0.25', 'raisins 10g | pinenuts 10g'],
     steps: [
       'Toast the breadcrumbs in oil until golden. Set aside.',
       'Boil the pasta.',
@@ -313,8 +313,8 @@ export const dinner = [
   {
     id: 'red-lentil-dal', name: 'Red lentil dal', time: 30, doodle: 'pot', meals: ['dinner', 'lunch'], cuisine: 'Indian',
     tagline: 'Golden, creamy and deeply comforting',
-    needs: ['redlentils 80g', 'onion 0.5', 'coconut 100ml | cannedtomato 150g'],
-    extras: ['ginger 5g', 'garlic 2clove', 'spinach 40g', 'cilantro 3g', 'rice 75g', 'curry 1tsp', 'chili 0.25', 'lime 0.25'],
+    needs: ['redlentils 80g', 'coconut 100ml | cannedtomato 150g'],
+    extras: ['onion 0.5', 'ginger 5g', 'garlic 2clove', 'spinach 40g', 'cilantro 3g', 'rice 75g', 'curry 1tsp', 'chili 0.25', 'lime 0.25'],
     steps: [
       'Soften the onion, garlic and ginger with turmeric, cumin and curry paste.',
       'Add the lentils, coconut milk or tomatoes and 300ml water.',
