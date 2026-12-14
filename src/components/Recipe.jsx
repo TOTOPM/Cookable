@@ -28,6 +28,43 @@ function minutesIn(text) {
   return all.length ? Math.max(...all) : null;
 }
 
+// Confetti pieces for the finish card, in the magnet colors. Fixed, so it looks the same every time.
+const CONFETTI = Array.from({ length: 28 }, (_, i) => ({
+  left: (i * 37) % 100,
+  delay: (i % 7) * 0.12,
+  turn: (i % 2 ? 1 : -1) * (180 + (i % 5) * 70),
+  color: ['#E0452F', '#E8A300', '#2D7DD2', '#2F9A50', '#8E5BD0', '#FF8A75'][i % 6],
+  wide: i % 3 === 0,
+}));
+
+// Shown when the last step is ticked off.
+function Finished({ name, doodle, onClose, onBack }) {
+  const closeRef = useRef(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const key = e => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  }, [onClose]);
+  return (
+    <div className={styles.finishBack} onClick={onClose}>
+      <div className={styles.confetti} aria-hidden="true">
+        {CONFETTI.map((c, i) => (
+          <span key={i} style={{ left: `${c.left}%`, background: c.color, animationDelay: `${c.delay}s`, '--turn': `${c.turn}deg`, width: c.wide ? 14 : 8 }} />
+        ))}
+      </div>
+      <div className={styles.finish} role="dialog" aria-modal="true" aria-labelledby="finish-title" onClick={e => e.stopPropagation()}>
+        <span className={styles.finishPin} aria-hidden="true" />
+        <span className={styles.finishDoodle}><Doodle kind={doodle} size={110} /></span>
+        <h2 id="finish-title" className={styles.finishTitle}>You did it!</h2>
+        <p className={styles.finishText}>{name} is ready. Enjoy every bite.</p>
+        <button className={styles.finishMain} onClick={onBack}>Find something else to cook</button>
+        <button ref={closeRef} className={styles.finishClose} onClick={onClose}>Back to the recipe</button>
+      </div>
+    </div>
+  );
+}
+
 function useWakeLock(on) {
   useEffect(() => {
     if (!on || !('wakeLock' in navigator)) return undefined;
@@ -68,14 +105,17 @@ export default function Recipe({ match, people, onPeople, onBack }) {
   const [done, setDone] = useState(() => new Set());
   const [timers, setTimers] = useState({});
   const [rang, setRang] = useState(null);
+  const [finished, setFinished] = useState(false);
   useWakeLock(cooking);
 
-  const toggleStep = i => setDone(prev => {
-    const next = new Set(prev);
+  // Ticking off the last step (whichever it is) opens the finish card; unticking never does.
+  const toggleStep = i => {
+    const next = new Set(done);
     if (next.has(i)) next.delete(i);
     else next.add(i);
-    return next;
-  });
+    setDone(next);
+    if (!done.has(i) && next.size === steps.length) setFinished(true);
+  };
 
   return (
     <div className="door screen-in">
@@ -125,7 +165,10 @@ export default function Recipe({ match, people, onPeople, onBack }) {
             {cooking ? 'Cooking mode on' : 'Start cooking'}
           </button>
         </div>
-        {cooking && <p className={styles.cookHint}>Your screen stays on. Tap a step’s number when it’s done.</p>}
+        <p className={styles.cookHint}>
+          {cooking ? 'Your screen stays on while you cook. ' : ''}Tick each step off as you go
+          {done.size > 0 && <span className={styles.progress}> · {done.size} of {steps.length} done</span>}
+        </p>
         {rang !== null && (
           <p className={styles.ding} role="alert">
             Step {rang + 1} timer is done.
@@ -141,16 +184,18 @@ export default function Recipe({ match, people, onPeople, onBack }) {
                 : p.optional ? <span key={j} className={styles.optional}>{p.text} <small>(optional)</small></span>
                   : <strong key={j} className={styles.swapped}>{p.text}</strong>);
             return (
-              <li key={i} className={isDone ? styles.stepDone : ''}>
-                {cooking ? (
-                  <button className={styles.num} style={{ background: isDone ? 'var(--ink)' : STEP_COLORS[i % STEP_COLORS.length] }} onClick={() => toggleStep(i)} aria-pressed={isDone} aria-label={`Step ${i + 1} ${isDone ? 'done' : 'not done'}`}>
-                    {isDone ? '✓' : i + 1}
-                  </button>
-                ) : (
-                  <span className={styles.num} style={{ background: STEP_COLORS[i % STEP_COLORS.length] }}>{i + 1}</span>
-                )}
-                <div className={styles.stepBody}>
-                  <p>{body}</p>
+              <li key={i} className={isDone ? styles.stepDone : styles.step}>
+                <label className={styles.stepCheck}>
+                  <input type="checkbox" className={styles.checkInput} checked={isDone} onChange={() => toggleStep(i)} />
+                  <span className={styles.box} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  </span>
+                  <span className={styles.stepText}>
+                    <span className={styles.stepNo} style={{ color: STEP_COLORS[i % STEP_COLORS.length] }}>Step {i + 1}</span>
+                    <span className={styles.stepWords}>{body}</span>
+                  </span>
+                </label>
+                <div className={styles.stepExtra}>
                   {cooking && mins && (
                     timers[i]
                       ? <Timer minutes={mins} onDone={() => setRang(i)} />
@@ -165,6 +210,7 @@ export default function Recipe({ match, people, onPeople, onBack }) {
       <div className={styles.foot}>
         <button className={styles.back} onClick={onBack}>Back to the other ideas</button>
       </div>
+      {finished && <Finished name={dishName(match)} doodle={recipe.doodle} onClose={() => setFinished(false)} onBack={onBack} />}
     </div>
   );
 }
