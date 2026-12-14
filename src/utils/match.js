@@ -243,6 +243,12 @@ export function nameFor(item) {
 
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const CHEESES = new Set(['cheddar', 'mozzarella', 'feta', 'parmesan', 'halloumi', 'goatcheese', 'cottage', 'ricotta', 'creamcheese', 'brie', 'bluecheese']);
+// Two-word names that start with another ingredient's name, so "olive oil" is never read
+// as olives, nor "tomato paste" as tomatoes. Olive oil is a staple, not on the list.
+const COMPOUNDS = [...new Set([...Object.values(byId).flatMap(i => [i.name, i.plural]), 'olive oil', 'sesame oil', 'coconut oil']
+  .map(n => n.toLowerCase()).filter(n => n.includes(' ')))];
+// Words that belong with the ingredient before them: "lemon juice", "pomegranate seeds".
+const JOINED = /^ (?:juice|zest|wedges?|seeds|sauce)\b/;
 const termsFor = id => {
   const { name, plural } = byId[id];
   return [...new Set([name, plural, singular(name)].map(t => t.toLowerCase()))].filter(t => t.length > 2);
@@ -255,56 +261,73 @@ const termsFor = id => {
 export function fitSteps(match) {
   const { recipe } = match;
   const usedIds = new Set([...match.have, ...match.extras].map(i => i.id));
-  const replace = new Map(); // term -> name of what you actually use
+  const replace = new Map(); // term -> id of what you actually use
   const optional = new Set(); // terms for extras you don't have
 
   for (const options of recipe.needs) {
     const chosen = [...match.have, ...match.missing].find(h => options.some(o => o.id === (h.swapFor ?? h.id)));
     if (!chosen) continue;
-    const to = byId[chosen.id].plural.toLowerCase();
-    for (const o of options) if (o.id !== chosen.id) termsFor(o.id).forEach(t => replace.set(t, to));
-    if (chosen.swapFor) termsFor(chosen.swapFor).forEach(t => replace.set(t, to));
+    for (const o of options) if (o.id !== chosen.id) termsFor(o.id).forEach(t => replace.set(t, chosen.id));
+    if (chosen.swapFor) termsFor(chosen.swapFor).forEach(t => replace.set(t, chosen.id));
   }
   for (const options of recipe.extras) {
     const owned = options.find(o => usedIds.has(o.id));
     for (const o of options) {
       if (owned && o.id === owned.id) continue;
-      if (owned) termsFor(o.id).forEach(t => replace.set(t, byId[owned.id].plural.toLowerCase()));
+      if (owned) termsFor(o.id).forEach(t => replace.set(t, owned.id));
       else if (!usedIds.has(o.id)) termsFor(o.id).forEach(t => optional.add(t));
     }
   }
   // "cheese" on its own is optional when none of the dish's cheeses is in your kitchen.
   const cheeses = [...recipe.needs, ...recipe.extras].flat().filter(o => CHEESES.has(o.id));
   if (cheeses.length && !cheeses.some(o => usedIds.has(o.id))) optional.add('cheese');
-  // Never mark or rename something you do have.
+  // Never mark or rename something you do have; and know its names, to tidy "X or X".
+  const self = new Map(); // term -> id, for what the dish uses (or you'd buy)
+  for (const { id } of [...match.have, ...match.missing, ...match.extras]) termsFor(id).forEach(t => self.set(t, id));
   for (const id of usedIds) termsFor(id).forEach(t => { optional.delete(t); replace.delete(t); });
 
   const terms = [...new Set([...replace.keys(), ...optional])].sort((a, b) => b.length - a.length);
   if (!terms.length) return recipe.steps.map(s => [s]);
   const re = new RegExp(`\\b(${terms.map(escapeRe).join('|')})\\b`, 'gi');
+  const resolve = t => replace.get(t) ?? self.get(t);
+  const named = [...new Set([...replace.keys(), ...self.keys()])].sort((a, b) => b.length - a.length).map(escapeRe).join('|');
+  const listRe = new RegExp(`\\b(?:${named})(?:,\\s*(?:${named}))*,?\\s+or\\s+(?:${named})\\b`, 'gi');
 
   return recipe.steps.map(raw => {
-    // "the cream or milk" becomes "the cream" when cream is what you use.
-    let step = raw;
-    for (const [term, to] of replace) {
-      step = step.replace(new RegExp(`\\b${escapeRe(to)} or ${escapeRe(term)}\\b|\\b${escapeRe(term)} or ${escapeRe(to)}\\b`, 'gi'), to);
-    }
+    // "the milk or yogurt" becomes "the plant milk" when plant milk stands in for both, and
+    // "avocado, cream cheese or hummus" becomes "avocado" when avocado is what you have.
+    const step = raw.replace(listRe, (list, at) => {
+      const items = list.split(/,\s*(?:or\s+)?|\s+or\s+/);
+      const ids = items.map(i => resolve(i.toLowerCase()));
+      if (!ids.every(id => id && id === ids[0])) return list;
+      const one = items.find(i => self.get(i.toLowerCase()) === ids[0]) ?? byId[ids[0]].plural.toLowerCase();
+      return at === 0 ? one[0].toUpperCase() + one.slice(1) : one;
+    });
+    const lower = step.toLowerCase();
     const parts = [];
     let last = 0;
-    const lower = step.toLowerCase();
     for (const m of step.matchAll(re)) {
+      if (m.index < last) continue;
       const term = m[0].toLowerCase();
+      const rest = lower.slice(m.index);
+      // "olive oil" isn't olives, "tomato paste" isn't tomatoes and "plant milk" isn't milk.
+      const upTo = lower.slice(0, m.index + term.length);
+      if (COMPOUNDS.some(c => c !== term && ((c.startsWith(`${term} `) && rest.startsWith(c)) || (c.endsWith(` ${term}`) && upTo.endsWith(c))))) continue;
+      const joined = rest.slice(term.length).match(JOINED)?.[0] ?? '';
       // Rename only when the step doesn't already name what you have; otherwise mark it optional.
-      const to = replace.get(term);
-      const alreadyNamed = to && new RegExp(`\\b${escapeRe(to)}\\b`).test(lower);
+      const id = replace.get(term);
+      const alreadyNamed = id && termsFor(id).some(t => new RegExp(`\\b${escapeRe(t)}\\b`).test(lower));
       parts.push(step.slice(last, m.index));
-      if (to && !alreadyNamed) {
-        const text = m.index === 0 ? to[0].toUpperCase() + to.slice(1) : to;
-        parts.push({ text, swapped: true });
+      if (id && !alreadyNamed) {
+        // "lime juice" with a lemon is "lemon juice", not "lemons juice".
+        const to = (joined ? byId[id].name : byId[id].plural).toLowerCase();
+        parts.push({ text: m.index === 0 ? to[0].toUpperCase() + to.slice(1) : to, swapped: true });
+        last = m.index + m[0].length;
       } else {
-        parts.push({ text: m[0], optional: true });
+        // "lemon juice (optional)", not "lemon (optional) juice".
+        parts.push({ text: m[0] + joined, optional: true });
+        last = m.index + m[0].length + joined.length;
       }
-      last = m.index + m[0].length;
     }
     parts.push(step.slice(last));
     return parts.filter(p => p !== '');

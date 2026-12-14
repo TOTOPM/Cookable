@@ -40,12 +40,30 @@ const CONFETTI = Array.from({ length: 28 }, (_, i) => ({
 // Shown when the last step is ticked off.
 function Finished({ name, doodle, onClose, onBack }) {
   const closeRef = useRef(null);
+  const dialogRef = useRef(null);
+  // The parent re-renders every second while a timer runs; keep the latest onClose without
+  // re-running the effect, which would pull focus back to the button each time.
+  const close = useRef(onClose);
+  useEffect(() => { close.current = onClose; });
   useEffect(() => {
+    const before = document.activeElement;
     closeRef.current?.focus();
-    const key = e => e.key === 'Escape' && onClose();
+    // Escape closes; Tab and Shift+Tab stay inside the card while it's open.
+    const key = e => {
+      if (e.key === 'Escape') close.current();
+      if (e.key !== 'Tab') return;
+      const buttons = [...dialogRef.current.querySelectorAll('button')];
+      const at = buttons.indexOf(document.activeElement);
+      const next = e.shiftKey ? (at <= 0 ? buttons.length - 1 : at - 1) : (at === buttons.length - 1 ? 0 : at + 1);
+      e.preventDefault();
+      buttons[next].focus();
+    };
     document.addEventListener('keydown', key);
-    return () => document.removeEventListener('keydown', key);
-  }, [onClose]);
+    return () => {
+      document.removeEventListener('keydown', key);
+      before?.focus?.(); // back to the step you ticked last
+    };
+  }, []);
   return (
     <div className={styles.finishBack} onClick={onClose}>
       <div className={styles.confetti} aria-hidden="true">
@@ -53,7 +71,7 @@ function Finished({ name, doodle, onClose, onBack }) {
           <span key={i} style={{ left: `${c.left}%`, background: c.color, animationDelay: `${c.delay}s`, '--turn': `${c.turn}deg`, width: c.wide ? 14 : 8 }} />
         ))}
       </div>
-      <div className={styles.finish} role="dialog" aria-modal="true" aria-labelledby="finish-title" onClick={e => e.stopPropagation()}>
+      <div ref={dialogRef} className={styles.finish} role="dialog" aria-modal="true" aria-labelledby="finish-title" onClick={e => e.stopPropagation()}>
         <span className={styles.finishPin} aria-hidden="true" />
         <span className={styles.finishDoodle}><Doodle kind={doodle} size={110} /></span>
         <h2 id="finish-title" className={styles.finishTitle}>You did it!</h2>

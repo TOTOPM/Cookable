@@ -9,11 +9,29 @@ const MIN_ITEMS = 2;
 const UNDO_MS = 5000;
 const sameAs = (a, b) => a.length === b.length && a.every(x => b.includes(x));
 
+// A magnet you tap leaves its row (to the door, or back to the tray). If it had keyboard focus,
+// hand focus to its neighbour, so you can carry on down the row instead of starting over.
+function keepFocus(e, change) {
+  const btn = e.currentTarget;
+  const next = [btn.nextElementSibling, btn.previousElementSibling].find(el => el?.tagName === 'BUTTON');
+  const focused = document.activeElement === btn;
+  change();
+  if (focused && next) requestAnimationFrame(() => next.focus());
+}
+
+// "Egg", "Egg and Milk", "Egg, Milk and Butter"
+const listNames = items => {
+  const names = items.map(i => i.name);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+};
+
 export default function Kitchen({ selected, onChange, onNext }) {
   const [query, setQuery] = useState('');
   const onDoor = new Set(selected);
   const q = query.trim().toLowerCase();
   const tray = ingredients.filter(i => isCovered(i.id) && !onDoor.has(i.id) && matchesSearch(i, q));
+  // Searching for something already on the door says so, rather than "no such thing".
+  const alreadyOn = q ? ingredients.filter(i => onDoor.has(i.id) && matchesSearch(i, q)) : [];
 
   // Once the door scrolls out of sight, a slim strip of its magnets floats at the top of the
   // screen, so you still see each one land while you browse the tray. The strip floats over
@@ -88,7 +106,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
         <section className={styles.doorArea} aria-label="Already in your kitchen">
           {selected.length ? (
             selected.map(id => (
-              <Magnet key={id} on action="remove" size="sm" color={byId[id].color} label={byId[id].name} onClick={() => remove(id)} />
+              <Magnet key={id} on action="remove" size="sm" color={byId[id].color} label={byId[id].name} onClick={e => keepFocus(e, () => remove(id))} />
             ))
           ) : (
             <p className={styles.empty}>Nothing yet. Add what you have below.</p>
@@ -117,6 +135,9 @@ export default function Kitchen({ selected, onChange, onNext }) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Find an ingredient" aria-label="Find an ingredient" />
         </label>
+        {tray.length > 0 && alreadyOn.length > 0 && (
+          <p className={styles.none}>{listNames(alreadyOn)} {alreadyOn.length === 1 ? 'is' : 'are'} already on your door.</p>
+        )}
         {CATEGORIES.map(cat => {
           const all = tray.filter(i => i.cat === cat.id);
           if (!all.length) return null;
@@ -128,7 +149,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
             <div key={cat.id} className={styles.group}>
               <h3 className={styles.groupTitle} ref={el => { heads.current[cat.id] = el; }}>{cat.label}</h3>
               <div className={styles.magnets} id={`tray-${cat.id}`}>
-                {shown.map(i => <Magnet key={i.id} on={false} action="add" icon={i.id} tint={i.color} label={i.name} size="sm" onClick={() => add(i.id)} />)}
+                {shown.map(i => <Magnet key={i.id} on={false} action="add" icon={i.id} tint={i.color} label={i.name} size="sm" onClick={e => keepFocus(e, () => add(i.id))} />)}
                 {!q && more.length > 0 && !open && (
                   <button className={styles.more} onClick={() => toggle(cat.id)} aria-expanded="false" aria-controls={`tray-${cat.id}`}>
                     Show more
@@ -143,7 +164,7 @@ export default function Kitchen({ selected, onChange, onNext }) {
             </div>
           );
         })}
-        {!tray.length && <p className={styles.none}>{q ? `No “${query}” here. Try another name.` : 'You have everything!'}</p>}
+        {!tray.length && <p className={styles.none}>{q ? (alreadyOn.length ? `${listNames(alreadyOn)} ${alreadyOn.length === 1 ? 'is' : 'are'} already on your door.` : `No “${query.trim()}” here. Try another name.`) : 'You have everything!'}</p>}
         <p className={styles.staples}>We assume you have {STAPLES}.</p>
         {!sameAs(selected, SAMPLE_FRIDGE) && (
           <button className={styles.sample} onClick={() => change(SAMPLE_FRIDGE, 'Filled a stocked fridge')}>

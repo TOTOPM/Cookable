@@ -9,6 +9,9 @@ import { findDishes, matchRecipe, mealForHour } from './utils/match';
 const PEOPLE_KEY = 'cookable.people';
 const DOOR_KEY = 'cookable.door';
 const SETUP_KEY = 'cookable.setup';
+const MEALS = ['breakfast', 'brunch', 'lunch', 'dinner'];
+const DIETS = ['any', 'vegetarian', 'vegan'];
+const TIMES = [10, 20, 30];
 
 // Storage can be missing or refuse (private mode, a sandboxed frame): the app still works.
 function load(store, key, fallback) {
@@ -42,22 +45,45 @@ export default function App() {
   const [route, setRoute] = useState(() => routeFrom(window.location.hash));
   const [kitchen, setKitchen] = useState(() => {
     const saved = load(local, DOOR_KEY, null);
-    return Array.isArray(saved) ? saved.filter(id => byId[id]) : BASICS;
+    return Array.isArray(saved) ? [...new Set(saved.filter(id => typeof id === 'string' && byId[id]))] : BASICS;
   });
   const [setup, setSetup] = useState(() => {
     const saved = load(session, SETUP_KEY, null);
     const base = { meal: clockMeal, diet: 'any', lowCarb: false, time: 30 };
-    return saved ? { ...base, ...saved, time: saved.time === 'any' ? Infinity : saved.time } : base;
+    if (!saved || typeof saved !== 'object') return base;
+    // Keep only values the app offers, so an old or edited saved setup can't break the results.
+    return {
+      meal: MEALS.includes(saved.meal) ? saved.meal : base.meal,
+      diet: DIETS.includes(saved.diet) ? saved.diet : base.diet,
+      lowCarb: saved.lowCarb === true,
+      time: saved.time === 'any' ? Infinity : TIMES.includes(saved.time) ? saved.time : base.time,
+    };
   });
   const [tab, setTab] = useState(null);
   const [shown, setShown] = useState(PAGE);
   const [people, setPeople] = useState(() => {
     const n = Number(load(local, PEOPLE_KEY, 1));
-    return n >= 1 && n <= 6 ? n : 1;
+    return Number.isInteger(n) && n >= 1 && n <= 6 ? n : 1;
   });
   const resultsScroll = useRef(0);
 
   useEffect(() => save(local, DOOR_KEY, kitchen), [kitchen]);
+  // On a new screen, move focus to its heading, so screen readers announce where you are and
+  // Tab starts from the top of the new screen. Not on first load: the page starts there anyway.
+  const firstScreen = useRef(true);
+  useEffect(() => {
+    if (firstScreen.current) { firstScreen.current = false; return; }
+    const heading = document.querySelector('h1');
+    if (!heading) return;
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }, [route.view, route.recipeId]);
+
+  // A link to a recipe that isn't there (renamed, or a typo) shows the kitchen, and says so in the address.
+  const lostRecipe = route.view === 'recipe' && !matchRecipe(route.recipeId, []);
+  useEffect(() => {
+    if (lostRecipe) window.history.replaceState(window.history.state, '', '#kitchen');
+  }, [lostRecipe]);
   useEffect(() => save(session, SETUP_KEY, { ...setup, time: setup.time === Infinity ? 'any' : setup.time }), [setup]);
 
   useEffect(() => {

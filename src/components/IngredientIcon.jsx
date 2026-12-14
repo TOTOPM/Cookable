@@ -1,3 +1,4 @@
+import { memo } from 'react';
 // Pen-drawn icons for every ingredient, in the same hand as the dish sketches.
 // Each sits on a circle of the ingredient's own magnet color: the shape tells basil from
 // mint, the color tells a tomato from an apple.
@@ -199,7 +200,8 @@ const ICONS = {
   silan: '<path d="M9 8h6v12H9z"/><path d="M10 8V5h4v3"/><ellipse cx="12" cy="14" rx="1.8" ry="3"/>',
 };
 
-export default function IngredientIcon({ id, color, size = 26 }) {
+// Memoized: the tray shows ~180 of these, and they only change if their props do.
+export default memo(function IngredientIcon({ id, color, size = 26 }) {
   const drawing = ICONS[id];
   return (
     <span
@@ -220,4 +222,4 @@ export default function IngredientIcon({ id, color, size = 26 }) {
       )}
     </span>
   );
-}
+});

@@ -7,7 +7,7 @@
   --rim: #A9D4C2;
   --red: #C9381F; /* white text on it passes 4.5:1 */
   --red-dark: #8E2213;
-  --green: #2F8A4C;
+  --green: #2B8046;
   --note-yellow: #FFE680;
   --note-pink: #FFC9D4;
   --note-blue: #C4E6F4;
@@ -36,6 +36,7 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
 input { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #2D7DD2; outline-offset: 2px; border-radius: 8px; }
+h1[tabindex='-1']:focus { outline: none; } /* focused for screen readers on a new screen, not a control */
 
 #root { min-height: 100vh; min-height: 100dvh; }
 

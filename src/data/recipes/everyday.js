@@ -176,7 +176,7 @@ export const everyday = [
     needs: ['lettuce 80g | arugula 50g | spinach 60g | cucumber 1 | tomato 2 | cherrytomato 150g', 'chicken 120g | feta 60g | halloumi 80g | chickpeas 120g | beans 120g | salmon 120g | avocado 1'],
     extras: ['eggs 1 | tuna 1can', 'cucumber 0.5', 'tomato 1 | cherrytomato 80g', 'redonion 0.25 | onion 0.25', 'lemon 0.5', 'mustard 1tsp', 'bread 1slice', 'olives 25g'],
     steps: [
-      'Cook what needs cooking: pan-fry the chicken, salmon or halloumi, or warm the beans with a pinch of cumin.',
+      'If your topping needs cooking, pan-fry it in a little oil until golden, or warm it through with a pinch of cumin.',
       'Chop the vegetables and toss with the greens.',
       'Whisk olive oil, lemon juice, mustard, salt and pepper, and dress the salad.',
       'Top with the rest and serve with bread.',
