@@ -24,8 +24,8 @@ export default function Kitchen({ selected, onChange, onNext }) {
   const onDoor = new Set(selected);
   const q = query.trim().toLowerCase();
   const tray = ingredients.filter(i => isCovered(i.id) && !onDoor.has(i.id) && matchesSearch(i, q));
-  // What's already on the door shows again at the end of its category, ticked, so each
-  // category reads as the whole picture: what you could add, then what you have.
+  // What's already on the door shows again at the end of its category, ticked, once you open
+  // the category with "Show more" (or search for it), so the open list is the whole picture.
   const mine = selected.map(id => byId[id]).filter(i => matchesSearch(i, q));
 
   // Once the door scrolls out of sight, a slim strip of its magnets floats at the top of the
@@ -143,8 +143,8 @@ export default function Kitchen({ selected, onChange, onNext }) {
               <h3 className={styles.groupTitle} ref={el => { heads.current[cat.id] = el; }}>{cat.label}</h3>
               <div className={styles.magnets} id={`tray-${cat.id}`}>
                 {shown.map(i => <Magnet key={i.id} on={false} action="add" icon={i.id} tint={i.color} label={i.name} size="tile" onClick={e => keepFocus(e, () => add(i.id))} />)}
-                {have.map(i => <Magnet key={i.id} on action="remove" icon={i.id} tint="#FFFFFF" color={i.color} label={i.name} size="tile" onClick={e => keepFocus(e, () => remove(i.id))} />)}
-                {!q && more.length > 0 && !open && (
+                {(q || open) && have.map(i => <Magnet key={i.id} on action="remove" icon={i.id} tint="#FFFFFF" color={i.color} label={i.name} size="tile" onClick={e => keepFocus(e, () => remove(i.id))} />)}
+                {!q && (more.length > 0 || have.length > 0) && !open && (
                   <button className={styles.more} onClick={() => toggle(cat.id)} aria-expanded="false" aria-controls={`tray-${cat.id}`}>
                     Show more
                   </button>
